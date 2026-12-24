@@ -347,5 +347,38 @@ class UpdateCheckerTest {
             server.shutdown()
         }
     }
-}
 
+    @Test
+    fun releaseIsOfferedOnlyWhenItsApkIsAttached() = kotlinx.coroutines.runBlocking {
+        val server = okhttp3.mockwebserver.MockWebServer()
+        server.start()
+        try {
+            suspend fun check(assets: String, code: Int = 4): ReleaseInfo {
+                server.enqueue(
+                    okhttp3.mockwebserver.MockResponse().setBody(
+                        """{"tag_name":"v1.1.3","html_url":"x","body":"","assets":[$assets]}"""
+                    )
+                )
+                return UpdateChecker.checkForUpdatesFromUrl("1.1.2", code, null, server.url("/latest").toString()).getOrThrow()
+            }
+            val apk = """{"name":"KR4V3R-1.1.3+5-arm64.apk","browser_download_url":"https://example.com/a.apk","size":1}"""
+
+            assertFalse(check("").isUpdateAvailable)
+
+            val ready = check(apk)
+            assertTrue(ready.isUpdateAvailable)
+            assertEquals("1.1.3", ready.versionName)
+            assertEquals(5, ready.versionCode)
+            assertEquals(ApkType.ARM64, ready.apkAssets.single().apkType)
+
+            assertFalse(check(apk, code = 5).isUpdateAvailable)
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    fun updatesComeFromOwnRepository() {
+        assertEquals("https://github.com/RazerDisa/KR4V3R-TG-Proxy2/releases", UpdateChecker.RELEASES_PAGE_URL)
+    }
+}

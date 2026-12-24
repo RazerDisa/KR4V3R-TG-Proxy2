@@ -261,7 +261,7 @@ object UpdateDownloader {
 
                 val request = Request.Builder()
                     .url(downloadUrl)
-                    .header("User-Agent", "Mirrly-TG-Proxy-Downloader/$versionName")
+                    .header("User-Agent", "KR4V3R-Downloader/$versionName")
                     .build()
 
                 val call = client.newCall(request)

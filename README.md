@@ -21,6 +21,8 @@
 
 При выпуске релиза на GitHub (**Releases → Draft a new release**, ветка `kr4v3r`) APK собирается и прикладывается к нему сам: `.github/workflows/release.yml`. Перед этим нужно поднять `versionCode` и `versionName` в `app/build.gradle.kts`.
 
+Приложение само находит новый релиз и предлагает скачать APK. Имя файла вида `KR4V3R-1.1.2+4-arm64.apk` менять нельзя: из него берётся версия.
+
 Один раз нужны секреты в **Settings → Secrets and variables → Actions**:
 
 - `RELEASE_KEYSTORE_BASE64`: файл ключа в base64

@@ -117,7 +117,7 @@ class CrashReportTest {
         val report = createSampleCrashReport()
         val url = report.buildGitHubIssueUrl()
 
-        assertTrue(url.startsWith("https://github.com/MirrlyDev/Mirrly-TG-Proxy/issues/new?"))
+        assertTrue(url.startsWith("https://github.com/RazerDisa/KR4V3R-TG-Proxy2/issues/new?"))
         assertTrue(url.contains("title="))
         assertTrue(url.contains("body="))
 

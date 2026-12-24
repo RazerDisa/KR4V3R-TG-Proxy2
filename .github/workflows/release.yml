@@ -82,11 +82,14 @@ jobs:
             echo "::error::APK подписан другим ключом"
             exit 1
           fi
-          version="$("$tools/aapt2" dump badging "$apk" | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p")"
+          badging="$("$tools/aapt2" dump badging "$apk")"
+          version="$(sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p" <<< "$badging")"
+          code="$(sed -n "s/^package:.*versionCode='\([^']*\)'.*/\1/p" <<< "$badging")"
           if [ "$version" != "${TAG#v}" ]; then
             echo "::warning::Тег $TAG, а версия в app/build.gradle.kts — $version"
           fi
-          mv "$apk" "dist/KR4V3R-$version-arm64.apk"
+          # По «версия+номер» в имени файла приложение узнаёт об обновлении
+          mv "$apk" "dist/KR4V3R-$version+$code-arm64.apk"
 
       - name: Attach APK to the release
         env:

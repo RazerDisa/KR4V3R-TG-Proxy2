@@ -27,6 +27,6 @@ object Brand {
     /** Оригинал: обязательное указание автора (TERMS_OF_USE.md, раздел 5). */
     const val UPSTREAM_REPO_URL = "https://github.com/MirrlyDev/Mirrly-TG-Proxy"
 
-    /** Проверка обновлений оригинала отключена: его APK подписан другим ключом и не встанет поверх. */
-    const val UPDATES_ENABLED = false
+    /** Обновления берутся из релизов KR4V3R, адрес репозитория задан в UpdateChecker. */
+    const val UPDATES_ENABLED = true
 }

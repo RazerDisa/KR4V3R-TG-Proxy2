@@ -119,7 +119,10 @@ data class ReleaseInfo(
 
 object UpdateChecker {
     private const val TAG = "UpdateChecker"
-    private const val GITHUB_API_RELEASES_URL = "https://api.github.com/repos/MirrlyDev/Mirrly-TG-Proxy/releases/latest"
+    /** Репозиторий, из релизов которого приложение берёт обновления. */
+    private const val REPO = "RazerDisa/KR4V3R-TG-Proxy2"
+    const val RELEASES_PAGE_URL = "https://github.com/$REPO/releases"
+    private const val GITHUB_API_RELEASES_URL = "https://api.github.com/repos/$REPO/releases/latest"
     private val HEX64_REGEX = Regex("""^[a-fA-F0-9]{64}$""")
     private val ASSET_VERSION_CODE_REGEX = Regex("""(?i)(?:^|[^0-9a-z])(\d+(?:\.\d+)+)(?:\+|%2B)(\d+)(?:[^0-9]|$)""")
     private val PREFIXED_VERSION_REGEX = Regex("""(?i)(?:^|[\s\-_/\[])v(\d+(?:\.\d+)+)(?=$|[\s\-_+/\]])""")
@@ -158,7 +161,7 @@ object UpdateChecker {
             try {
                 val requestBuilder = Request.Builder()
                     .url(endpointUrl)
-                    .header("User-Agent", "Mirrly-TG-Proxy-AndroidApp/$currentVersion")
+                    .header("User-Agent", "KR4V3R-AndroidApp/$currentVersion")
                     .header("Accept", "application/vnd.github.v3+json")
 
                 val etag = cachedEtag
@@ -180,7 +183,7 @@ object UpdateChecker {
                                 ReleaseInfo(
                                     tagName = "",
                                     versionName = currentVersion,
-                                    htmlUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases",
+                                    htmlUrl = RELEASES_PAGE_URL,
                                     releaseNotes = "",
                                     isUpdateAvailable = false,
                                     downloadUrl = null,
@@ -200,7 +203,7 @@ object UpdateChecker {
 
                             val json = JSONObject(bodyString)
                             val tagName = json.optString("tag_name", "")
-                            val htmlUrl = json.optString("html_url", "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases")
+                            val htmlUrl = json.optString("html_url", RELEASES_PAGE_URL)
                             val bodyText = json.optString("body", "")
                             val isDraft = json.optBoolean("draft", false)
                             val isPrerelease = json.optBoolean("prerelease", false)
@@ -279,7 +282,8 @@ object UpdateChecker {
                                 ?: cleanVersionString(tagName)
                             val latestVerCode = parsedAssetVer?.versionCode
                             val currentVerClean = cleanVersionString(currentVersion)
-                            val isUpdateAvailable = !isDraft && !isPrerelease && isReleaseNewer(
+                            // APK появляется в релизе только после сборки: до этого обновлять нечем
+                            val isUpdateAvailable = !isDraft && !isPrerelease && sortedAssets.isNotEmpty() && isReleaseNewer(
                                 latestVersion = latestVerClean,
                                 latestVersionCode = latestVerCode,
                                 currentVersion = currentVerClean,

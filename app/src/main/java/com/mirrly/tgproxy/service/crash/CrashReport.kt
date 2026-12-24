@@ -132,7 +132,7 @@ data class CrashReport(
     }
 
     fun buildGitHubIssueUrl(): String {
-        val base = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/issues/new"
+        val base = "https://github.com/RazerDisa/KR4V3R-TG-Proxy2/issues/new"
         val titleText = "[Crash] $exceptionClass: ${exceptionMessage.take(70).trim()}"
         val titleParam = urlEncode(titleText)
 

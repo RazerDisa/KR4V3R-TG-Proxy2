@@ -40,7 +40,7 @@ object UpdateManager {
     private const val KEY_CACHED_APK_ASSETS = "cached_apk_assets"
     private const val KEY_LAST_CHECK_TIMESTAMP = "last_update_check_timestamp"
     private const val WORK_NAME = "mirrly_periodic_update_checker"
-    private const val RELEASES_PAGE_URL = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases"
+    private const val RELEASES_PAGE_URL = UpdateChecker.RELEASES_PAGE_URL
 
     // Automatic update check cooldown: 24 hours (eliminates redundant cold-start network calls)
     private const val AUTO_CHECK_COOLDOWN_MS = 24 * 60 * 60 * 1000L
