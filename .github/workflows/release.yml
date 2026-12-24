@@ -1,0 +1,94 @@
+name: Release APK
+
+# Выпуск релиза запускает сборку, готовый APK прикладывается к этому релизу.
+# Нужны секреты репозитория: RELEASE_KEYSTORE_BASE64 и RELEASE_KEYSTORE_PASSWORD.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Тег уже выпущенного релиза, например v1.1.0
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Добавь секреты RELEASE_KEYSTORE_BASE64 и RELEASE_KEYSTORE_PASSWORD: Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.jks"; then
+            echo "::error::RELEASE_KEYSTORE_BASE64 скопирован не полностью"
+            exit 1
+          fi
+          if ! keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass:env KEYSTORE_PASSWORD -alias kr4v3r > /dev/null; then
+            echo "::error::Ключ не открывается: проверь оба секрета"
+            exit 1
+          fi
+
+      - name: Install Android SDK packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;34.0.0" > /dev/null
+
+      - name: Test and build
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: kr4v3r
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          sh ./gradlew :app:testDebugUnitTest :app:assembleRelease \
+            -PsingleAbi=arm64-v8a --console=plain --no-daemon --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
+            -Pkotlin.compiler.execution.strategy=in-process
+
+      - name: Check signature and version
+        env:
+          # Отпечаток ключа KR4V3R: с другим ключом APK не встанет поверх старой версии
+          EXPECTED_CERT: bc5898d18cf2067d31ed39b2199e6f0d84c5de5fb1573f4ed7d2fa8504726aa9
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/KR4V3R-*-universal.apk dist/
+          apk="$(ls dist/*.apk)"
+          tools="$ANDROID_HOME/build-tools/34.0.0"
+          if ! "$tools/apksigner" verify --print-certs "$apk" | grep -q "SHA-256 digest: $EXPECTED_CERT"; then
+            echo "::error::APK подписан другим ключом"
+            exit 1
+          fi
+          version="$("$tools/aapt2" dump badging "$apk" | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p")"
+          if [ "$version" != "${TAG#v}" ]; then
+            echo "::warning::Тег $TAG, а версия в app/build.gradle.kts — $version"
+          fi
+          mv "$apk" "dist/KR4V3R-$version-arm64.apk"
+
+      - name: Attach APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/*.apk --clobber --repo "$GITHUB_REPOSITORY"

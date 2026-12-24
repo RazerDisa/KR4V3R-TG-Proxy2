@@ -17,6 +17,15 @@
 
 Обновление ставится поверх старой версии, только если подписано тем же ключом.
 
+## Релиз
+
+При выпуске релиза на GitHub (**Releases → Draft a new release**, ветка `kr4v3r`) APK собирается и прикладывается к нему сам: `.github/workflows/release.yml`. Перед этим нужно поднять `versionCode` и `versionName` в `app/build.gradle.kts`.
+
+Один раз нужны секреты в **Settings → Secrets and variables → Actions**:
+
+- `RELEASE_KEYSTORE_BASE64`: файл ключа в base64
+- `RELEASE_KEYSTORE_PASSWORD`: пароль ключа
+
 ## Где что менять
 
 - Название и ссылки: `app/src/main/java/com/mirrly/tgproxy/Brand.kt`
