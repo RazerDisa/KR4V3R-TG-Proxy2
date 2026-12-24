@@ -62,7 +62,7 @@ val AmoledBackground = Color(0xFF000000)
 val AmoledSurfaceLow = Color(0xFF08080A)
 val AmoledSurface = Color(0xFF101012)
 val AmoledSurfaceHigh = Color(0xFF18181C)
-val AmoledBorder = Color(0xFF3F2023)
+val AmoledBorder = Color(0xFF582A2E)
 
 val ActiveGreenLed: Color
     @Composable

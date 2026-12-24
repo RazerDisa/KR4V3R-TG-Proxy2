@@ -19,12 +19,6 @@
 package com.mirrly.tgproxy.ui
 
 import android.Manifest
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.navigationBarsPadding
-import com.mirrly.tgproxy.ui.kraver.KraverBottomBar
-import com.mirrly.tgproxy.ui.kraver.KraverBottomBarHeight
-import com.mirrly.tgproxy.ui.kraver.KraverTab
 import com.mirrly.tgproxy.R
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -528,14 +522,14 @@ class MainActivity : ComponentActivity() {
                 }
                 val customWallpaperImage = rememberWallpaperImage(previewFile, customWallpaperRevision)
 
-                var settingsInitialCategory by remember { mutableStateOf<SettingsCategory?>(null) }
+                var settingsInitialCategory by remember { mutableStateOf(SettingsCategory.NETWORK) }
                 var settingsCategoryNonce by remember { mutableIntStateOf(0) }
                 var expandWallpaperOnSettingsOpen by remember { mutableStateOf(false) }
 
                 // Stable callbacks for child screens (Enables Smart Recomposition Skipping)
                 val onOpenSettings = remember {
                     {
-                        settingsInitialCategory = null
+                        settingsInitialCategory = SettingsCategory.NETWORK
                         expandWallpaperOnSettingsOpen = false
                         settingsCategoryNonce++
                         navigateTo("settings")
@@ -551,7 +545,15 @@ class MainActivity : ComponentActivity() {
                 }
                 val onOpenLogs = remember { { navigateTo("logs") } }
                 val onOpenHistory = remember { { navigateTo("history") } }
-                val onOpenUpdate = remember { { navigateTo("update") } }
+                val onOpenUpdate = remember {
+                    {
+                        if (com.mirrly.tgproxy.Brand.UPDATES_ENABLED) {
+                            navigateTo("update")
+                        } else {
+                            Toast.makeText(this@MainActivity, getString(R.string.kr_updates_note), Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
                 val onOpenWorkerGuide = remember {
                     {
                         workerManagerProtocol = null
@@ -624,7 +626,7 @@ class MainActivity : ComponentActivity() {
                 }
 
                 val standardBackdropAlpha = animateFloatAsState(
-                    targetValue = if (currentScreen == "home") 0f else 1f,
+                    targetValue = if (currentScreen == "home") 0f else if (hasCustomWallpaper) 0.48f else 1f,
                     animationSpec = tween(durationMillis = 350, easing = FastOutSlowInEasing),
                     label = "backdropAlpha"
                 )
@@ -1035,7 +1037,7 @@ class MainActivity : ComponentActivity() {
                         label = "sheetBackdropAlpha"
                     )
                     val particlesOn by app.prefsManager.customBackgroundParticlesFlow.collectAsState()
-                    val isCanvasVisible = (hasCustomWallpaper || particlesOn || showOnboarding || showAiChat) && (activeScreens.contains("home") || isWmVisible || showOnboarding || showAiChat || isSheetOpen)
+                    val isCanvasVisible = (hasCustomWallpaper || particlesOn) && (activeScreens.contains("home") || isWmVisible || showOnboarding || showAiChat || isSheetOpen)
                     if (isCanvasVisible) {
                         Box(
                             modifier = Modifier
@@ -1097,9 +1099,9 @@ class MainActivity : ComponentActivity() {
                                     val alphaVal = if (showOnboarding || showAiChat) {
                                         0f
                                     } else if (isHomeTab) {
-                                        wmP * 0.9f
+                                        wmP * 0.48f
                                     } else if (currentScreen == "worker_manager") {
-                                        wmP.coerceIn(0f, 1f) * 0.9f
+                                        wmP.coerceIn(0f, 1f) * 0.48f
                                     } else {
                                         standardBackdropAlpha.value
                                     }
@@ -1129,11 +1131,6 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
-                    val tabInsets = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + KraverBottomBarHeight
-                    val tabModifier = Modifier
-                        .padding(bottom = tabInsets)
-                        .consumeWindowInsets(PaddingValues(bottom = tabInsets))
-
                     // ── 1. HOME SCREEN (Layered & Hardware Blur Cached) ──
                     if (activeScreens.contains("home")) {
                         Box(
@@ -1156,31 +1153,29 @@ class MainActivity : ComponentActivity() {
                                     renderEffect = blurEffect
                                 }
                         ) {
-                            Box(modifier = tabModifier) {
-                                HomeScreen(
-                                    onOpenSettings = onOpenSettings,
-                                    onOpenAutopilot = onOpenAutopilot,
-                                    onOpenLogs = onOpenLogs,
-                                    onOpenHistory = onOpenHistory,
-                                    onOpenUpdate = onOpenUpdate,
-                                    onOpenWorkerGuide = onOpenWorkerGuide,
-                                    onOpenWorkerManager = onOpenWorkerManager,
-                                    onOpenWorkerManagerSection = onOpenWorkerManagerSection,
-                                    onOpenDiagnostics = onOpenDiagnostics,
-                                    onOpenSpeedTest = onOpenSpeedTest,
-                                    onOpenVpnMode = onOpenVpnMode,
-                                    onOpenAiChat = onOpenAiChat,
-                                    onOpenSnake = onOpenSnake,
-                                    onDragWorkerManager = onDragWorkerManager,
-                                    onSettleWorkerManager = onSettleWorkerManager,
-                                    isVpnTabActive = isVpnTabActive,
-                                    onVpnTabChange = { isVpnTabActive = it },
-                                    confirmVpnReplaceRequest = confirmVpnReplaceRequest,
-                                    onConsumeConfirmVpnReplace = { confirmVpnReplaceState.value = false },
-                                    onOpenTelegramChannel = onOpenTelegramChannel,
-                                    isInteractive = (currentScreen == "home" && !showOnboarding && !showAiChat && !isSheetOpen)
-                                )
-                            }
+                            HomeScreen(
+                                onOpenSettings = onOpenSettings,
+                                onOpenAutopilot = onOpenAutopilot,
+                                onOpenLogs = onOpenLogs,
+                                onOpenHistory = onOpenHistory,
+                                onOpenUpdate = onOpenUpdate,
+                                onOpenWorkerGuide = onOpenWorkerGuide,
+                                onOpenWorkerManager = onOpenWorkerManager,
+                                onOpenWorkerManagerSection = onOpenWorkerManagerSection,
+                                onOpenDiagnostics = onOpenDiagnostics,
+                                onOpenSpeedTest = onOpenSpeedTest,
+                                onOpenVpnMode = onOpenVpnMode,
+                                onOpenAiChat = onOpenAiChat,
+                                onOpenSnake = onOpenSnake,
+                                onDragWorkerManager = onDragWorkerManager,
+                                onSettleWorkerManager = onSettleWorkerManager,
+                                isVpnTabActive = isVpnTabActive,
+                                onVpnTabChange = { isVpnTabActive = it },
+                                confirmVpnReplaceRequest = confirmVpnReplaceRequest,
+                                onConsumeConfirmVpnReplace = { confirmVpnReplaceState.value = false },
+                                onOpenTelegramChannel = onOpenTelegramChannel,
+                                isInteractive = (currentScreen == "home" && !showOnboarding && !showAiChat && !isSheetOpen)
+                            )
                         }
                     }
 
@@ -1197,13 +1192,11 @@ class MainActivity : ComponentActivity() {
                                     renderEffect = if (showOnboarding || showAiChat || isSheetOpen) blurCache.getBlurEffect(1f) else null
                                 }
                         ) {
-                            Box(modifier = tabModifier) {
-                                LogsScreen(
-                                    onBack = onNavigateBack,
-                                    onOpenSettings = onOpenSettings,
-                                    isVisible = isLogs
-                                )
-                            }
+                            LogsScreen(
+                                onBack = onNavigateBack,
+                                onOpenSettings = onOpenSettings,
+                                isVisible = isLogs
+                            )
                         }
                     }
 
@@ -1239,58 +1232,27 @@ class MainActivity : ComponentActivity() {
                                     renderEffect = if (showOnboarding || showAiChat || isSheetOpen) blurCache.getBlurEffect(1f) else null
                                 }
                         ) {
-                            Box(modifier = tabModifier) {
-                                SettingsScreen(
-                                    onBack = onNavigateBack,
-                                    onOpenAbout = onOpenAbout,
-                                    onOpenTelegramChannel = onOpenTelegramChannel,
-                                    onOpenUpdate = onOpenUpdate,
-                                    onOpenWorkerGuide = onOpenWorkerGuide,
-                                    onOpenWorkerManager = onOpenWorkerManager,
-                                    onOpenHallOfFame = onOpenHallOfFame,
-                                    onOpenOnboarding = onOpenOnboarding,
-                                    onOpenDiagnosticReport = onOpenDiagnosticReport,
-                                    onOpenSecurityAdvisory = {
-                                        isUnofficialManualOpen = true
-                                        showUnofficialDialog = true
-                                    },
-                                    onOpenAiChat = onOpenAiChatWithPrompt,
-                                    initialIsVpn = isVpnTabActive,
-                                    isActive = currentScreen == "settings" && !showOnboarding && !showAiChat,
-                                    onOpenDiagnostics = onOpenDiagnostics,
-                                    initialCategory = settingsInitialCategory,
-                                    initialCategoryNonce = settingsCategoryNonce,
-                                    expandWallpaperOnOpen = expandWallpaperOnSettingsOpen
-                                )
-                            }
+                            SettingsScreen(
+                                onBack = onNavigateBack,
+                                onOpenAbout = onOpenAbout,
+                                onOpenTelegramChannel = onOpenTelegramChannel,
+                                onOpenUpdate = onOpenUpdate,
+                                onOpenWorkerGuide = onOpenWorkerGuide,
+                                onOpenWorkerManager = onOpenWorkerManager,
+                                onOpenHallOfFame = onOpenHallOfFame,
+                                onOpenOnboarding = onOpenOnboarding,
+                                onOpenDiagnosticReport = onOpenDiagnosticReport,
+                                onOpenSecurityAdvisory = {
+                                    isUnofficialManualOpen = true
+                                    showUnofficialDialog = true
+                                },
+                                onOpenAiChat = onOpenAiChatWithPrompt,
+                                initialIsVpn = isVpnTabActive,
+                                initialCategory = settingsInitialCategory,
+                                initialCategoryNonce = settingsCategoryNonce,
+                                expandWallpaperOnOpen = expandWallpaperOnSettingsOpen
+                            )
                         }
-                    }
-
-                    // ── НИЖНЯЯ ПАНЕЛЬ KR4V3R ──
-                    val mainTab = when (currentScreen) {
-                        "home" -> KraverTab.HOME
-                        "logs" -> KraverTab.LOG
-                        "settings" -> KraverTab.SETTINGS
-                        else -> null
-                    }
-                    if (mainTab != null && !showOnboarding && !showAiChat) {
-                        KraverBottomBar(
-                            selected = mainTab,
-                            onSelect = { tab ->
-                                if (tab != mainTab || tab == KraverTab.SETTINGS) {
-                                    while (screenStack.size > 1) screenStack.removeAt(screenStack.size - 1)
-                                    when (tab) {
-                                        KraverTab.HOME -> Unit
-                                        KraverTab.LOG -> navigateTo("logs")
-                                        KraverTab.SETTINGS -> onOpenSettings()
-                                    }
-                                }
-                            },
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .background(Color.Black)
-                                .navigationBarsPadding()
-                        )
                     }
 
                     // ── 5. WORKER MANAGER SCREEN (Top-to-Bottom Interactive Sheet) ──

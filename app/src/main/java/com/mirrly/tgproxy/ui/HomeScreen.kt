@@ -26,7 +26,10 @@ import android.content.Context
 import android.content.Intent
 import com.mirrly.tgproxy.BuildConfig
 import com.mirrly.tgproxy.core.AppLogger
-import com.mirrly.tgproxy.ui.kraver.*
+import com.mirrly.tgproxy.ui.icon.CentralButtonView
+import com.mirrly.tgproxy.ui.kraver.KrLine
+import com.mirrly.tgproxy.ui.kraver.KraverLogo
+import com.mirrly.tgproxy.ui.kraver.darken
 import com.mirrly.tgproxy.ui.icon.AnimatedUplinkDialIcon
 import com.mirrly.tgproxy.util.findActivity
 import android.net.Uri
@@ -588,7 +591,6 @@ fun HomeScreen(
     val customIconCodeVpn by app.prefsManager.customIconCodeVpnFlow.collectAsState()
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var showConnectDialog by remember { mutableStateOf(false) }
-    var showToolsSheet by remember { mutableStateOf(false) }
     var showSocks5AuthRequiredDialog by remember { mutableStateOf(false) }
     var showSocks5CfAuthRequiredDialog by remember { mutableStateOf(false) }
     var showSocks5OnboardingDialog by remember { mutableStateOf(false) }
@@ -716,24 +718,290 @@ fun HomeScreen(
                     }
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {
-                KraverTopBar(onOpenTools = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    showToolsSheet = true
-                })
-                Spacer(modifier = Modifier.height(12.dp))
-                KraverModeTabs(
-                    labels = listOf("MTProto", "SOCKS5", "VPN"),
-                    selectedIndex = when (displayTab) {
-                        HomeScreenTab.MTPROTO -> 0
-                        HomeScreenTab.SOCKS5 -> 1
-                        HomeScreenTab.VPN -> 2
-                    },
-                    onSelect = { target ->
-                        if (pagerState.currentPage != target) {
-                            coroutineScope.launch { pagerState.animateScrollToPage(target) }
+                // Subtle worker manager pull handle
+                if (isWorkerSwipeEnabled) {
+                    Box(
+                        modifier = Modifier
+                            .padding(bottom = 3.dp)
+                            .width(36.dp)
+                            .height(3.5.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(TextMuted.copy(alpha = 0.32f))
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onOpenWorkerManager(if (activeTab == HomeScreenTab.SOCKS5) com.mirrly.tgproxy.core.ProxyMode.SOCKS5 else com.mirrly.tgproxy.core.ProxyMode.MTPROTO)
+                            }
+                    )
+                }
+
+                // =========================================================================
+                // LEVEL 1: Top row (~38-40 dp, verticalAlignment = CenterVertically)
+                // =========================================================================
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(38.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    // Navigation Icons (Left) - Logs, History, SleepTimer
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(1.dp),
+                        modifier = Modifier.align(Alignment.CenterStart)
+                    ) {
+                        // 1. Logs (Diagnostics)
+                        IconButton(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onOpenLogs()
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            MirrlyIcon(
+                                id = R.drawable.ic_logs,
+                                contentDescription = stringResource(R.string.content_desc_logs),
+                                tint = TextWhite,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+
+                        // 2. Session History (Statistics sessions)
+                        IconButton(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onOpenHistory()
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            MirrlyIcon(
+                                id = R.drawable.ic_history,
+                                contentDescription = stringResource(R.string.content_desc_session_history),
+                                tint = TextWhite,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+
+                        // 3. Sleep Timer (Management time note)
+                        IconButton(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                showSleepTimerDialog = true
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.TopEnd) {
+                                MirrlyIcon(
+                                    id = R.drawable.ic_timer,
+                                    contentDescription = stringResource(R.string.content_desc_sleep_timer),
+                                    tint = if (timerState.isActive) protoColors.primary else TextWhite,
+                                    modifier = Modifier.size(19.dp)
+                                )
+                                if (timerState.isActive) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(6.dp)
+                                            .clip(CircleShape)
+                                            .background(protoColors.primary)
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // Strictly by center: title «Mirrly» + subtle cyber version badge
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.align(Alignment.Center)
+                    ) {
+                        HomeScreenVersionBadge(
+                            version = BuildConfig.VERSION_NAME,
+                            accentColor = protoColors.primary,
+                            hasUpdate = (updateInfo?.isUpdateAvailable == true) && (updateInfo?.isIgnored != true),
+                            onClick = onOpenUpdate
+                        )
+                    }
+
+                    // Actions (Right) - AI Chat, Update, Settings
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(1.dp),
+                        modifier = Modifier.align(Alignment.CenterEnd)
+                    ) {
+                        // 0. Cyber Snake (Autonomous AI Neural Engine & VFX)
+                        IconButton(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onOpenSnake()
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Canvas(modifier = Modifier.size(18.dp)) {
+                                val dotRadius = 1.35.dp.toPx()
+                                val centerY = size.height / 2f
+                                // 3 snake body dots with primary protocol gradient
+                                drawCircle(
+                                    color = protoColors.primary.copy(alpha = 0.45f),
+                                    radius = dotRadius,
+                                    center = Offset(size.width * 0.16f, centerY)
+                                )
+                                drawCircle(
+                                    color = protoColors.primary.copy(alpha = 0.8f),
+                                    radius = dotRadius * 1.15f,
+                                    center = Offset(size.width * 0.38f, centerY)
+                                )
+                                drawCircle(
+                                    color = TextWhite, // Head core
+                                    radius = dotRadius * 1.3f,
+                                    center = Offset(size.width * 0.60f, centerY)
+                                )
+                                // 1 quantum food dot ahead
+                                drawCircle(
+                                    color = Color(0xFFFFB703),
+                                    radius = dotRadius * 1.25f,
+                                    center = Offset(size.width * 0.86f, centerY)
+                                )
+                            }
+                        }
+
+                        // 1. AI Chat (Gemini Neural Network)
+                        IconButton(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onOpenAiChat()
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            MirrlyIcon(
+                                id = R.drawable.ic_ai_chat,
+                                contentDescription = stringResource(R.string.content_desc_ai_chat),
+                                tint = TextWhite,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+
+                        // 2. Update Center (note note)
+                        val hasUpdate = (updateInfo?.isUpdateAvailable == true) && (updateInfo?.isIgnored != true)
+                        IconButton(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onOpenUpdate()
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.TopEnd) {
+                                MirrlyIcon(
+                                    id = R.drawable.ic_refresh,
+                                    contentDescription = stringResource(R.string.content_desc_updates),
+                                    tint = if (hasUpdate) Color(0xFFFFB703) else TextWhite,
+                                    modifier = Modifier.size(19.dp)
+                                )
+                                if (hasUpdate) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(6.5.dp)
+                                            .clip(CircleShape)
+                                            .background(Color(0xFFFFB703))
+                                    )
+                                }
+                            }
+                        }
+
+                        // 6. Settings (note)
+                        IconButton(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onOpenSettings()
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            MirrlyIcon(
+                                id = R.drawable.ic_settings,
+                                contentDescription = stringResource(R.string.action_settings),
+                                tint = TextWhite,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(2.dp))
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    KraverLogo()
+                    if (com.mirrly.tgproxy.Brand.TELEGRAM_URL.isNotBlank()) {
+                        TelegramChannelCapsuleButton(
+                            onClick = {
+                                runCatching {
+                                    context.startActivity(
+                                        android.content.Intent(
+                                            android.content.Intent.ACTION_VIEW,
+                                            android.net.Uri.parse(com.mirrly.tgproxy.Brand.TELEGRAM_URL)
+                                        )
+                                    )
+                                }
+                            }
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(3.dp))
+
+                // =========================================================================
+                // LEVEL 2: note note note (note MTProto | SOCKS5 | VPN + note)
+                // =========================================================================
+                ProtocolSwitcherHeader(
+                    currentTab = displayTab,
+                    onSelectTab = { newTab ->
+                        val targetPage = when (newTab) {
+                            HomeScreenTab.MTPROTO -> 0
+                            HomeScreenTab.SOCKS5 -> 1
+                            HomeScreenTab.VPN -> 2
+                        }
+                        if (pagerState.currentPage != targetPage) {
+                            coroutineScope.launch {
+                                pagerState.animateScrollToPage(targetPage)
+                            }
                         }
                     },
-                    modifier = Modifier.padding(horizontal = 14.dp)
+                    activeWorker = activeWorker,
+                    activeWorkerMtproto = activeWorkerMtproto,
+                    activeWorkerSocks5 = activeWorkerSocks5,
+                    protoColors = protoColors,
+                    vpnColors = effectiveVpnColors,
+                    isSwitching = isSwitching,
+                    onSwitchProtocol = { target ->
+                        switchProtocol(target)
+                    },
+                    onOpenWorkerManager = onOpenWorkerManager,
+                    uplinkMode = uplinkMode,
+                    vpnUplinkMode = vpnUplinkMode,
+                    warpProfile = warpProfile,
+                    onOpenUplinkState = { showUplinkStateDialog = true },
+                    onOpenVpnInfo = {
+                        if (com.mirrly.tgproxy.service.masque.VpnEngineBridge.USE_MASQUE_PRIMARY) {
+                            showMasqueAccountSheet = true
+                        } else {
+                            showVpnServerSelectorSheet = true
+                        }
+                    },
+                    useWorkerMtproto = useWorkerMtproto,
+                    socks5UplinkMode = socks5UplinkMode,
+                    pagerProgress = pagerProgress.value,
+                    showRonButton = isRonButtonEnabled,
+                    isRonCelebrating = isRonCelebrating,
+                    onRonClick = {
+                        ronTriggerNonce++
+                    },
+                    onRonOriginPositioned = { origin ->
+                        ronOriginInRoot = origin
+                    }
                 )
             }
         },
@@ -777,12 +1045,14 @@ fun HomeScreen(
             val isVeryCompactHeight = screenHeight < 620.dp
 
             val baseRingSize = when {
-                isVeryCompactHeight -> 165.dp
-                isCompactHeight -> 190.dp
-                else -> 215.dp
+                isVeryCompactHeight -> 215.dp
+                isCompactHeight -> 250.dp
+                else -> 340.dp
             }
             val ringSize = baseRingSize * orbitalSpheresScale
-            val powerIconSize = ringSize * (175f / 220f)
+            // Затмение занимает всё поле, векторные кнопки из настроек остаются прежнего размера
+            fun centralSize(presetId: String) =
+                if (presetId == "default" || presetId.isBlank()) ringSize else ringSize * 0.52f
 
             val testBanner = context.findActivity<MainActivity>()?.testBannerState?.value
             var showDonationBanner by remember(testBanner) {
@@ -857,6 +1127,18 @@ fun HomeScreen(
                     vpnPalette = systemVpnColors
                 )
                 val effectivePageVpnColors = if (isCustomTheme) pageTabColors else systemVpnColors
+
+                val pagePowerInteractionSource = remember(page) { MutableInteractionSource() }
+                val isPagePowerPressed by pagePowerInteractionSource.collectIsPressedAsState()
+
+                val pageSpringScaleState = animateFloatAsState(
+                    targetValue = if (isPagePowerPressed) 0.86f else 1.00f,
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessLow
+                    ),
+                    label = "powerSpringScale_$page"
+                )
 
                 // Dynamic unified vertical Column preventing any overlap across all screen ratios & DPIs
                 Column(
@@ -997,160 +1279,552 @@ fun HomeScreen(
                 } else {
                     false
                 }
-                val onPower: () -> Unit = power@{
-                        if (pageTab == HomeScreenTab.VPN) {
-                            val now = System.currentTimeMillis()
-                            if (now - lastPowerClickMs < 450L) return@power
-                            lastPowerClickMs = now
+                val pageShouldShowUplinkNotice = pageHasNoCustomWorker
+                var isPageUplinkNoticeVisible by remember(page) { mutableStateOf(false) }
 
-                            HapticHelper.performTapClick(context)
-                            handleVpnPrimaryAction("orb click")
-                            return@power
-                        }
-                        if (pendingState != null || isSwitching) return@power
-                        val now = System.currentTimeMillis()
-                        if (now - lastPowerClickMs < 450L) return@power
-                        lastPowerClickMs = now
-
-                        HapticHelper.performTapClick(context)
-                        val targetMode = if (pageIsSocks5) com.mirrly.tgproxy.core.ProxyMode.SOCKS5 else com.mirrly.tgproxy.core.ProxyMode.MTPROTO
-                        val isRunningThisProtocol = (pageIsSocks5 && app.config.isSocks5Mode && isProxyRunning) ||
-                                                   (!pageIsSocks5 && !app.config.isSocks5Mode && isProxyRunning)
-
-                        val serviceIntent = Intent(context, ProxyForegroundService::class.java)
-                        try {
-                            if (isRunningThisProtocol && (currentState == ProxyUiState.CONNECTED || currentState == ProxyUiState.CONNECTING)) {
-                                pendingState = ProxyUiState.DISCONNECTING
-                                serviceIntent.action = ProxyForegroundService.ACTION_STOP
-                                context.startService(serviceIntent)
-                            } else {
-                                if (app.config.proxyMode != targetMode) {
-                                    switchProtocol(targetMode)
-                                }
-                                if (pageIsSocks5) {
-                                    if (socks5UplinkMode != 1 && app.config.getEffectiveCfDomain().isBlank() && activeWorkerSocks5.domain.isBlank()) {
-                                        HapticHelper.performTapClick(context)
-                                        showSocks5CfAuthRequiredDialog = true
-                                        return@power
-                                    }
-                                } else {
-                                    if (useWorkerMtproto && app.config.getEffectiveCfDomain().isBlank() && activeWorkerMtproto.domain.isBlank()) {
-                                        HapticHelper.performTapClick(context)
-                                        showSocks5CfAuthRequiredDialog = true
-                                        return@power
-                                    }
-                                }
-                                pendingState = ProxyUiState.CONNECTING
-                                serviceIntent.action = ProxyForegroundService.ACTION_START
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                    context.startForegroundService(serviceIntent)
-                                } else {
-                                    context.startService(serviceIntent)
-                                }
-                            }
-                        } catch (e: Exception) {
-                            pendingState = null
-                            AppLogger.e("HomeScreen", "Proxy service switch error: ${e.message}")
-                        }
-                }
-
-                val vpnUptimeMs = if (VpnEngineBridge.USE_MASQUE_PRIMARY) masqueStatus.uptimeMs else vpnStatus.uptimeMs
-                val failure = server.stats.lastFailureType
-                val statusDetail = when (pageCurrentState) {
-                    ProxyUiState.CONNECTED -> {
-                        val uptime = kraverUptime(if (pageIsVpn) vpnUptimeMs / 1000L else telemetry.uptimeSeconds)
-                        val waiting = !pageIsVpn && telemetry.activeConns == 0 && !telemetry.isLiveTrafficActive &&
-                            !telemetry.isCalibrating && telemetry.healthScore == 0 && telemetry.pingMs < 0
-                        if (waiting && telemetry.uptimeSeconds > 5) "$uptime · ${stringResource(R.string.status_waiting_network)}" else uptime
-                    }
-                    ProxyUiState.CONNECTING -> preflightMessage.takeIf { !pageIsVpn && it.isNotBlank() }
-                        ?: stringResource(R.string.kr_wait)
-                    ProxyUiState.DISCONNECTING -> stringResource(R.string.kr_wait)
-                    ProxyUiState.DISCONNECTED -> {
-                        val problem = if (pageIsVpn) {
-                            masqueStatus.errorMessage.orEmpty()
-                        } else if (failure != com.mirrly.tgproxy.core.FailureType.NONE) {
-                            ConnectionHealthFormatter.formatFailureForUser(context, failure)
-                        } else {
-                            ""
-                        }
-                        problem.ifBlank { stringResource(R.string.kr_tap_to_connect) }
+                LaunchedEffect(pageShouldShowUplinkNotice) {
+                    if (pageShouldShowUplinkNotice) {
+                        delay(500)
+                        isPageUplinkNoticeVisible = true
+                    } else {
+                        isPageUplinkNoticeVisible = false
                     }
                 }
 
-                // ─── 2. ЗАТМЕНИЕ (кнопка питания) ───
-                KraverEclipseButton(
-                    state = pageCurrentState,
-                    onClick = onPower,
-                    animated = !isAnimationsDisabled && isAppResumed && isInteractive && page == pagerState.currentPage,
+                val isPageUplinkNoticeShowing = (!pageIsVpn && isPageUplinkNoticeVisible && pageShouldShowUplinkNotice)
+                val pageButtonInertiaOffsetY by animateDpAsState(
+                    targetValue = if (isPageUplinkNoticeShowing) (-4).dp else 0.dp,
+                    animationSpec = spring(
+                        dampingRatio = 0.88f,
+                        stiffness = Spring.StiffnessLow
+                    ),
+                    label = "buttonInertiaOffsetY_$page"
+                )
+
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                )
+                        .onGloballyPositioned { coords ->
+                            if (page == pagerState.currentPage) {
+                                val pos = coords.positionInRoot()
+                                val sz = coords.size
+                                mascotCenterYInRoot = pos.y + sz.height * 0.5f
+                                mascotSizePx = with(densityScope) { ringSize.toPx() }
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(ringSize)
+                            .graphicsLayer {
+                                val s = pageSpringScaleState.value
+                                val isVisiblePage = page == pagerState.currentPage
+                                val jumpScaleX = if (isVisiblePage) ronMascotMotion.scaleX else 1f
+                                val jumpScaleY = if (isVisiblePage) ronMascotMotion.scaleY else 1f
+                                val jumpY = if (isVisiblePage) ronMascotMotion.translationYPx else 0f
+                                val spinY = if (isVisiblePage) ronMascotMotion.rotationYDeg else 0f
+                                val tiltZ = if (isVisiblePage) ronMascotMotion.rotationZDeg else 0f
+                                translationY = pageButtonInertiaOffsetY.toPx() + jumpY
+                                scaleX = s * jumpScaleX
+                                scaleY = s * jumpScaleY
+                                rotationY = spinY
+                                rotationZ = tiltZ
+                                cameraDistance = 16f * density
+                            }
+                            .clickable(
+                                interactionSource = pagePowerInteractionSource,
+                                indication = null
+                            ) {
+                                if (pageTab == HomeScreenTab.VPN) {
+                                    val now = System.currentTimeMillis()
+                                    if (now - lastPowerClickMs < 450L) return@clickable
+                                    lastPowerClickMs = now
 
-                // ─── 3. СОСТОЯНИЕ И ДЕЙСТВИЯ ───
-                KraverStatus(state = pageCurrentState, detail = statusDetail)
-                Spacer(modifier = Modifier.height(if (isCompactHeight) 10.dp else 18.dp))
+                                    HapticHelper.performTapClick(context)
+                                    handleVpnPrimaryAction("orb click")
+                                    return@clickable
+                                }
+                                if (pendingState != null || isSwitching) return@clickable
+                                val now = System.currentTimeMillis()
+                                if (now - lastPowerClickMs < 450L) return@clickable
+                                lastPowerClickMs = now
 
-                if (pageCurrentState == ProxyUiState.CONNECTED) {
-                    val received = if (pageIsVpn) masqueStatus.rxBytes else server.stats.totalBytesReceived.get()
-                    val sent = if (pageIsVpn) masqueStatus.txBytes else server.stats.totalBytesSent.get()
-                    KraverStats(
-                        received = android.text.format.Formatter.formatFileSize(context, received),
-                        sent = android.text.format.Formatter.formatFileSize(context, sent),
-                        pingMs = if (pageIsVpn) null else telemetry.pingMs,
-                        onClick = onOpenDiagnostics
-                    )
-                } else {
-                    KraverCard {
-                        if (pageIsVpn) {
-                            KraverRow(
-                                icon = R.drawable.ic_kr_shield,
-                                title = stringResource(R.string.kr_vpn_account),
-                                onClick = { showMasqueAccountSheet = true }
+                                HapticHelper.performTapClick(context)
+                                val targetMode = if (pageIsSocks5) com.mirrly.tgproxy.core.ProxyMode.SOCKS5 else com.mirrly.tgproxy.core.ProxyMode.MTPROTO
+                                val isRunningThisProtocol = (pageIsSocks5 && app.config.isSocks5Mode && isProxyRunning) ||
+                                                           (!pageIsSocks5 && !app.config.isSocks5Mode && isProxyRunning)
+
+                                val serviceIntent = Intent(context, ProxyForegroundService::class.java)
+                                try {
+                                    if (isRunningThisProtocol && (currentState == ProxyUiState.CONNECTED || currentState == ProxyUiState.CONNECTING)) {
+                                        pendingState = ProxyUiState.DISCONNECTING
+                                        serviceIntent.action = ProxyForegroundService.ACTION_STOP
+                                        context.startService(serviceIntent)
+                                    } else {
+                                        if (app.config.proxyMode != targetMode) {
+                                            switchProtocol(targetMode)
+                                        }
+                                        if (pageIsSocks5) {
+                                            if (socks5UplinkMode != 1 && app.config.getEffectiveCfDomain().isBlank() && activeWorkerSocks5.domain.isBlank()) {
+                                                HapticHelper.performTapClick(context)
+                                                showSocks5CfAuthRequiredDialog = true
+                                                return@clickable
+                                            }
+                                        } else {
+                                            if (useWorkerMtproto && app.config.getEffectiveCfDomain().isBlank() && activeWorkerMtproto.domain.isBlank()) {
+                                                HapticHelper.performTapClick(context)
+                                                showSocks5CfAuthRequiredDialog = true
+                                                return@clickable
+                                            }
+                                        }
+                                        pendingState = ProxyUiState.CONNECTING
+                                        serviceIntent.action = ProxyForegroundService.ACTION_START
+                                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                            context.startForegroundService(serviceIntent)
+                                        } else {
+                                            context.startService(serviceIntent)
+                                        }
+                                    }
+                                } catch (e: Exception) {
+                                    pendingState = null
+                                    AppLogger.e("HomeScreen", "Proxy service switch error: ${e.message}")
+                                }
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (pageTab == HomeScreenTab.VPN) {
+                            CentralButtonView(
+                                protocol = "vpn",
+                                presetId = centralButtonIconVpn,
+                                customCode = customIconCodeVpn,
+                                state = pageCurrentState,
+                                isSocks5 = false,
+                                customColors = effectivePageVpnColors,
+                                modifier = Modifier.size(centralSize(centralButtonIconVpn))
                             )
                         } else {
-                            KraverRow(
-                                icon = R.drawable.ic_kr_route,
-                                title = stringResource(R.string.kr_route),
-                                value = stringResource(
-                                    when {
-                                        pageHasNoCustomWorker -> R.string.kr_need_worker
-                                        autoPilotEnabled -> R.string.kr_auto
-                                        else -> R.string.kr_manual
-                                    }
-                                ),
-                                onClick = {
-                                    when {
-                                        pageHasNoCustomWorker -> onOpenWorkerManager(pageProxyMode)
-                                        autoPilotEnabled -> onOpenAutopilot()
-                                        else -> showUplinkSwitcherSheet = true
-                                    }
-                                }
+                            CentralButtonView(
+                                protocol = if (pageIsSocks5) "socks5" else "mtproto",
+                                presetId = if (pageIsSocks5) centralButtonIconSocks5 else centralButtonIconMtproto,
+                                customCode = if (pageIsSocks5) customIconCodeSocks5 else customIconCodeMtproto,
+                                state = pageCurrentState,
+                                isSocks5 = pageIsSocks5,
+                                customColors = pageTabColors,
+                                modifier = Modifier.size(centralSize(if (pageIsSocks5) centralButtonIconSocks5 else centralButtonIconMtproto))
                             )
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(if (isCompactHeight) 10.dp else 16.dp))
-                KraverPrimaryButton(
-                    icon = R.drawable.ic_send,
-                    text = stringResource(R.string.kr_open_telegram),
-                    highlighted = pageCurrentState == ProxyUiState.CONNECTED,
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        when {
-                            pageIsVpn -> openTelegramApp(context)
-                            pageCurrentState == ProxyUiState.CONNECTED ->
-                                applyToTelegramPackages(context, server.getTelegramUrl())
-                            else -> Toast.makeText(
-                                context,
-                                context.getString(R.string.msg_start_proxy_first),
-                                Toast.LENGTH_SHORT
-                            ).show()
+
+                // ─── 3. BOTTOM SECTION (Lower controls) ───
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animateContentSize(
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioLowBouncy,
+                                stiffness = Spring.StiffnessLow
+                            )
+                        ),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (pageTab == HomeScreenTab.VPN) {
+                        // ─── VPN MODE DASHBOARD (AMOLED Transparent) ───
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = Color.Transparent,
+                                modifier = Modifier.springPress(onClick = {
+                                    val now = System.currentTimeMillis()
+                                    if (now - lastPowerClickMs < 450L) return@springPress
+                                    lastPowerClickMs = now
+
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    handleVpnPrimaryAction("badge click")
+                                })
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                                ) {
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = when (vpnState) {
+                                            VpnUiState.CONNECTED -> effectivePageVpnColors.primary
+                                            VpnUiState.CONNECTING, VpnUiState.DISCONNECTING -> Color(0xFFFF9E00)
+                                            VpnUiState.DISCONNECTED -> Color(0xFF353C4F)
+                                        },
+                                        modifier = Modifier.size(6.dp)
+                                    ) {}
+
+                                    val statusVpnText = when (vpnState) {
+                                        VpnUiState.CONNECTED -> stringResource(R.string.status_vpn_enabled)
+                                        VpnUiState.CONNECTING -> stringResource(R.string.status_vpn_connecting)
+                                        VpnUiState.DISCONNECTING -> stringResource(R.string.status_vpn_disconnecting)
+                                        VpnUiState.DISCONNECTED -> stringResource(R.string.status_vpn_disabled)
+                                    }
+
+                                    Text(
+                                        text = statusVpnText,
+                                        color = if (vpnState == VpnUiState.CONNECTED) TextWhite else TextMuted,
+                                        fontSize = if (isCompactHeight) 13.5.sp else 14.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.1.sp
+                                    )
+
+                                    if (vpnState == VpnUiState.CONNECTED) {
+                                        Box(
+                                            modifier = Modifier
+                                                .width(1.dp)
+                                                .height(13.dp)
+                                                .background(effectivePageVpnColors.primary.copy(alpha = 0.35f))
+                                        )
+
+                                        val displayedUptimeMs = if (VpnEngineBridge.USE_MASQUE_PRIMARY) {
+                                            masqueStatus.uptimeMs
+                                        } else {
+                                            vpnStatus.uptimeMs
+                                        }
+                                        RollingNumberText(
+                                            text = formatUptime(displayedUptimeMs / 1000L),
+                                            color = effectivePageVpnColors.primary,
+                                            fontSize = if (isCompactHeight) 13.5.sp else 14.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            letterSpacing = 1.1.sp
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        Text(
+                            text = if (VpnEngineBridge.USE_MASQUE_PRIMARY) {
+                                when (vpnState) {
+                                    VpnUiState.CONNECTED -> stringResource(R.string.masque_home_desc_connected)
+                                    else -> stringResource(R.string.masque_home_desc_idle)
+                                }
+                            } else {
+                                when (vpnState) {
+                                    VpnUiState.CONNECTED -> stringResource(R.string.status_vpn_system_connected_desc)
+                                    else -> stringResource(R.string.status_vpn_system_mode_desc)
+                                }
+                            },
+                            color = TextMuted,
+                            fontSize = if (isCompactHeight) 11.sp else 11.5.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+
+                        Spacer(modifier = Modifier.height(if (isCompactHeight) 6.dp else 10.dp))
+
+                        if (VpnEngineBridge.USE_MASQUE_PRIMARY) {
+                            MasqueVpnHomePanel(
+                                isCompact = isCompactHeight,
+                                vpnState = vpnState,
+                                vpnStatus = masqueStatus,
+                                vpnColors = effectivePageVpnColors,
+                                onTapAccount = { showMasqueAccountSheet = true },
+                                onTapSplitTunnel = { showSplitTunnelAppsDialog = true }
+                            )
+                        } else {
+                            VpnInfoWidget(
+                                isCompact = isCompactHeight,
+                                vpnState = vpnState,
+                                vpnColors = effectivePageVpnColors,
+                                vpnUplinkMode = vpnUplinkMode,
+                                onTapServers = { showVpnServerSelectorSheet = true },
+                                onTapCustomProfiles = { showCustomProfilesSheet = true }
+                            )
+
+                            Spacer(modifier = Modifier.height(if (isCompactHeight) 6.dp else 10.dp))
+
+                            VpnActionDock(
+                                onTapDns = { showVpnDnsDialog = true },
+                                onTapSplitTunnel = { showSplitTunnelAppsDialog = true },
+                                splitTunnelCount = vpnSplitTunnelPackages.size
+                            )
+                        }
+                    } else {
+                        // SOCKS5 Uplink / Worker Info Notice (Smooth expanding/shrinking from center with staggered delay)
+                        AnimatedVisibility(
+                            visible = isPageUplinkNoticeVisible && pageShouldShowUplinkNotice,
+                            enter = scaleIn(
+                                initialScale = 0.92f,
+                                animationSpec = spring(
+                                    dampingRatio = 0.88f,
+                                    stiffness = Spring.StiffnessLow
+                                ),
+                                transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
+                            ) + expandVertically(
+                                animationSpec = spring(
+                                    dampingRatio = 0.88f,
+                                    stiffness = Spring.StiffnessLow
+                                ),
+                                expandFrom = Alignment.CenterVertically
+                            ) + fadeIn(animationSpec = tween(400, easing = LinearOutSlowInEasing)),
+                            exit = scaleOut(
+                                targetScale = 0.94f,
+                                animationSpec = tween(350, easing = FastOutSlowInEasing),
+                                transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
+                            ) + shrinkVertically(
+                                animationSpec = tween(350, easing = FastOutSlowInEasing),
+                                shrinkTowards = Alignment.CenterVertically
+                            ) + fadeOut(animationSpec = tween(280, easing = FastOutSlowInEasing))
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = Color(0xFFF38020).copy(alpha = 0.08f),
+                                border = BorderStroke(1.dp, Color(0xFFF38020).copy(alpha = 0.35f)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 20.dp)
+                                    .padding(bottom = if (isCompactHeight) 5.dp else 7.dp)
+                                    .clickable {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        onOpenWorkerManager(if (pageIsSocks5) com.mirrly.tgproxy.core.ProxyMode.SOCKS5 else com.mirrly.tgproxy.core.ProxyMode.MTPROTO)
+                                    }
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.wm_dev_workers_removed_title),
+                                        color = Color(0xFFF38020),
+                                        fontSize = if (isCompactHeight) 10.5.sp else 11.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = stringResource(R.string.wm_dev_workers_removed_reason),
+                                        color = TextWhite.copy(alpha = 0.85f),
+                                        fontSize = if (isCompactHeight) 9.5.sp else 10.5.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = stringResource(R.string.wm_dev_workers_removed_desc),
+                                        color = TextMuted,
+                                        fontSize = if (isCompactHeight) 9.sp else 10.sp,
+                                        textAlign = TextAlign.Center,
+                                        lineHeight = if (isCompactHeight) 12.sp else 13.5.sp
+                                    )
+                                }
+                            }
+                        }
+
+                        // Unified Central Time & Sleep Timer Capsule (Cyber aesthetic)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        ) {
+                            HomeUptimeStatusBadge(
+                                telemetryState = telemetryState,
+                                currentState = pageCurrentState,
+                                preflightStage = preflightStage,
+                                autoPilotStatus = autoPilotStatus,
+                                warmPoolStatus = warmPoolStatus,
+                                timerState = timerState,
+                                protoColors = pageTabColors,
+                                isCompactHeight = isCompactHeight,
+                                onShowSleepTimer = { showSleepTimerDialog = true }
+                            )
+                        }
+
+                        // User-friendly Status line (Reflects active protocol and uplink mode)
+                        HomeStatusSubtitleText(
+                            telemetryState = telemetryState,
+                            currentState = pageCurrentState,
+                            isSocks5 = pageIsSocks5,
+                            socks5UplinkMode = socks5UplinkMode,
+                            preflightMessage = preflightMessage,
+                            lastFailureType = server.stats.lastFailureType,
+                            protoColors = pageTabColors,
+                            isCompactHeight = isCompactHeight,
+                            onOpenUplinkStateDialog = { showUplinkStateDialog = true }
+                        )
+
+                        if (!isVpnTabActive) {
+                            val diagCode = autoPilotStatus?.appliedProfile?.diagnosisCode ?: "OK"
+                            val hasWarnDiag = autoPilotEnabled && diagCode != "OK" && autoPilotStatus?.isRunning != true
+                            val apPillText = when {
+                                !autoPilotEnabled -> stringResource(R.string.autopilot_home_pill_off)
+                                autoPilotStatus?.isRunning == true -> stringResource(
+                                    R.string.autopilot_home_pill_active,
+                                    autoPilotStatus?.progressPercent ?: 5
+                                )
+                                diagCode == "REGIONAL_WHITELIST" -> stringResource(R.string.autopilot_diag_short_whitelist)
+                                diagCode == "TSPU_CDN_THROTTLED" -> stringResource(R.string.autopilot_diag_short_tspu)
+                                diagCode == "DEGRADED_OR_RATE_LIMITED" -> stringResource(R.string.autopilot_diag_short_degraded)
+                                diagCode == "OFFLINE" -> stringResource(R.string.autopilot_diag_short_offline)
+                                else -> stringResource(R.string.autopilot_home_pill_ready)
+                            }
+                            val pillTint = when {
+                                !autoPilotEnabled -> TextMuted
+                                hasWarnDiag -> Color(0xFFF59E0B)
+                                else -> pageTabColors.primary
+                            }
+                            Surface(
+                                onClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    onOpenAutopilot()
+                                },
+                                shape = RoundedCornerShape(12.dp),
+                                color = Color.Transparent,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (autoPilotEnabled) pillTint.copy(alpha = 0.5f) else AmoledBorder
+                                ),
+                                modifier = Modifier.padding(top = 4.dp)
+                            ) {
+                                Text(
+                                    text = apPillText,
+                                    color = pillTint,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    letterSpacing = 0.6.sp,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(if (isCompactHeight) 6.dp else 10.dp))
+
+                        // ─── UNIFIED NETWORK DASHBOARD WIDGET (SPEEDS + SQI ORB + WSPOOL GRAPH) ───
+                        UnifiedNetworkDashboardWidget(
+                            telemetryState = telemetryState,
+                            currentState = pageCurrentState,
+                            isSocks5 = pageIsSocks5,
+                            protoColors = pageTabColors,
+                            warmPoolStatus = warmPoolStatus,
+                            isCompactHeight = isCompactHeight,
+                            isAnimationsDisabled = isAnimationsDisabled,
+                            isAppResumed = isAppResumed,
+                        onOpenSpeedTest = onOpenSpeedTest,
+                            onOpenDiagnostics = onOpenDiagnostics,
+                            onShowUplinkSwitcher = {
+                                if (autoPilotEnabled) {
+                                    onOpenAutopilot()
+                                } else {
+                                    showUplinkSwitcherSheet = true
+                                }
+                            }
+                        )
+
+                        Spacer(modifier = Modifier.height(if (isCompactHeight) 6.dp else 8.dp))
+
+                        // Action Buttons Dock (Always visible, requiring Proxy ON)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            // Left Action: Copy Link
+                            Surface(
+                                onClick = {
+                                    if (pageCurrentState != ProxyUiState.CONNECTED) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        Toast.makeText(context, context.getString(R.string.msg_start_proxy_first), Toast.LENGTH_SHORT).show()
+                                    } else {
+                                        val tgUrl = server.getTelegramUrl()
+                                        val label = if (pageIsSocks5) "SOCKS5" else "MTProto"
+                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                        val clip = ClipData.newPlainText("Telegram Proxy", tgUrl)
+                                        clipboard.setPrimaryClip(clip)
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        Toast.makeText(context, context.getString(R.string.msg_link_copied, label), Toast.LENGTH_SHORT).show()
+                                    }
+                                },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(44.dp)
+                                    .springPress(),
+                                shape = RoundedCornerShape(12.dp),
+                                color = Color.Transparent,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (pageCurrentState == ProxyUiState.CONNECTED) pageTabColors.primary.copy(alpha = 0.35f) else AmoledBorder
+                                )
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center,
+                                    modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp)
+                                ) {
+                                    MirrlyIcon(
+                                        id = R.drawable.ic_copy,
+                                        contentDescription = stringResource(R.string.action_copy),
+                                        tint = if (pageCurrentState == ProxyUiState.CONNECTED) TextWhite else TextMuted.copy(alpha = 0.5f),
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        stringResource(R.string.action_copy),
+                                        color = if (pageCurrentState == ProxyUiState.CONNECTED) TextWhite else TextMuted.copy(alpha = 0.5f),
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 13.sp,
+                                        maxLines = 1,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+
+                            // Right Action: Apply to Telegram
+                            Surface(
+                                onClick = {
+                                    if (pageCurrentState != ProxyUiState.CONNECTED) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        Toast.makeText(context, context.getString(R.string.msg_start_proxy_first), Toast.LENGTH_SHORT).show()
+                                    } else {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        val tgUrl = server.getTelegramUrl()
+                                        applyToTelegramPackages(context, tgUrl)
+                                    }
+                                },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(44.dp)
+                                    .springPress(),
+                                shape = RoundedCornerShape(12.dp),
+                                color = if (pageCurrentState == ProxyUiState.CONNECTED) pageTabColors.primary.darken(0.78f) else Color.Transparent,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (pageCurrentState == ProxyUiState.CONNECTED) pageTabColors.primary.copy(alpha = 0.70f) else AmoledBorder
+                                )
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center,
+                                    modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp)
+                                ) {
+                                    MirrlyIcon(
+                                        id = R.drawable.ic_send,
+                                        contentDescription = stringResource(R.string.action_to_telegram),
+                                        tint = if (pageCurrentState == ProxyUiState.CONNECTED) TextWhite else TextMuted.copy(alpha = 0.5f),
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        stringResource(R.string.action_to_telegram),
+                                        color = if (pageCurrentState == ProxyUiState.CONNECTED) TextWhite else TextMuted.copy(alpha = 0.5f),
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 13.sp,
+                                        maxLines = 1,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
                         }
                     }
-                )
-                Spacer(modifier = Modifier.height(if (isCompactHeight) 6.dp else 12.dp))
+                }
             } // end of Column
             } // end of HorizontalPager
 
@@ -1199,27 +1873,6 @@ fun HomeScreen(
                         }
                     )
                 }
-            }
-
-            if (showToolsSheet) {
-                KraverToolsSheet(
-                    onDismiss = { showToolsSheet = false },
-                    onServers = { onOpenWorkerManager(if (isSocks5) com.mirrly.tgproxy.core.ProxyMode.SOCKS5 else com.mirrly.tgproxy.core.ProxyMode.MTPROTO) },
-                    onCopyLink = {
-                        if (server.isRunning) {
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            clipboard.setPrimaryClip(ClipData.newPlainText("Telegram Proxy", server.getTelegramUrl()))
-                            val label = if (isSocks5) "SOCKS5" else "MTProto"
-                            Toast.makeText(context, context.getString(R.string.msg_link_copied, label), Toast.LENGTH_SHORT).show()
-                        } else {
-                            Toast.makeText(context, context.getString(R.string.msg_start_proxy_first), Toast.LENGTH_SHORT).show()
-                        }
-                    },
-                    onSpeedTest = onOpenSpeedTest,
-                    onTimer = { showSleepTimerDialog = true },
-                    onHistory = onOpenHistory,
-                    onAssistant = onOpenAiChat
-                )
             }
 
             if (showSleepTimerDialog) {
@@ -2378,17 +3031,6 @@ private val telegramPackages = listOf(
     "org.thunderdog.challegram"
 )
 
-/** Просто открывает установленный Telegram: в режиме VPN ссылка на прокси не нужна. */
-private fun openTelegramApp(context: Context) {
-    val launch = telegramPackages.firstNotNullOfOrNull { context.packageManager.getLaunchIntentForPackage(it) }
-    if (launch == null) {
-        Toast.makeText(context, context.getString(R.string.err_tg_client_not_found), Toast.LENGTH_SHORT).show()
-        return
-    }
-    runCatching { context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        .onFailure { Toast.makeText(context, context.getString(R.string.err_tg_open_client), Toast.LENGTH_SHORT).show() }
-}
-
 fun applyToTelegramPackages(context: Context, url: String) {
     val pm = context.packageManager
     val uri = Uri.parse(url)
@@ -3389,7 +4031,7 @@ fun ProtocolSwitcherHeader(
     val density = LocalDensity.current
 
     val dragOffsetX = remember { Animatable(0f) }
-    val capsuleHeight = 31.dp
+    val capsuleHeight = 40.dp
 
     val prefs = remember { com.mirrly.tgproxy.MirrlyApplication.instance.prefsManager }
     val isCustomTheme by prefs.isCustomThemeEnabledFlow.collectAsState()
@@ -3423,7 +4065,7 @@ fun ProtocolSwitcherHeader(
             val maxCenteredCapsule = (rowMaxWidth - ronReservedWidth * 2f).coerceAtLeast(0.dp)
             val canKeepCapsuleCentered = maxCenteredCapsule >= 216.dp
             val capsuleWidth = if (canKeepCapsuleCentered) {
-                minOf(252.dp, maxCenteredCapsule)
+                minOf(360.dp, maxCenteredCapsule - 12.dp)
             } else {
                 (rowMaxWidth - ronReservedWidth - 4.dp).coerceIn(192.dp, 252.dp)
             }
@@ -3455,8 +4097,9 @@ fun ProtocolSwitcherHeader(
                     modifier = Modifier
                         .width(capsuleWidth)
                         .height(capsuleHeight)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(20.dp))
                         .background(Color.Transparent)
+                        .border(1.dp, KrLine, RoundedCornerShape(20.dp))
                         .pointerInput(tabWidth) {
                             detectHorizontalDragGestures(
                                 onDragStart = {
@@ -3530,13 +4173,11 @@ fun ProtocolSwitcherHeader(
                             .offset(x = totalOffsetX.coerceIn(0.dp, tabWidth * 2))
                             .width(tabWidth)
                             .fillMaxHeight()
-                            .padding(2.5.dp)
-                            .clip(RoundedCornerShape(13.dp))
-                            .background(switcherAccentColor.copy(alpha = 0.16f))
-                            .border(
-                                1.dp,
-                                switcherAccentColor.copy(alpha = 0.55f),
-                                RoundedCornerShape(13.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(switcherAccentColor.darken(0.87f), switcherAccentColor.darken(0.58f))
+                                )
                             )
                     )
 
@@ -3565,8 +4206,8 @@ fun ProtocolSwitcherHeader(
                         ) {
                             Text(
                                 text = "MTProto",
-                                color = if (currentTab == HomeScreenTab.MTPROTO) switcherAccentColor else TextMuted,
-                                fontSize = 11.5.sp,
+                                color = if (currentTab == HomeScreenTab.MTPROTO) TextWhite else TextWhite.copy(alpha = 0.78f),
+                                fontSize = 14.sp,
                                 fontWeight = if (currentTab == HomeScreenTab.MTPROTO) FontWeight.Bold else FontWeight.Medium,
                                 letterSpacing = 0.3.sp,
                                 maxLines = 1
@@ -3593,8 +4234,8 @@ fun ProtocolSwitcherHeader(
                         ) {
                             Text(
                                 text = "SOCKS5",
-                                color = if (currentTab == HomeScreenTab.SOCKS5) switcherAccentColor else TextMuted,
-                                fontSize = 11.5.sp,
+                                color = if (currentTab == HomeScreenTab.SOCKS5) TextWhite else TextWhite.copy(alpha = 0.78f),
+                                fontSize = 14.sp,
                                 fontWeight = if (currentTab == HomeScreenTab.SOCKS5) FontWeight.Bold else FontWeight.Medium,
                                 letterSpacing = 0.3.sp,
                                 maxLines = 1
@@ -3620,8 +4261,8 @@ fun ProtocolSwitcherHeader(
                         ) {
                             Text(
                                 text = "VPN",
-                                color = if (currentTab == HomeScreenTab.VPN) switcherAccentColor else TextMuted,
-                                fontSize = 11.5.sp,
+                                color = if (currentTab == HomeScreenTab.VPN) TextWhite else TextWhite.copy(alpha = 0.78f),
+                                fontSize = 14.sp,
                                 fontWeight = if (currentTab == HomeScreenTab.VPN) FontWeight.Bold else FontWeight.Medium,
                                 letterSpacing = 0.3.sp,
                                 maxLines = 1
@@ -3890,7 +4531,7 @@ fun LiquidWaveQualityCircle(
     }
 
     val baseColor = when {
-        isProxyActive && isCalibrating -> Color(0xFF38BDF8)
+        isProxyActive && isCalibrating -> Color(0xFFFF6A5E)
         score < 50 -> Color(0xFFFF0055)
         score < 75 -> Color(0xFFFFB703)
         customColor != null -> customColor

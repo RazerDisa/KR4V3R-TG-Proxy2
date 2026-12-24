@@ -54,6 +54,7 @@ import com.mirrly.tgproxy.R
 import com.mirrly.tgproxy.ui.AnimatedWarpCloud
 import com.mirrly.tgproxy.ui.AnimatedWarpGlider
 import com.mirrly.tgproxy.ui.ProxyUiState
+import com.mirrly.tgproxy.ui.kraver.KraverEclipse
 import com.mirrly.tgproxy.ui.theme.VpnUiState
 import com.mirrly.tgproxy.ui.theme.LocalProtocolColors
 import com.mirrly.tgproxy.ui.theme.ProtocolColors
@@ -98,6 +99,7 @@ fun CentralButtonView(
     val effGlow = glowIntensity ?: prefGlow
 
     val isVpn = protocol.equals("vpn", ignoreCase = true)
+    val animationsDisabled by app.prefsManager.animationsDisabledFlow.collectAsState()
 
     val scaledModifier = modifier.graphicsLayer {
         scaleX = effScale
@@ -105,6 +107,12 @@ fun CentralButtonView(
     }
 
     when {
+        presetId == "default" || presetId.isBlank() || (presetId == "custom" && customCode.isBlank()) ->
+            KraverEclipse(
+                state = state,
+                animated = !animationsDisabled,
+                modifier = scaledModifier
+            )
         isVpn -> {
             if (presetId == "custom" && customCode.isNotBlank()) {
                 AnimatedDynamicVectorButton(
@@ -171,16 +179,11 @@ fun CentralButtonView(
                 modifier = scaledModifier
             )
         }
-        else -> {
-            // По умолчанию (default) для MTProto и SOCKS5: официальный маскот Mirrly (котик + самолётик)
-            AnimatedMirrlyLogo(
-                state = state,
-                protocolColors = customColors,
-                strokeWidthDp = effStroke,
-                glowIntensity = effGlow,
-                modifier = scaledModifier
-            )
-        }
+        else -> KraverEclipse(
+            state = state,
+            animated = !animationsDisabled,
+            modifier = scaledModifier
+        )
     }
 }
 

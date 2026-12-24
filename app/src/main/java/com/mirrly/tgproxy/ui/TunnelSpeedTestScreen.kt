@@ -1067,7 +1067,7 @@ private fun SpeedMetricsGrid(
             title = stringResource(R.string.speed_test_stat_ping),
             value = if (state.pingMs > 0) "${state.pingMs}" else "—",
             unit = "мс",
-            accentColor = Color(0xFF38BDF8),
+            accentColor = Color(0xFFFF6A5E),
             compact = compact
         )
         MetricDivider(compact)
@@ -1370,7 +1370,7 @@ private fun SpeedTestSummaryReportCard(
                     modifier = Modifier.weight(1f),
                     title = "EDGE · ${report.edgeColo}",
                     rttMs = report.edgeRttMs,
-                    accentColor = Color(0xFF38BDF8),
+                    accentColor = Color(0xFFFF6A5E),
                     compact = compact
                 )
             }
@@ -1397,7 +1397,7 @@ private fun SpeedTestSummaryReportCard(
                 iconRes = R.drawable.ic_diag_voip,
                 scenarioTitle = stringResource(R.string.speed_test_suit_voice),
                 verdict = report.voiceVerdict,
-                accentColor = Color(0xFF38BDF8),
+                accentColor = Color(0xFFFF6A5E),
                 compact = compact
             )
             SuitabilityRow(

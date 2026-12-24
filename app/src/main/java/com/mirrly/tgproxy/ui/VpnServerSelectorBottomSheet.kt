@@ -706,7 +706,7 @@ private fun calculateServerLoad(
     val (color, segments) = when {
         basePercentage <= 18 -> Pair(Color(0xFF10B981), 1)
         basePercentage <= 30 -> Pair(Color(0xFF34D399), 1)
-        basePercentage <= 45 -> Pair(Color(0xFF38BDF8), 2)
+        basePercentage <= 45 -> Pair(Color(0xFFFF6A5E), 2)
         else -> Pair(Color(0xFFF59E0B), 3)
     }
 

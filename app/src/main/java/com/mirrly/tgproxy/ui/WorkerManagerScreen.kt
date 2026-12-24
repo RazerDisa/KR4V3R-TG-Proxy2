@@ -899,7 +899,7 @@ fun WorkerManagerScreen(
                                 fontWeight = FontWeight.Medium,
                                 color = when (currentSection) {
                                     ManagerSection.DEPLOY -> Color(0xFFF38020)
-                                    ManagerSection.GUIDE -> Color(0xFF38BDF8)
+                                    ManagerSection.GUIDE -> Color(0xFFFF6A5E)
                                     else -> activeProtoColor
                                 },
                                 maxLines = 1,
@@ -1073,7 +1073,7 @@ fun WorkerManagerScreen(
 
                 // 2. Guide Section (Full-width row underneath the 4 tabs)
                 val isGuideSelected = currentSection == ManagerSection.GUIDE
-                val guideColor = Color(0xFF38BDF8)
+                val guideColor = Color(0xFFFF6A5E)
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = Color.Transparent,
@@ -2385,7 +2385,7 @@ private fun WorkerNotOwnedSheet(
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = Color.Transparent,
-                    border = BorderStroke(1.dp, Color(0xFF38BDF8)),
+                    border = BorderStroke(1.dp, Color(0xFFFF6A5E)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(44.dp)
@@ -2398,7 +2398,7 @@ private fun WorkerNotOwnedSheet(
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(
                             text = "Открыть инструкцию",
-                            color = Color(0xFF38BDF8),
+                            color = Color(0xFFFF6A5E),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -2898,14 +2898,14 @@ private fun ManualWorkerGuideContent(
                     Surface(
                         shape = RoundedCornerShape(10.dp),
                         color = Color.Transparent,
-                        border = BorderStroke(1.dp, Color(0xFF38BDF8)),
+                        border = BorderStroke(1.dp, Color(0xFFFF6A5E)),
                         modifier = Modifier.size(36.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             MirrlyIcon(
                                 id = R.drawable.ic_diag_cloudflare,
                                 contentDescription = null,
-                                tint = Color(0xFF38BDF8),
+                                tint = Color(0xFFFF6A5E),
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -2920,7 +2920,7 @@ private fun ManualWorkerGuideContent(
                         Text(
                             text = "Cloudflare Dashboard",
                             fontSize = 11.sp,
-                            color = Color(0xFF38BDF8),
+                            color = Color(0xFFFF6A5E),
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -2939,7 +2939,7 @@ private fun ManualWorkerGuideContent(
             stepNumber = "1",
             title = stringResource(R.string.wm_guide_step1_title),
             desc = stringResource(R.string.wm_guide_step1_desc),
-            accentColor = Color(0xFF38BDF8)
+            accentColor = Color(0xFFFF6A5E)
         ) {
             Surface(
                 shape = RoundedCornerShape(10.dp),
@@ -2975,7 +2975,7 @@ private fun ManualWorkerGuideContent(
             stepNumber = "2",
             title = stringResource(R.string.wm_guide_step2_title),
             desc = stringResource(R.string.wm_guide_step2_desc),
-            accentColor = Color(0xFF38BDF8)
+            accentColor = Color(0xFFFF6A5E)
         )
 
         // Step 3: Script & Code
@@ -2983,7 +2983,7 @@ private fun ManualWorkerGuideContent(
             stepNumber = "3",
             title = stringResource(R.string.wm_guide_step3_title),
             desc = stringResource(R.string.wm_guide_step3_desc),
-            accentColor = Color(0xFF38BDF8)
+            accentColor = Color(0xFFFF6A5E)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -2992,7 +2992,7 @@ private fun ManualWorkerGuideContent(
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = Color.Transparent,
-                    border = BorderStroke(1.dp, Color(0xFF38BDF8)),
+                    border = BorderStroke(1.dp, Color(0xFFFF6A5E)),
                     modifier = Modifier
                         .weight(1f)
                         .height(38.dp)
@@ -3013,7 +3013,7 @@ private fun ManualWorkerGuideContent(
                         MirrlyIcon(
                             id = R.drawable.ic_copy,
                             contentDescription = null,
-                            tint = Color(0xFF38BDF8),
+                            tint = Color(0xFFFF6A5E),
                             modifier = Modifier.size(13.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -3021,7 +3021,7 @@ private fun ManualWorkerGuideContent(
                             text = stringResource(R.string.wm_guide_step3_btn_copy),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF38BDF8)
+                            color = Color(0xFFFF6A5E)
                         )
                     }
                 }
@@ -3072,7 +3072,7 @@ private fun ManualWorkerGuideContent(
             stepNumber = "4",
             title = stringResource(R.string.wm_guide_step5_title),
             desc = stringResource(R.string.wm_guide_step5_desc),
-            accentColor = Color(0xFF38BDF8)
+            accentColor = Color(0xFFFF6A5E)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -3093,11 +3093,11 @@ private fun ManualWorkerGuideContent(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = TextWhite,
                         unfocusedTextColor = TextWhite,
-                        focusedBorderColor = Color(0xFF38BDF8),
+                        focusedBorderColor = Color(0xFFFF6A5E),
                         unfocusedBorderColor = AmoledBorder,
                         focusedContainerColor = Color.Transparent,
                         unfocusedContainerColor = Color.Transparent,
-                        cursorColor = Color(0xFF38BDF8)
+                        cursorColor = Color(0xFFFF6A5E)
                     ),
                     shape = RoundedCornerShape(10.dp)
                 )

@@ -235,7 +235,7 @@ fun NetworkDiagnosticScreen(
             ) {
                 // 1. LEFT HERO CARD: CHATS & MEDIA
                 val chatColor = when {
-                    isProxyActive && isCalibrating -> Color(0xFF38BDF8)
+                    isProxyActive && isCalibrating -> Color(0xFFFF6A5E)
                     chatScore >= 90 -> Color(0xFF00FF87)
                     chatScore >= 75 -> Color(0xFF00E676)
                     chatScore >= 50 -> Color(0xFFFFB703)
@@ -312,7 +312,7 @@ fun NetworkDiagnosticScreen(
                 // 2. RIGHT HERO CARD: CALLS & VIDEO (SOCKS5) OR THREAD POOL (MTPROTO)
                 val mosColor = when {
                     mosScore >= 4.20 -> Color(0xFF00FF87)
-                    mosScore >= 3.80 -> Color(0xFF38BDF8)
+                    mosScore >= 3.80 -> Color(0xFFFF6A5E)
                     mosScore >= 3.10 -> Color(0xFFFF6A5E)
                     mosScore >= 2.40 -> Color(0xFFFFB703)
                     else -> Color(0xFFFF0055)
@@ -375,7 +375,7 @@ fun NetworkDiagnosticScreen(
                                     text = if (isProxyActive) mosGrade else stringResource(R.string.nd_stopped),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Medium,
-                                    color = if (isProxyActive && isCalibrating) Color(0xFF38BDF8) else mosColor,
+                                    color = if (isProxyActive && isCalibrating) Color(0xFFFF6A5E) else mosColor,
                                     maxLines = 1
                                 )
                             }
@@ -387,7 +387,7 @@ fun NetworkDiagnosticScreen(
                             }
                             val poolColor = when {
                                 !isProxyActive -> TextMuted
-                                warmTarget > 0 && warmReady == 0 -> Color(0xFF38BDF8)
+                                warmTarget > 0 && warmReady == 0 -> Color(0xFFFF6A5E)
                                 isCustomTheme -> customAccentColor
                                 else -> Color(0xFF00FF87)
                             }
@@ -580,7 +580,7 @@ fun NetworkDiagnosticScreen(
                     Column {
                         DiagnosticMetricRow(
                             iconRes = R.drawable.ic_diag_rtt,
-                            iconColor = Color(0xFF38BDF8),
+                            iconColor = Color(0xFFFF6A5E),
                             title = stringResource(R.string.nd_rtt_title),
                             value = if (pingMs > 0) stringResource(R.string.unit_ms_val, pingMs) else "—",
                             badgeText = if (pingMs in 1..100) stringResource(R.string.nd_badge_excellent) else if (pingMs <= 200) stringResource(R.string.nd_badge_normal) else stringResource(R.string.nd_badge_elevated),
@@ -614,7 +614,7 @@ fun NetworkDiagnosticScreen(
                                 else -> stringResource(R.string.nd_badge_failures)
                             },
                             badgeColor = when {
-                                isProxyActive && isCalibrating -> Color(0xFF38BDF8)
+                                isProxyActive && isCalibrating -> Color(0xFFFF6A5E)
                                 successRate >= 95 -> Color(0xFF00FF87)
                                 successRate >= 75 -> Color(0xFFFFB703)
                                 else -> Color(0xFFFF0055)
@@ -634,11 +634,11 @@ fun NetworkDiagnosticScreen(
                         if (isSocks5) {
                             DiagnosticMetricRow(
                                 iconRes = R.drawable.ic_diag_voip,
-                                iconColor = Color(0xFF38BDF8),
+                                iconColor = Color(0xFFFF6A5E),
                                 title = stringResource(R.string.nd_calls_quality_title),
                                 value = if (isProxyActive && pingMs > 0) "${String.format(java.util.Locale.US, "%.2f", mosScore)} / 4.50 (${mosGrade})" else "—",
                                 badgeText = if (isProxyActive && pingMs > 0) (if (isCallRecommended) stringResource(R.string.nd_badge_hd_voice) else stringResource(R.string.nd_badge_noise)) else stringResource(R.string.nd_badge_waiting),
-                                badgeColor = if (isProxyActive && pingMs > 0) mosBadgeColor else Color(0xFF38BDF8),
+                                badgeColor = if (isProxyActive && pingMs > 0) mosBadgeColor else Color(0xFFFF6A5E),
                                 onInfoClick = { infoKey = "mos" }
                             )
                         } else {
@@ -716,13 +716,13 @@ fun NetworkDiagnosticScreen(
                         }
                         val cfColor = when {
                             lastFailureType == FailureType.RATE_LIMITED_429 -> Color(0xFFFF0055)
-                            isProxyActive && isCalibrating && !isLiveTraffic -> Color(0xFF38BDF8)
+                            isProxyActive && isCalibrating && !isLiveTraffic -> Color(0xFFFF6A5E)
                             pingMs in 1..250 || isLiveTraffic -> Color(0xFF00FF87)
                             else -> Color(0xFFFFB703)
                         }
                         DiagnosticMetricRow(
                             iconRes = R.drawable.ic_diag_cloudflare,
-                            iconColor = Color(0xFF38BDF8),
+                            iconColor = Color(0xFFFF6A5E),
                             title = stringResource(R.string.nd_cf_segment_title),
                             value = cfValue,
                             badgeText = cfBadge,
@@ -735,7 +735,7 @@ fun NetworkDiagnosticScreen(
                         val bloatBadgeColor = when {
                             bufferbloatGrade.startsWith("A+") -> Color(0xFF00FF87)
                             bufferbloatGrade.startsWith("A") -> Color(0xFF00E676)
-                            bufferbloatGrade.startsWith("B") -> Color(0xFF38BDF8)
+                            bufferbloatGrade.startsWith("B") -> Color(0xFFFF6A5E)
                             bufferbloatGrade.startsWith("C") -> Color(0xFFFFB703)
                             else -> Color(0xFFFF0055)
                         }
@@ -811,7 +811,7 @@ fun NetworkDiagnosticScreen(
                             title = stringResource(R.string.nd_active_worker_title),
                             value = workerDisplayValue,
                             badgeText = workerBadgeText,
-                            badgeColor = Color(0xFF38BDF8),
+                            badgeColor = Color(0xFFFF6A5E),
                             onInfoClick = { infoKey = "active_worker" }
                         )
 
@@ -1196,7 +1196,7 @@ fun LiveLatencySparklineCard(
                     SparklineStatPill(
                         label = stringResource(R.string.nd_label_avg),
                         value = if (isProxyActive && avgRtt > 0) stringResource(R.string.unit_ms_val, avgRtt) else "—",
-                        color = Color(0xFF38BDF8)
+                        color = Color(0xFFFF6A5E)
                     )
                     SparklineStatPill(
                         label = stringResource(R.string.nd_label_max),
@@ -1348,7 +1348,7 @@ fun LiveLatencySparklineCard(
                                     val dotColor = when {
                                         !pointData.isSuccess || pointData.rttMs <= 0 -> Color(0xFFFF0055)
                                         pointData.rttMs <= 80 -> Color(0xFF00FF87)
-                                        pointData.rttMs <= 180 -> Color(0xFF38BDF8)
+                                        pointData.rttMs <= 180 -> Color(0xFFFF6A5E)
                                         else -> Color(0xFFFFB703)
                                     }
 
@@ -1479,9 +1479,9 @@ fun ContentReadinessGrid(
     }
     val textBadgeColor = when {
         !isProxyActive -> TextMuted
-        isCalibrating -> Color(0xFF38BDF8)
+        isCalibrating -> Color(0xFFFF6A5E)
         pingMs in 1..80 -> Color(0xFF00FF87)
-        pingMs in 81..180 -> Color(0xFF38BDF8)
+        pingMs in 81..180 -> Color(0xFFFF6A5E)
         else -> Color(0xFFFFB703)
     }
 
@@ -1502,7 +1502,7 @@ fun ContentReadinessGrid(
     }
     val mediaBadgeColor = when {
         !isProxyActive -> TextMuted
-        isCalibrating -> Color(0xFF38BDF8)
+        isCalibrating -> Color(0xFFFF6A5E)
         successRate >= 95 -> Color(0xFF00FF87)
         successRate >= 75 -> Color(0xFFFFB703)
         else -> Color(0xFFFF0055)
@@ -1526,7 +1526,7 @@ fun ContentReadinessGrid(
     val filesBadgeColor = when {
         !isProxyActive -> TextMuted
         bufferbloatMs <= 25 -> Color(0xFFFF5A4A)
-        bufferbloatMs <= 75 -> Color(0xFF38BDF8)
+        bufferbloatMs <= 75 -> Color(0xFFFF6A5E)
         else -> Color(0xFFFFB703)
     }
 
@@ -1551,7 +1551,7 @@ fun ContentReadinessGrid(
         !isProxyActive -> TextMuted
         !isSocks5 -> Color(0xFFFF5A4A)
         mosScore >= 4.20 -> Color(0xFF00FF87)
-        mosScore >= 3.80 -> Color(0xFF38BDF8)
+        mosScore >= 3.80 -> Color(0xFFFF6A5E)
         mosScore >= 3.10 -> Color(0xFFFFB703)
         else -> Color(0xFFFF0055)
     }
@@ -1587,7 +1587,7 @@ fun ContentReadinessGrid(
             ) {
                 ContentReadinessItem(
                     iconRes = R.drawable.ic_send,
-                    iconColor = Color(0xFF38BDF8),
+                    iconColor = Color(0xFFFF6A5E),
                     title = stringResource(R.string.nd_ready_chats_title),
                     statusText = textStatus,
                     badgeText = textBadge,
@@ -1779,7 +1779,7 @@ fun HopByHopBottleneckRadar(
     val (bottleneckTitle, bottleneckColor) = when {
         !isProxyActive -> Pair(stringResource(R.string.nd_proxy_stopped), TextMuted)
         lastFailureType == FailureType.RATE_LIMITED_429 -> Pair(stringResource(R.string.nd_bn_429), Color(0xFFFF0055))
-        isCalibrating -> Pair(stringResource(R.string.verdict_calibrating_desc), Color(0xFF38BDF8))
+        isCalibrating -> Pair(stringResource(R.string.verdict_calibrating_desc), Color(0xFFFF6A5E))
         lastFailureType == FailureType.DPI_BLOCKED -> Pair(stringResource(R.string.nd_bn_dpi), Color(0xFFFF0055))
         lastFailureType == FailureType.TLS_HANDSHAKE_FAILED -> Pair(stringResource(R.string.nd_bn_tls), Color(0xFFFF0055))
         jitterMs > 40L -> Pair(stringResource(R.string.nd_bn_radio, jitterMs), Color(0xFFFFB703))

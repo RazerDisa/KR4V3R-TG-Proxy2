@@ -51,6 +51,7 @@ fun SettingsAppearanceTab(
     val accent = LocalProtocolColors.current.primary
     val isHomeModeSwipeEnabled by prefs.isHomeModeSwipeEnabledFlow.collectAsState()
     val isWorkerSwipeEnabled by prefs.isWorkerSwipeEnabledFlow.collectAsState()
+    val isRonButtonEnabled by prefs.ronButtonEnabledFlow.collectAsState()
 
     Column(
         modifier = Modifier
@@ -68,6 +69,20 @@ fun SettingsAppearanceTab(
                     expandedInfoKey = expandedInfoKey,
                     onToggleInfo = onToggleInfo,
                     onInfoClick = onDeepInfoClick
+                )
+                SettingsRowDivider()
+                SettingsThemeAccentCard(
+                    expandedInfoKey = expandedInfoKey,
+                    onToggleInfo = onToggleInfo,
+                    onInfoClick = onDeepInfoClick
+                )
+                SettingsRowDivider()
+                SettingsCentralButtonsCard(
+                    accentColor = accent,
+                    expandedInfoKey = expandedInfoKey,
+                    onToggleInfo = onToggleInfo,
+                    onInfoClick = onDeepInfoClick,
+                    onOpenAiChat = onOpenAiChat
                 )
                 SettingsRowDivider()
                 SettingsAppIconCard(
@@ -126,6 +141,24 @@ fun SettingsAppearanceTab(
                     onToggleInfo = onToggleInfo,
                     accentColor = accent,
                     leadingIcon = R.drawable.ic_arrow_down
+                )
+            }
+        }
+
+        // ── 3. ПРИКОЛЮШКИ ПОДПИСЧИКОВ ─────────────────────────────────────────
+        Column(modifier = Modifier.fillMaxWidth()) {
+            SettingsGroupHeader(title = stringResource(R.string.settings_group_subscriber_perks))
+            SettingsGroupCard {
+                SettingsSwitchRow(
+                    rowKey = "perks_ron_button",
+                    title = stringResource(R.string.settings_ron_button_title),
+                    inlineDesc = stringResource(R.string.settings_inline_ron_button),
+                    checked = isRonButtonEnabled,
+                    onCheckedChange = { prefs.setRonButtonEnabled(it) },
+                    expandedInfoKey = expandedInfoKey,
+                    onToggleInfo = onToggleInfo,
+                    accentColor = accent,
+                    leadingIcon = R.drawable.ic_star
                 )
             }
         }

@@ -774,7 +774,7 @@ fun VpnDnsSelectorDialog(
                 val isCustom = mode == VpnDnsMode.CUSTOM
                 val dnsAccent = when {
                     isComss && isSelected -> Color(0xFF10B981)
-                    isCustom && isSelected -> Color(0xFF3B82F6)
+                    isCustom && isSelected -> Color(0xFFFF2020)
                     isSelected -> vpnColors.primary
                     else -> AmoledBorder
                 }
@@ -855,7 +855,7 @@ fun VpnDnsSelectorDialog(
                                         fontSize = 12.5.sp,
                                         fontFamily = FontFamily.Monospace
                                     ),
-                                    cursorBrush = SolidColor(Color(0xFF3B82F6)),
+                                    cursorBrush = SolidColor(Color(0xFFFF2020)),
                                     modifier = Modifier.fillMaxWidth(),
                                     decorationBox = { innerTextField ->
                                         Box(

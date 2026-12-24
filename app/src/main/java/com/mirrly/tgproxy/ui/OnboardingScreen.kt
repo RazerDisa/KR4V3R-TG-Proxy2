@@ -139,10 +139,6 @@ fun OnboardingScreen(
     val haptic = LocalHapticFeedback.current
     val coroutineScope = rememberCoroutineScope()
     val totalSteps = 7
-    // KR4V3R: выбор обоев (1) и обзор кастомизации (2) не показываются
-    val visibleSteps = listOf(0, 3, 4, 5, 6)
-    fun nextStep(step: Int) = visibleSteps.firstOrNull { it > step } ?: step
-    fun previousStep(step: Int) = visibleSteps.lastOrNull { it < step } ?: step
     var currentLang by remember(initialLanguage) { mutableStateOf(initialLanguage) }
     var currentStep by rememberSaveable(initialStep) { mutableIntStateOf(initialStep.coerceIn(0, totalSteps - 1)) } // 0: Язык, 1: Выбор фона, 2: Кастомизация, 3: Прокси Telegram, 4: VPN и аплинки, 5: Работа в фоне, 6: Быстрый старт
 
@@ -248,7 +244,7 @@ fun OnboardingScreen(
     BackHandler {
         if (currentStep > 0) {
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            currentStep = previousStep(currentStep)
+            currentStep -= 1
         } else {
             executeExit()
         }
@@ -315,7 +311,7 @@ fun OnboardingScreen(
                         border = BorderStroke(1.dp, ActiveGreenLed.copy(alpha = 0.50f))
                     ) {
                         Text(
-                            text = "${visibleSteps.indexOf(currentStep) + 1} / ${visibleSteps.size}",
+                            text = "${currentStep + 1} / $totalSteps",
                             color = ActiveGreenLed,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -331,7 +327,7 @@ fun OnboardingScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    for (i in visibleSteps) {
+                    for (i in 0 until totalSteps) {
                         val isSelected = i == currentStep
                         val barWidth by animateDpAsState(
                             targetValue = if (isSelected) 36.dp else 12.dp,
@@ -542,7 +538,7 @@ fun OnboardingScreen(
                                     onClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         if (currentStep > 0) {
-                                            currentStep = previousStep(currentStep)
+                                            currentStep -= 1
                                         } else {
                                             executeExit()
                                         }
@@ -582,7 +578,7 @@ fun OnboardingScreen(
                                 onClick = {
                                     HapticHelper.performTapClick(context)
                                     if (currentStep < totalSteps - 1) {
-                                        currentStep = nextStep(currentStep)
+                                        currentStep += 1
                                     } else {
                                         executeExit()
                                     }

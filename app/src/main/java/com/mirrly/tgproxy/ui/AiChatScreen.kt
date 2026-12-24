@@ -2086,7 +2086,7 @@ fun parseInlineMarkdown(text: String): AnnotatedString {
                         withStyle(
                             style = SpanStyle(
                                 fontFamily = FontFamily.Monospace,
-                                color = Color(0xFF00E5FF),
+                                color = Color(0xFFFF2020),
                                 background = Color.Transparent
                             )
                         ) {
@@ -2262,7 +2262,7 @@ fun ThinkingAccordion(
  */
 fun Modifier.runningBeamBorder(
     isExecuting: Boolean,
-    color: Color = Color(0xFF00E5FF)
+    color: Color = Color(0xFFFF2020)
 ): Modifier = composed {
     if (!isExecuting) {
         return@composed this.border(

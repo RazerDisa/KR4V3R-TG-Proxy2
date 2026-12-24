@@ -18,13 +18,6 @@
 
 package com.mirrly.tgproxy.ui
 
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.ui.res.stringResource
-import com.mirrly.tgproxy.ui.kraver.KraverLanguageSheet
-import com.mirrly.tgproxy.ui.kraver.KraverSettingsActions
-import com.mirrly.tgproxy.ui.kraver.KraverSettingsHeader
-import com.mirrly.tgproxy.ui.kraver.KraverSettingsList
 import android.app.Activity
 import android.graphics.RenderEffect
 import android.graphics.Shader
@@ -95,13 +88,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-private fun languageLabelRes(code: String): Int = when (code) {
-    "ru" -> R.string.settings_language_ru
-    "en" -> R.string.settings_language_en
-    "fa" -> R.string.settings_language_fa
-    else -> R.string.settings_language_system
-}
-
 @Suppress("UNUSED_PARAMETER")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -119,9 +105,7 @@ fun SettingsScreen(
     onOpenSecurityAdvisory: () -> Unit = {},
     onOpenAiChat: ((String?) -> Unit)? = null,
     initialIsVpn: Boolean = false,
-    isActive: Boolean = true,
-    onOpenDiagnostics: () -> Unit = {},
-    initialCategory: SettingsCategory? = null,
+    initialCategory: SettingsCategory = SettingsCategory.NETWORK,
     initialCategoryNonce: Int = 0,
     expandWallpaperOnOpen: Boolean = false
 ) {
@@ -394,18 +378,6 @@ fun SettingsScreen(
     }
 
     var selectedCategory by rememberSaveable { mutableStateOf(initialCategory) }
-    var showLanguageSheet by remember { mutableStateOf(false) }
-    val autoPilotEnabled by app.prefsManager.autoPilotEnabledFlow.collectAsState()
-    val appLanguage by app.prefsManager.appLanguageFlow.collectAsState()
-    BackHandler(enabled = isActive && selectedCategory != null) { selectedCategory = null }
-    if (showLanguageSheet) {
-        KraverLanguageSheet(
-            options = listOf("system", "ru", "en", "fa").map { it to stringResource(languageLabelRes(it)) },
-            selected = appLanguage,
-            onSelect = onLanguageChange,
-            onDismiss = { showLanguageSheet = false }
-        )
-    }
     val scrollState = rememberScrollState()
 
     LaunchedEffect(initialCategoryNonce) {
@@ -430,30 +402,11 @@ fun SettingsScreen(
                 .then(langBlurModifier),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            val openCategory = selectedCategory
-            if (openCategory == null) {
-                Column(
-                    modifier = Modifier
-                        .adaptiveContainerWidth(600.dp)
-                        .statusBarsPadding()
-                ) {
-                    KraverSettingsHeader(stringResource(R.string.action_settings))
-                }
-            } else {
-                SettingsTopBar(
-                    title = stringResource(
-                        when (openCategory) {
-                            SettingsCategory.NETWORK ->
-                                if (activeProtocolMode == SettingsProtocolMode.VPN) R.string.kr_vpn_dns else R.string.kr_network
-                            SettingsCategory.AUTOPILOT -> R.string.kr_autopilot
-                            SettingsCategory.APPEARANCE -> R.string.kr_appearance
-                            SettingsCategory.SYSTEM -> R.string.kr_system
-                            SettingsCategory.ABOUT -> R.string.kr_about
-                        }
-                    ),
-                    onBack = { selectedCategory = null }
-                )
-            }
+            SettingsTopBar(
+                selectedCategory = selectedCategory,
+                onSelectCategory = { selectedCategory = it },
+                onBack = onBack
+            )
 
             Column(
                 modifier = Modifier
@@ -463,7 +416,7 @@ fun SettingsScreen(
                     .verticalScroll(scrollState)
                     .padding(
                         top = 4.dp,
-                        bottom = 12.dp
+                        bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 20.dp
                     )
                     .adaptiveContentPadding()
             ) {
@@ -473,36 +426,6 @@ fun SettingsScreen(
                 label = "settingsCategoryCrossfade"
             ) { category ->
                 when (category) {
-                    null -> KraverSettingsList(
-                        autopilotEnabled = autoPilotEnabled,
-                        languageLabel = stringResource(languageLabelRes(appLanguage)),
-                        versionLabel = com.mirrly.tgproxy.BuildConfig.VERSION_NAME,
-                        actions = KraverSettingsActions(
-                            onNetwork = {
-                                activeProtocolMode = if (proxyMode == ProxyMode.SOCKS5) SettingsProtocolMode.SOCKS5 else SettingsProtocolMode.MTPROTO
-                                selectedCategory = SettingsCategory.NETWORK
-                            },
-                            onVpnDns = {
-                                activeProtocolMode = SettingsProtocolMode.VPN
-                                selectedCategory = SettingsCategory.NETWORK
-                            },
-                            onAutopilot = { selectedCategory = SettingsCategory.AUTOPILOT },
-                            onAutopilotToggle = { app.prefsManager.setAutoPilotMode(if (it) 1 else 0) },
-                            onAppearance = { selectedCategory = SettingsCategory.APPEARANCE },
-                            onSystem = { selectedCategory = SettingsCategory.SYSTEM },
-                            onLanguage = { showLanguageSheet = true },
-                            onDiagnostics = onOpenDiagnostics,
-                            onUpdates = {
-                                if (com.mirrly.tgproxy.Brand.UPDATES_ENABLED) {
-                                    onOpenUpdate()
-                                } else {
-                                    Toast.makeText(context, context.getString(R.string.kr_updates_note), Toast.LENGTH_LONG).show()
-                                }
-                            },
-                            onAbout = onOpenAbout
-                        )
-                    )
-
                     SettingsCategory.NETWORK -> SettingsNetworkTab(
                         activeMode = activeProtocolMode,
                         isSwitching = isSwitching,
