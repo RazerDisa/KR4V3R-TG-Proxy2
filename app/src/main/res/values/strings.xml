@@ -1070,7 +1070,7 @@
     <string name="about_fame_card_title">Зал славы</string>
     <string name="about_fame_card_desc">Участники тестирования, авторы баг-репортов и контрибьюторы</string>
     <string name="about_section_tech">ТЕХНОЛОГИЧЕСКИЙ СТЕК</string>
-    <string name="about_footer_developed_by">KR4V3R • форк Mirrly TG Proxy</string>
+    <string name="about_footer_developed_by">KR4V3R</string>
     <string name="about_footer_terms">Условия использования</string>
     <string name="about_title">О приложении</string>
     <string name="about_downloads_title">ВСЕГО СКАЧИВАНИЙ</string>
@@ -3462,6 +3462,10 @@
     <string name="masque_vpn_notif_disconnected">Туннель остановлен</string>
     <string name="masque_vpn_notif_stop">Отключить</string>
     <string name="masque_home_desc_connected">Туннель Cloudflare WARP MASQUE активен</string>
+    <string name="masque_health_checking">Проверяю, идёт ли интернет через VPN…</string>
+    <string name="masque_health_broken">Интернет через VPN не идёт, переподключаюсь…</string>
+    <string name="masque_health_no_network">На телефоне нет сети, жду подключения</string>
+    <string name="masque_health_ok">Связь проверена · %1$d мс</string>
     <string name="masque_home_desc_idle">Cloudflare WARP MASQUE · HTTP/3 и HTTP/2</string>
     <string name="masque_tile_transport_label">Протокол</string>
     <string name="masque_tile_account_label">Аккаунт WARP</string>
@@ -3695,8 +3699,6 @@
     <string name="brand_link_telegram">Telegram</string>
     <string name="brand_link_website">Сайт</string>
     <string name="brand_link_support">Поддержка</string>
-    <string name="brand_upstream_title">Исходный проект</string>
-    <string name="brand_fork_notice">Данный продукт является сторонним форком на основе исходного кода Mirrly TG Proxy. Оригинальный проект: R1Xern (Mirrly Dev).</string>
     <string name="kr_logo_sub">TG PROXY</string>
     <string name="kr_updates">Обновления</string>
     <string name="kr_updates_note">KR4V3R — личная сборка: новые версии устанавливаются вручную.</string>

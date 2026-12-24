@@ -20,6 +20,8 @@ import android.net.IpPrefix
 import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
+import android.os.SystemClock
+import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import com.mirrly.tgproxy.MirrlyApplication
 import com.mirrly.tgproxy.R
@@ -257,7 +259,7 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
             }
 
             sessionStartElapsedMs = System.currentTimeMillis()
-            startTelemetryMonitor()
+            startTelemetryMonitor(identityJson)
         } catch (t: Throwable) {
             if (t !is kotlinx.coroutines.CancellationException) {
                 android.util.Log.e(TAG, "MASQUE startup error: ${t.message}", t)
@@ -379,7 +381,52 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
         }
     }
 
-    private fun startTelemetryMonitor() {
+    /** Уведомление и статус, пока связь через туннель не подтверждена. */
+    private fun publishUnverified(health: VpnHealth, failedReconnects: Int) {
+        setUiState(VpnUiState.CONNECTING)
+        _vpnStatus.value = _vpnStatus.value.copy(
+            state = VpnUiState.CONNECTING,
+            health = health,
+            healthRttMs = null,
+            failedReconnects = failedReconnects,
+            uptimeMs = 0L
+        )
+        updateNotification(buildNotification(VpnUiState.CONNECTING, "", health))
+    }
+
+    /**
+     * Новая сессия движка поверх того же TUN: приложения не выпадают мимо VPN на время переподключения.
+     * В авторежиме попытки чередуют HTTP/2 и автовыбор: часть сетей пропускает подключение
+     * по HTTP/3, но режет сами данные.
+     */
+    private fun reconnectEngine(identityJson: String, attempt: Int): Boolean {
+        val prefs = MasquePreferences.getInstance(this)
+        val override = MasquePreferences.TRANSPORT_HTTP2.takeIf {
+            prefs.getTransportPolicy() == MasquePreferences.TRANSPORT_AUTO && attempt % 2 == 1
+        }
+        AppLogger.w(TAG, "No data through MASQUE tunnel; reconnect #$attempt (transport=${override ?: prefs.getTransportPolicy()})")
+        MasqueNativeEngine.nativeStopSession()
+        val fd = try {
+            tunInterface?.fd
+        } catch (_: IllegalStateException) {
+            null
+        } ?: return false
+        val code = MasqueNativeEngine.nativeStartSession(
+            identityJson = identityJson,
+            configJson = prefs.buildEngineConfigJson(override),
+            tunFd = fd,
+            serviceCallback = this
+        )
+        if (code != MasqueNativeEngine.START_OK) {
+            AppLogger.w(TAG, "MASQUE reconnect #$attempt failed (code=$code): ${MasqueNativeEngine.getStatus().errorMessage}")
+        }
+        return code == MasqueNativeEngine.START_OK
+    }
+
+    private fun isDeviceIdle(): Boolean =
+        (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isDeviceIdleMode == true
+
+    private fun startTelemetryMonitor(identityJson: String) {
         monitorJob?.cancel()
         monitorJob = serviceScope.launch {
             var prevTx = 0L
@@ -388,6 +435,8 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
             var lastNotifTimeMs = 0L
             var lastUiState: VpnUiState? = null
             var lastTransport = ""
+            var lastHealth: VpnHealth? = null
+            val healthPolicy = VpnHealthPolicy()
 
             while (isActive && !destroyed.get()) {
                 val engine = MasqueNativeEngine.getStatus()
@@ -407,7 +456,62 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
                     break
                 }
 
-                val uiState = engine.toUiState()
+                val engineState = engine.toUiState()
+                val decision = healthPolicy.evaluate(
+                    VpnHealthPolicy.Sample(
+                        engineConnected = engineState == VpnUiState.CONNECTED,
+                        probeSupported = engine.probeSupported,
+                        probeOkCount = engine.probeOkCount,
+                        probeFailStreak = engine.probeFailStreak,
+                        hasNetwork = physicalMonitor?.currentUnderlyingNetwork() != null,
+                        deviceIdle = isDeviceIdle(),
+                        nowMs = SystemClock.elapsedRealtime()
+                    )
+                )
+                val health = decision.health
+                if (decision.reconnect) {
+                    publishUnverified(health, healthPolicy.failedReconnects)
+                    var reconnected = false
+                    while (isActive && !reconnected) {
+                        healthPolicy.onReconnect(SystemClock.elapsedRealtime())
+                        val attempt = healthPolicy.failedReconnects
+                        reconnected = try {
+                            reconnectEngine(identityJson, attempt)
+                        } catch (e: RuntimeException) {
+                            AppLogger.e(TAG, "MASQUE reconnect #$attempt crashed: ${e.message}")
+                            false
+                        }
+                        if (!isActive) {
+                            // VPN выключили, пока шло переподключение
+                            if (reconnected && !isRunning) MasqueNativeEngine.nativeStopSession()
+                            return@launch
+                        }
+                        if (!reconnected) {
+                            publishUnverified(VpnHealth.BROKEN, attempt)
+                            val retryAt = SystemClock.elapsedRealtime() + VpnHealthPolicy.backoffMs(attempt - 1)
+                            var wasOffline = false
+                            while (SystemClock.elapsedRealtime() < retryAt || wasOffline) {
+                                val offline = physicalMonitor?.currentUnderlyingNetwork() == null
+                                if (wasOffline && !offline) break
+                                if (offline && !wasOffline) publishUnverified(VpnHealth.NO_NETWORK, attempt)
+                                wasOffline = offline
+                                delay(1000L)
+                            }
+                        }
+                    }
+                    sessionStartElapsedMs = System.currentTimeMillis()
+                    prevTx = 0L
+                    prevRx = 0L
+                    prevTimeMs = System.currentTimeMillis()
+                    continue
+                }
+
+                // «Включён» только после ответа из интернета через сам туннель
+                val uiState = if (engineState == VpnUiState.CONNECTED && health != VpnHealth.OK) {
+                    VpnUiState.CONNECTING
+                } else {
+                    engineState
+                }
                 val transportLabel = when (engine.transport) {
                     "http3" -> "HTTP/3 QUIC"
                     "http2" -> "HTTP/2 TLS"
@@ -445,12 +549,16 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
                     activeGameDnsProvider = engine.activeGameDnsProvider ?: "",
                     gameDnsLatencyMs = engine.gameDnsLatencyMs,
                     smartDnsQueries = engine.smartDnsQueries,
+                    health = health,
+                    healthRttMs = engine.probeRttMs,
+                    failedReconnects = healthPolicy.failedReconnects,
                     errorCode = engine.errorCode,
                     errorMessage = engine.errorMessage
                 )
 
-                if (uiState != lastUiState || transportLabel != lastTransport || now - lastNotifTimeMs >= 2000L) {
-                    updateNotification(buildNotification(uiState, transportLabel))
+                if (uiState != lastUiState || transportLabel != lastTransport || health != lastHealth || now - lastNotifTimeMs >= 2000L) {
+                    updateNotification(buildNotification(uiState, transportLabel, health))
+                    lastHealth = health
                     lastUiState = uiState
                     lastTransport = transportLabel
                     lastNotifTimeMs = now
@@ -625,7 +733,11 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
         }
     }
 
-    private fun buildNotification(state: VpnUiState, transportLabel: String): Notification {
+    private fun buildNotification(
+        state: VpnUiState,
+        transportLabel: String,
+        health: VpnHealth = VpnHealth.CONNECTING
+    ): Notification {
         val openAppIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
@@ -654,7 +766,12 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
                     getString(R.string.masque_vpn_notif_connected)
                 }
             }
-            VpnUiState.CONNECTING -> getString(R.string.masque_vpn_notif_connecting)
+            VpnUiState.CONNECTING -> when (health) {
+                VpnHealth.CHECKING -> getString(R.string.masque_health_checking)
+                VpnHealth.BROKEN -> getString(R.string.masque_health_broken)
+                VpnHealth.NO_NETWORK -> getString(R.string.masque_health_no_network)
+                else -> getString(R.string.masque_vpn_notif_connecting)
+            }
             else -> getString(R.string.masque_vpn_notif_disconnected)
         }
 

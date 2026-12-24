@@ -360,16 +360,6 @@ fun AboutScreen(
                         )
                         HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
                     }
-                    // Обязательное указание оригинального проекта (TERMS_OF_USE.md, раздел 5)
-                    LinkCardItem(
-                        iconRes = R.drawable.ic_github,
-                        iconTint = TextWhite,
-                        title = stringResource(R.string.brand_upstream_title),
-                        subtitle = stringResource(R.string.brand_fork_notice),
-                        onClick = { pendingRedirectUrl = com.mirrly.tgproxy.Brand.UPSTREAM_REPO_URL }
-                    )
-                    HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
-
                     // GNU GPLv3 License
                     LinkCardItem(
                         iconRes = R.drawable.ic_license,

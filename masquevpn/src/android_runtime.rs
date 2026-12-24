@@ -27,6 +27,8 @@ use usque_transport::{
 };
 
 #[cfg(target_os = "android")]
+use crate::path_probe::PathProbe;
+#[cfg(target_os = "android")]
 use crate::session_pump::{
     ReadyBatch, ReadyDrainError, ReadyDrainStop, SessionDataEvent, drain_ready_packets,
     next_session_data, wait_pending,
@@ -81,6 +83,10 @@ pub struct EngineStatusSnapshot {
     pub active_game_dns_provider: Option<String>,
     pub game_dns_latency_ms: Option<u32>,
     pub smart_dns_queries: u64,
+    /// End-to-end checks through the tunnel, see `path_probe`.
+    pub probe_ok_count: u64,
+    pub probe_fail_streak: u32,
+    pub probe_rtt_ms: Option<u32>,
     pub error_code: Option<String>,
     pub error_message: Option<String>,
 }
@@ -101,6 +107,9 @@ impl EngineStatusSnapshot {
             active_game_dns_provider: None,
             game_dns_latency_ms: None,
             smart_dns_queries: 0,
+            probe_ok_count: 0,
+            probe_fail_streak: 0,
+            probe_rtt_ms: None,
             error_code: None,
             error_message: None,
         }
@@ -200,7 +209,13 @@ pub fn attach_tun(tun_fd: i32) -> i32 {
     START_PLATFORM_FAILURE
 }
 
+/// Lets `stop_session` abort a start that still holds the engine slot.
+static STARTING: Mutex<Option<CancellationToken>> = Mutex::new(None);
+
 pub fn stop_session() {
+    if let Some(starting) = STARTING.lock().ok().and_then(|mut s| s.take()) {
+        starting.cancel();
+    }
     let handle = engine_slot().lock().ok().and_then(|mut slot| slot.take());
     if let Some(handle) = handle {
         handle.cancellation.cancel();
@@ -257,6 +272,10 @@ pub fn start_session(
     let status = Arc::new(Mutex::new(EngineStatusSnapshot::preparing()));
     let (started_tx, started_rx) = std::sync::mpsc::sync_channel(1);
     let (command_tx, command_rx) = tokio::sync::mpsc::unbounded_channel();
+
+    if let Ok(mut starting) = STARTING.lock() {
+        *starting = Some(cancellation.clone());
+    }
 
     let thread_cancel = cancellation.clone();
     let thread_status = Arc::clone(&status);
@@ -454,7 +473,14 @@ async fn run_masque_session(
     let (dns_reply_tx, mut dns_reply_rx) = tokio::sync::mpsc::channel::<bytes::Bytes>(64);
     smart_engine.spawn_warmup(cancellation.clone());
 
-    sync_status(&status, &tunnel, dns_mode, &smart_telemetry);
+    let path_probe = Arc::new(PathProbe::default());
+    sync_status(&status, &tunnel, dns_mode, &smart_telemetry, &path_probe);
+    let probe_status = Arc::clone(&status);
+    tokio::spawn(Arc::clone(&path_probe).run(
+        Arc::clone(&in_tunnel_mux),
+        move || probe_status.lock().is_ok_and(|s| s.phase == "connected"),
+        cancellation.clone(),
+    ));
     let _ = started_tx.send(START_OK);
 
     let mut packet_slab = TunReadSlab::new();
@@ -591,7 +617,7 @@ async fn run_masque_session(
                         }
                     }
                     SessionDataEvent::Tick => {
-                        sync_status(&status, &tunnel, dns_mode, &smart_telemetry);
+                        sync_status(&status, &tunnel, dns_mode, &smart_telemetry, &path_probe);
                         if let Some(failure) = tunnel.failure() {
                             if let Ok(mut s) = status.lock() {
                                 s.set_error("TUNNEL_FAILURE", failure);
@@ -735,6 +761,7 @@ fn sync_status(
     tunnel: &ManagedTunnelRuntime,
     dns_mode: SmartDnsMode,
     smart_telemetry: &SmartDnsTelemetry,
+    path_probe: &PathProbe,
 ) {
     let health = tunnel.health();
     let stats = tunnel.statistics();
@@ -791,6 +818,9 @@ fn sync_status(
             }
         };
         snap.smart_dns_queries = smart_telemetry.resolved_queries();
+        snap.probe_ok_count = path_probe.ok_count();
+        snap.probe_fail_streak = path_probe.fail_streak();
+        snap.probe_rtt_ms = path_probe.rtt_ms();
         if let RuntimeHealth::Failed { message, failure: f, .. } = &health {
             snap.error_code = Some(f.code.as_str().to_owned());
             snap.error_message = Some(message.clone());

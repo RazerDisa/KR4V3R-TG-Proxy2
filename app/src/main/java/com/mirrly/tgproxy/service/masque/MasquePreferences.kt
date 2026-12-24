@@ -313,7 +313,7 @@ class MasquePreferences private constructor(context: Context) {
         _appDnsRulesFlow.value = sanitized
     }
 
-    fun buildEngineConfigJson(): String {
+    fun buildEngineConfigJson(transportOverride: String? = null): String {
         val categoriesArray = JSONArray().apply {
             getEnabledDnsCategories().forEach { put(it) }
         }
@@ -335,7 +335,7 @@ class MasquePreferences private constructor(context: Context) {
             }
         }
         return JSONObject().apply {
-            put("transport", getTransportPolicy())
+            put("transport", transportOverride ?: getTransportPolicy())
             put("tlsFingerprint", if (isChromeFingerprintEnabled()) "chrome155" else "native")
             put("congestionControl", getCongestionControl())
             put("ipPolicy", getIpPolicy())

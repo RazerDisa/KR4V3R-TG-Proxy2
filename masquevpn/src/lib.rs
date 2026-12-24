@@ -6,6 +6,8 @@
 #![allow(non_snake_case)]
 
 mod android_runtime;
+#[cfg(any(target_os = "android", test))]
+mod path_probe;
 mod session_pump;
 pub mod smart_dns;
 mod tun_read_slab;

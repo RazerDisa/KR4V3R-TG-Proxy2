@@ -973,7 +973,7 @@
     <string name="about_fame_card_title">Hall of Fame</string>
     <string name="about_fame_card_desc">Beta testers, bug reporters, and contributors</string>
     <string name="about_section_tech">TECH STACK</string>
-    <string name="about_footer_developed_by">KR4V3R • fork of Mirrly TG Proxy</string>
+    <string name="about_footer_developed_by">KR4V3R</string>
     <string name="about_footer_terms">Terms of Use</string>
     <string name="about_title">درباره برنامه</string>
     <string name="about_downloads_title">TOTAL DOWNLOADS</string>
@@ -3442,6 +3442,10 @@
     <string name="masque_vpn_notif_disconnected">تونل متوقف شد</string>
     <string name="masque_vpn_notif_stop">قطع اتصال</string>
     <string name="masque_home_desc_connected">تونل Cloudflare WARP MASQUE فعال است</string>
+    <string name="masque_health_checking">در حال بررسی اینترنت از طریق VPN…</string>
+    <string name="masque_health_broken">اینترنت از طریق VPN برقرار نیست، اتصال مجدد…</string>
+    <string name="masque_health_no_network">گوشی آفلاین است، در انتظار شبکه</string>
+    <string name="masque_health_ok">اتصال تأیید شد · %1$d ms</string>
     <string name="masque_home_desc_idle">Cloudflare WARP MASQUE · HTTP/3 و HTTP/2</string>
     <string name="masque_tile_transport_label">انتقال</string>
     <string name="masque_tile_account_label">حساب WARP</string>
@@ -3675,8 +3679,6 @@
     <string name="brand_link_telegram">Telegram</string>
     <string name="brand_link_website">وب‌سایت</string>
     <string name="brand_link_support">پشتیبانی</string>
-    <string name="brand_upstream_title">پروژه اصلی</string>
-    <string name="brand_fork_notice">This product is a third-party fork based on Mirrly TG Proxy source code. Original project: R1Xern (Mirrly Dev).</string>
     <string name="kr_logo_sub">TG PROXY</string>
     <string name="kr_updates">به‌روزرسانی‌ها</string>
     <string name="kr_updates_note">KR4V3R یک نسخه شخصی است؛ نسخه‌های جدید دستی نصب می‌شوند.</string>

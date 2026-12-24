@@ -111,6 +111,7 @@ import com.mirrly.tgproxy.service.ProxyForegroundService
 import com.mirrly.tgproxy.service.humanBytes
 import com.mirrly.tgproxy.service.masque.MasquePreferences
 import com.mirrly.tgproxy.service.masque.MasqueVpnService
+import com.mirrly.tgproxy.service.masque.VpnHealth
 import com.mirrly.tgproxy.service.masque.VpnEngineBridge
 import com.mirrly.tgproxy.ui.masque.MasqueAccountSheet
 import com.mirrly.tgproxy.ui.masque.MasqueVpnHomePanel
@@ -1507,7 +1508,15 @@ fun HomeScreen(
                         Text(
                             text = if (VpnEngineBridge.USE_MASQUE_PRIMARY) {
                                 when (vpnState) {
-                                    VpnUiState.CONNECTED -> stringResource(R.string.masque_home_desc_connected)
+                                    VpnUiState.CONNECTED -> masqueStatus.healthRttMs?.let {
+                                        stringResource(R.string.masque_health_ok, it)
+                                    } ?: stringResource(R.string.masque_home_desc_connected)
+                                    VpnUiState.CONNECTING -> when (masqueStatus.health) {
+                                        VpnHealth.CHECKING -> stringResource(R.string.masque_health_checking)
+                                        VpnHealth.BROKEN -> stringResource(R.string.masque_health_broken)
+                                        VpnHealth.NO_NETWORK -> stringResource(R.string.masque_health_no_network)
+                                        else -> stringResource(R.string.masque_home_desc_idle)
+                                    }
                                     else -> stringResource(R.string.masque_home_desc_idle)
                                 }
                             } else {

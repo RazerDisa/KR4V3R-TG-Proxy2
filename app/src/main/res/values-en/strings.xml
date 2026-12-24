@@ -1068,7 +1068,7 @@ Traffic routes directly between the device and Telegram data centers with no int
     <string name="about_fame_card_title">Hall of Fame</string>
     <string name="about_fame_card_desc">Beta testers, bug reporters, and contributors</string>
     <string name="about_section_tech">TECH STACK</string>
-    <string name="about_footer_developed_by">KR4V3R • fork of Mirrly TG Proxy</string>
+    <string name="about_footer_developed_by">KR4V3R</string>
     <string name="about_footer_terms">Terms of Use</string>
     <string name="about_title">About</string>
     <string name="about_downloads_title">TOTAL DOWNLOADS</string>
@@ -3460,6 +3460,10 @@ Download latest KR4V3R build:
     <string name="masque_vpn_notif_disconnected">Tunnel stopped</string>
     <string name="masque_vpn_notif_stop">Disconnect</string>
     <string name="masque_home_desc_connected">Cloudflare WARP MASQUE tunnel is active</string>
+    <string name="masque_health_checking">Checking internet access through the VPN…</string>
+    <string name="masque_health_broken">No internet through the VPN, reconnecting…</string>
+    <string name="masque_health_no_network">The phone is offline, waiting for a network</string>
+    <string name="masque_health_ok">Connection verified · %1$d ms</string>
     <string name="masque_home_desc_idle">Cloudflare WARP MASQUE · HTTP/3 and HTTP/2</string>
     <string name="masque_tile_transport_label">Transport</string>
     <string name="masque_tile_account_label">WARP Account</string>
@@ -3693,8 +3697,6 @@ Download latest KR4V3R build:
     <string name="brand_link_telegram">Telegram</string>
     <string name="brand_link_website">Website</string>
     <string name="brand_link_support">Support</string>
-    <string name="brand_upstream_title">Original project</string>
-    <string name="brand_fork_notice">This product is a third-party fork based on Mirrly TG Proxy source code. Original project: R1Xern (Mirrly Dev).</string>
     <string name="kr_logo_sub">TG PROXY</string>
     <string name="kr_updates">Updates</string>
     <string name="kr_updates_note">KR4V3R is a personal build: new versions are installed manually.</string>
