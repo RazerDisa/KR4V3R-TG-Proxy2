@@ -378,7 +378,7 @@ class PreferencesManager(private val context: Context) {
     val customBackgroundDimFlow: StateFlow<Float> = _customBackgroundDimFlow.asStateFlow()
 
     /** Whether the particle layer is rendered on top of the custom wallpaper. */
-    private val _customBackgroundParticlesFlow = MutableStateFlow(prefs.getBoolean(KEY_WALLPAPER_PARTICLES, true))
+    private val _customBackgroundParticlesFlow = MutableStateFlow(prefs.getBoolean(KEY_WALLPAPER_PARTICLES, false))
     val customBackgroundParticlesFlow: StateFlow<Boolean> = _customBackgroundParticlesFlow.asStateFlow()
 
     /** Particle dynamics behavior style: [ParticleStyle.BOKEH_DUST], [ParticleStyle.BITSTREAM_MATRIX], [ParticleStyle.STARFIELD_WARP]. */

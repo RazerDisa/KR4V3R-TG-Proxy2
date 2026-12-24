@@ -84,8 +84,8 @@ fun WorkerAnalyticsScreen(
     val isSocks5 by app.prefsManager.isSocks5Flow.collectAsState()
 
     val isCustomTheme = app.prefsManager.getThemeAccentMode() != com.mirrly.tgproxy.ui.theme.ThemeAccentMode.PROTOCOL_DEFAULT
-    val activeProtoColor = if (isCustomTheme) LocalProtocolColors.current.primary else if (isSocks5) Color(0xFFB388FF) else Color(0xFF00FF87)
-    val secondaryProtoColor = if (isCustomTheme) LocalProtocolColors.current.secondary else if (isSocks5) Color(0xFF818CF8) else Color(0xFF00F5D4)
+    val activeProtoColor = if (isCustomTheme) LocalProtocolColors.current.primary else if (isSocks5) Color(0xFFFF6A5E) else Color(0xFF00FF87)
+    val secondaryProtoColor = if (isCustomTheme) LocalProtocolColors.current.secondary else if (isSocks5) Color(0xFFFF5A4A) else Color(0xFFFF2020)
     val activeWorker = remember(app.prefsManager.getActiveWorkerId()) { app.prefsManager.getActiveWorker() }
 
     var selectedTab by remember { mutableStateOf(if (isSocks5) AnalyticsTab.SOCKS5 else AnalyticsTab.MTPROTO) }
@@ -156,7 +156,7 @@ fun WorkerAnalyticsScreen(
             ) {
                 AnalyticsTab.values().forEach { tab ->
                     val isSelected = selectedTab == tab
-                    val tabColor = if (isCustomTheme) activeProtoColor else if (tab == AnalyticsTab.SOCKS5) Color(0xFF818CF8) else Color(0xFF00FF87)
+                    val tabColor = if (isCustomTheme) activeProtoColor else if (tab == AnalyticsTab.SOCKS5) Color(0xFFFF5A4A) else Color(0xFF00FF87)
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -755,7 +755,7 @@ private fun AnalyticsTopBar(
 ) {
     val haptic = LocalHapticFeedback.current
     val isCustomTheme = MirrlyApplication.instance.prefsManager.getThemeAccentMode() != com.mirrly.tgproxy.ui.theme.ThemeAccentMode.PROTOCOL_DEFAULT
-    val activeProtoColor = if (isCustomTheme) LocalProtocolColors.current.primary else if (isSocks5) Color(0xFF818CF8) else Color(0xFF00FF87)
+    val activeProtoColor = if (isCustomTheme) LocalProtocolColors.current.primary else if (isSocks5) Color(0xFFFF5A4A) else Color(0xFF00FF87)
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -837,7 +837,7 @@ private fun formatTrafficBytes(bytes: Long): String {
 fun MtprotoTrafficHeroCard(
     proxyServer: LocalProxyServer,
     primaryColor: Color = Color(0xFF00FF87),
-    secondaryColor: Color = Color(0xFF00F5D4),
+    secondaryColor: Color = Color(0xFFFF2020),
     onInfoClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -948,7 +948,7 @@ fun MtprotoTrafficHeroCard(
 fun MtprotoConnectionPoolCard(
     proxyServer: LocalProxyServer,
     primaryColor: Color = Color(0xFF00FF87),
-    secondaryColor: Color = Color(0xFF00F5D4),
+    secondaryColor: Color = Color(0xFFFF2020),
     onInfoClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -1027,7 +1027,7 @@ fun MtprotoTunnelParamsCard(
     proxyServer: LocalProxyServer,
     activeWorker: WorkerProfile,
     primaryColor: Color = Color(0xFF00FF87),
-    secondaryColor: Color = Color(0xFF00F5D4),
+    secondaryColor: Color = Color(0xFFFF2020),
     onInfoClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {

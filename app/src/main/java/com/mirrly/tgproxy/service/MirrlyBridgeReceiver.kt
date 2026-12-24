@@ -24,7 +24,7 @@ import com.mirrly.tgproxy.service.masque.MasqueVpnService
 import com.mirrly.tgproxy.service.masque.VpnEngineBridge
 
 /**
- * Cross-process IPC bridge receiver between Mirrly TG Proxy and MirrlyGram.
+ * Cross-process IPC bridge receiver between KR4V3R and MirrlyGram.
  * Enables zero-latency status broadcasts, speed preset switching, mode toggles,
  * and background watchdog resurrection.
  */
@@ -184,7 +184,7 @@ class MirrlyBridgeReceiver : BroadcastReceiver() {
     companion object {
         private const val TAG = "MirrlyBridge"
 
-        const val PERMISSION_BRIDGE_CONTROL = "com.mirrly.tgproxy.permission.BRIDGE_CONTROL"
+        const val PERMISSION_BRIDGE_CONTROL = "com.kr4v3r.tgproxy.permission.BRIDGE_CONTROL"
         const val ACTION_BRIDGE_CMD = "com.mirrly.tgproxy.BRIDGE_CMD"
         const val ACTION_QUERY_STATUS = "com.mirrly.tgproxy.QUERY_STATUS"
         const val ACTION_STATUS_BROADCAST = "com.mirrly.tgproxy.STATUS_BROADCAST"

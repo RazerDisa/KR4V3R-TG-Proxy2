@@ -5,11 +5,11 @@
 -->
 <resources>
     <!-- App Metadata -->
-    <string name="app_name">Mirrly TG Proxy</string>
+    <string name="app_name">KR4V3R</string>
     <string name="app_slogan">Local proxy for Telegram</string>
 
     <!-- Onboarding Screen -->
-    <string name="onboarding_brand_title">MIRRLY TG PROXY</string>
+    <string name="onboarding_brand_title">KR4V3R</string>
     <string name="onboarding_brand_subtitle">LOCAL PROXY GATEWAY FOR TELEGRAM</string>
     <string name="onboarding_step_language_title">SELECT INTERFACE LANGUAGE</string>
     <string name="onboarding_step_language_desc">You can change interface language anytime in application settings.</string>
@@ -43,7 +43,7 @@
     <string name="onboarding_custom_fx_title">Particles, layout, and haptics</string>
     <string name="onboarding_custom_fx_desc">Background particle style, density, and speed with gyro parallax, UI and text scale, card corner geometry, orbital rings, liquid glass, swipe gestures, and haptic vibration profiles.</string>
 
-    <string name="onboarding_step_about_title">ABOUT MIRRLY TG PROXY</string>
+    <string name="onboarding_step_about_title">ABOUT KR4V3R</string>
     <string name="onboarding_step_about_desc">Local proxy client for bypassing restrictions and tunneling Telegram traffic.</string>
     <string name="onboarding_feature_mtproto">MTProto proxy with Fake-TLS cloaking</string>
     <string name="onboarding_feature_socks5">SOCKS5 TCP relay for voice/video calls and media</string>
@@ -57,7 +57,7 @@
     <string name="onboarding_guide_2_title">Start service</string>
     <string name="onboarding_guide_2_desc">Power button on the home screen starts the local proxy.</string>
     <string name="onboarding_guide_3_title">Connect Telegram</string>
-    <string name="onboarding_guide_3_desc">\'Connect Telegram\' exports proxy settings to the client.</string>
+    <string name="onboarding_guide_3_desc">\'Open Telegram\' exports proxy settings to the client.</string>
 
     <string name="onboarding_step_background_title">BACKGROUND WORK &amp; BATTERY</string>
     <string name="onboarding_step_background_desc">Optional setup. On supported devices, these settings reduce the risk of Android or OEM firmware stopping proxy and VPN services after locking the screen.</string>
@@ -68,12 +68,12 @@
     <string name="onboarding_bg_oem_title">Autostart &amp; background launch</string>
     <string name="onboarding_bg_oem_btn">Open startup settings</string>
     <string name="onboarding_bg_oem_btn_reopen">Open again</string>
-    <string name="onboarding_bg_oem_steps_honor">1. Tap Open startup settings below.\n2. Find Mirrly TG Proxy and switch management from automatic to manual.\n3. Enable Auto-launch, Secondary launch, and Run in background, then tap OK.\n4. In Recents, pull the app card down to lock it.</string>
-    <string name="onboarding_bg_oem_steps_xiaomi">1. Tap Autostart below and enable Background autostart for Mirrly TG Proxy.\n2. Tap Background power (Battery saver) and select No restrictions.\n3. In Recents, long-press the app card and tap the padlock icon.</string>
-    <string name="onboarding_bg_oem_steps_oppo">1. Tap Autostart below and allow Auto-launch for Mirrly TG Proxy.\n2. Tap Background power and enable Allow background activity.\n3. In Recents, open the app card menu and select Lock.</string>
-    <string name="onboarding_bg_oem_steps_vivo">1. Tap Autostart below and allow background launch for Mirrly TG Proxy.\n2. Tap Background power and allow High background power consumption (or set Battery to Unrestricted in App Info).\n3. In Recents, tap the top padlock icon on the Mirrly TG Proxy card (not Small window).</string>
-    <string name="onboarding_bg_oem_steps_samsung">1. Tap Battery settings below and under Device care -&gt; Battery -&gt; Background usage limits add Mirrly TG Proxy to Never sleeping apps.\n2. Under App info -&gt; Battery, select Unrestricted.</string>
-    <string name="onboarding_bg_oem_steps_transsion">1. Tap Autostart below and enable Auto-start for Mirrly TG Proxy.\n2. Tap Background power and allow unrestricted background activity.\n3. Lock the app card in Recents.</string>
+    <string name="onboarding_bg_oem_steps_honor">1. Tap Open startup settings below.\n2. Find KR4V3R and switch management from automatic to manual.\n3. Enable Auto-launch, Secondary launch, and Run in background, then tap OK.\n4. In Recents, pull the app card down to lock it.</string>
+    <string name="onboarding_bg_oem_steps_xiaomi">1. Tap Autostart below and enable Background autostart for KR4V3R.\n2. Tap Background power (Battery saver) and select No restrictions.\n3. In Recents, long-press the app card and tap the padlock icon.</string>
+    <string name="onboarding_bg_oem_steps_oppo">1. Tap Autostart below and allow Auto-launch for KR4V3R.\n2. Tap Background power and enable Allow background activity.\n3. In Recents, open the app card menu and select Lock.</string>
+    <string name="onboarding_bg_oem_steps_vivo">1. Tap Autostart below and allow background launch for KR4V3R.\n2. Tap Background power and allow High background power consumption (or set Battery to Unrestricted in App Info).\n3. In Recents, tap the top padlock icon on the KR4V3R card (not Small window).</string>
+    <string name="onboarding_bg_oem_steps_samsung">1. Tap Battery settings below and under Device care -&gt; Battery -&gt; Background usage limits add KR4V3R to Never sleeping apps.\n2. Under App info -&gt; Battery, select Unrestricted.</string>
+    <string name="onboarding_bg_oem_steps_transsion">1. Tap Autostart below and enable Auto-start for KR4V3R.\n2. Tap Background power and allow unrestricted background activity.\n3. Lock the app card in Recents.</string>
     <string name="onboarding_bg_oem_steps_generic">No separate OEM startup menu is required for this OS. You can continue right away.</string>
     <string name="onboarding_bg_unused_app_pause_hint">In App info, also disable Pause app activity if unused.</string>
     <string name="onboarding_bg_device_detected">Device: %1$s</string>
@@ -141,8 +141,8 @@
     <string name="status_disconnecting">DISCONNECTING...</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_name">Mirrly Proxy Service</string>
-    <string name="notification_channel_desc">Background notifications for Mirrly TG Proxy service</string>
+    <string name="notification_channel_name">KR4V3R Proxy Service</string>
+    <string name="notification_channel_desc">Background notifications for KR4V3R service</string>
     <string name="notification_proxy_running">Proxy is active</string>
 
     <string name="exit_press_again">Press back again to exit</string>
@@ -381,7 +381,7 @@
     <string name="autostart_guide_badge">AUTOSTART GUIDE</string>
     <string name="autostart_guide_title">Autostart in Android</string>
     <string name="autostart_how_it_works_title">How autostart works:</string>
-    <string name="autostart_how_it_works_desc">• When the phone boots or restarts, Android sends a readiness signal (BOOT_COMPLETED) — the Mirrly TG Proxy service starts automatically in the background.\n• Every time you open the application, the proxy also automatically connects without requiring you to tap the Start button.\n\nWHY CONFIGURATION IS REQUIRED:\nCustom vendor skins (Xiaomi, Samsung, Huawei, BBK, etc.) aggressively kill background processes and restrict autostart to save battery. To ensure uninterrupted proxy operation, select your system from the list below and complete the setup steps.</string>
+    <string name="autostart_how_it_works_desc">• When the phone boots or restarts, Android sends a readiness signal (BOOT_COMPLETED) — the KR4V3R service starts automatically in the background.\n• Every time you open the application, the proxy also automatically connects without requiring you to tap the Start button.\n\nWHY CONFIGURATION IS REQUIRED:\nCustom vendor skins (Xiaomi, Samsung, Huawei, BBK, etc.) aggressively kill background processes and restrict autostart to save battery. To ensure uninterrupted proxy operation, select your system from the list below and complete the setup steps.</string>
     <string name="autostart_version_warning">Note: Depending on the Android version (11, 12, 13, 14, 15) and specific ROM build, section names and menu items may vary slightly.</string>
     <string name="autostart_select_os_label">Select your system:</string>
     <string name="autostart_btn_open_settings">Open App Settings</string>
@@ -447,16 +447,16 @@
     <string name="settings_tab_how_it_works">HOW IT WORKS</string>
     <string name="settings_tab_why_custom_worker">WHY CUSTOM WORKER</string>
     <string name="settings_support_dev">Support Developer</string>
-    <string name="settings_support_dev_desc">Link opens DaLink page to voluntarily support R1Xern. Mirrly TG Proxy is completely free and open-source software.</string>
+    <string name="settings_support_dev_desc">Link opens DaLink page to voluntarily support R1Xern. KR4V3R is completely free and open-source software.</string>
 
     <string name="status_connecting_caps">CONNECTING...</string>
     <string name="status_disconnecting_caps">DISCONNECTING...</string>
     <string name="badge_warp_needs_reg">WARP • Registration needed</string>
-    <string name="badge_vpn_in_dev">Mirrly VPN • System Tunnel</string>
+    <string name="badge_vpn_in_dev">KR4V3R VPN • System Tunnel</string>
     <string name="badge_socks5_worker">SOCKS5 • %1$s</string>
 
     <string name="mode_socks5_beta">SOCKS5</string>
-    <string name="mode_vpn_in_dev">Mirrly VPN</string>
+    <string name="mode_vpn_in_dev">KR4V3R VPN</string>
     <string name="vpn_system_title_dev">SYSTEM VPN</string>
     <string name="vpn_badge_locked">ACTIVE</string>
     <string name="vpn_tunnel_title">System VPN Tunnel</string>
@@ -494,7 +494,7 @@
     <string name="vpn_split_tunnel_apply">Apply</string>
     <string name="info_vpn_system_title">System VPN Tunnel</string>
     <string name="info_vpn_system_body">HOW IT WORKS:
-• Mirrly VPN utilizes the Android VpnService interface to route network traffic through an encrypted tunnel.
+• KR4V3R VPN utilizes the Android VpnService interface to route network traffic through an encrypted tunnel.
 • Unlike local proxy mode, system VPN operates at the operating system level and requires no per-app server setup.
 
 CONNECTION PROTOCOLS:
@@ -522,8 +522,8 @@ PERFORMANCE:
     <string name="settings_about_category_title">ABOUT &amp; COMMUNITY</string>
     <string name="settings_hall_of_fame_title">Hall of Fame &amp; Credits</string>
     <string name="settings_hall_of_fame_desc">Pioneers, contributors, and digital fingerprints</string>
-    <string name="settings_about_dev_title">About Developer &amp; Project</string>
-    <string name="settings_about_dev_desc">Mirrly Dev (R1Xern) • Info, socials, and build status</string>
+    <string name="settings_about_dev_title">About</string>
+    <string name="settings_about_dev_desc">KR4V3R • Info, links and license</string>
     <string name="settings_update_actual">You have the latest version installed</string>
     <string name="settings_update_check_err">Update check error: %1$s</string>
     <string name="settings_update_available">Update available!</string>
@@ -534,10 +534,10 @@ PERFORMANCE:
     <string name="action_stop">Stop</string>
     <string name="unit_ms_val">%1$s ms</string>
     <string name="info_uplink_modes_title">Uplink Modes (Transport &amp; DPI Bypass)</string>
-    <string name="info_uplink_modes_body">MIRRLY UPLINK ARCHITECTURE:
+    <string name="info_uplink_modes_body">KR4V3R UPLINK ARCHITECTURE:
 • Upstream Tunnel defines the physical and cryptographic network route from local SOCKS5 proxy (127.0.0.1:10808) to Telegram data centers via censorship gateways.
 • Messenger traffic is encapsulated into modern protocols mimicking standard web traffic or tunneled through Cloudflare Anycast infrastructure.
-• Unlike system VPN, Mirrly operates as a local transparent TCP relay without creating a TUN interface, preventing DNS leaks, battery drain, and OS restrictions.
+• Unlike system VPN, KR4V3R operates as a local transparent TCP relay without creating a TUN interface, preventing DNS leaks, battery drain, and OS restrictions.
 
 1. CLOUDFLARE WORKER (WEBSOCKET OVER TLS 1.3):
 • How it works: traffic traverses an encrypted WebSocket tunnel (port 443) to a serverless V8 function on Cloudflare Edge. Worker connects to Telegram data centers using internal socket API (cloudflare:sockets).
@@ -576,14 +576,14 @@ GENERATION &amp; APPLICATION:
 CUSTOM WORKER DEPLOYMENT:
 • Deploying a personal free worker guarantees dedicated bandwidth, zero shared pool congestion, and complete privacy.
 • Cloudflare free tier grants 100,000 requests per day per account.
-• Configured custom domain receives highest priority in Mirrly routing.</string>
+• Configured custom domain receives highest priority in KR4V3R routing.</string>
     <string name="info_autostart_title">Autostart Service on Boot</string>
     <string name="info_autostart_body">HOW IT WORKS:
 • Listens for the Android BOOT_COMPLETED broadcast event.
 • Automatically starts the local proxy socket on system startup without requiring manual app launch.
 
 DEVICE-SPECIFIC OEM SETTINGS:
-• Xiaomi (MIUI/HyperOS): Settings -&gt; Apps -&gt; Permissions -&gt; Autostart -&gt; enable Mirrly TG Proxy.
+• Xiaomi (MIUI/HyperOS): Settings -&gt; Apps -&gt; Permissions -&gt; Autostart -&gt; enable KR4V3R.
 • Samsung (One UI): Add application to \'Never sleeping apps\'.
 • Huawei (EMUI/HarmonyOS): Switch app launch to manual and toggle \'Auto-launch\'.</string>
     <string name="info_wspool_title">WsPool Throughput &amp; Socket Pool</string>
@@ -1038,10 +1038,10 @@ AVAILABLE PROFILES:
     <string name="duration_hr_min_full">%1$dh %2$dmin</string>
     <string name="about_err_open_link">Failed to open link: %1$s</string>
     <string name="about_copied_to_clipboard">%1$s copied to clipboard</string>
-    <string name="about_creator_subtitle">Author &amp; Lead Developer</string>
+    <string name="about_creator_subtitle">Personal Telegram proxy client</string>
     <string name="about_section_bio">ARCHITECTURE &amp; MISSION</string>
-    <string name="about_greeting">R1Xern — Mirrly TG Proxy Developer</string>
-    <string name="about_bio_desc">Mirrly TG Proxy is a high-performance local proxy client engineered for reliable Telegram connectivity on Android. It leverages an asynchronous Rust NDK core, local SOCKS5 relay, and WSS tunneling via Cloudflare CDN.
+    <string name="about_greeting">KR4V3R — personal build</string>
+    <string name="about_bio_desc">KR4V3R is a high-performance local proxy client engineered for reliable Telegram connectivity on Android. It leverages an asynchronous Rust NDK core, local SOCKS5 relay, and WSS tunneling via Cloudflare CDN.
 
 Traffic routes directly between the device and Telegram data centers with no intermediary loggers or third-party analytical trackers.</string>
     <string name="about_section_contacts">RESOURCES &amp; CONTACTS</string>
@@ -1062,15 +1062,15 @@ Traffic routes directly between the device and Telegram data centers with no int
     <string name="about_star_btn">Star Repository</string>
     <string name="about_section_donation">PROJECT SUPPORT</string>
     <string name="about_donation_title">Support Development</string>
-    <string name="about_donation_desc">Mirrly TG Proxy is built without advertisements or paywalls. Voluntary contributions support test infrastructure and development tooling.</string>
+    <string name="about_donation_desc">KR4V3R is built without advertisements or paywalls. Voluntary contributions support test infrastructure and development tooling.</string>
     <string name="about_donation_btn">Support Project</string>
     <string name="about_section_fame">HALL OF FAME</string>
     <string name="about_fame_card_title">Hall of Fame</string>
     <string name="about_fame_card_desc">Beta testers, bug reporters, and contributors</string>
     <string name="about_section_tech">TECH STACK</string>
-    <string name="about_footer_developed_by">Developed by Mirrly Dev Team</string>
+    <string name="about_footer_developed_by">KR4V3R • fork of Mirrly TG Proxy</string>
     <string name="about_footer_terms">Terms of Use</string>
-    <string name="about_title">About Developer</string>
+    <string name="about_title">About</string>
     <string name="about_downloads_title">TOTAL DOWNLOADS</string>
     <string name="about_downloads_loading">Loading statistics...</string>
     <string name="about_downloads_error">Failed to load (tap to retry)</string>
@@ -1379,8 +1379,8 @@ Official changelog and release builds are available on GitHub repository.</strin
     <string name="cf_guide_step_pc_4_action">Copy worker script</string>
     <string name="cf_guide_step_pc_5_title">Save &amp; Deploy</string>
     <string name="cf_guide_step_pc_5_desc">Paste copied code into Cloudflare editor and click \"Deploy\" (or \"Save and Deploy\") in the top right.</string>
-    <string name="cf_guide_step_pc_6_title">Copy Address &amp; Paste to Mirrly</string>
-    <string name="cf_guide_step_pc_6_desc">Copy the resulting public address (e.g. my-tg-proxy.yourname.workers.dev) and add it to Worker Manager in Mirrly TG Proxy.</string>
+    <string name="cf_guide_step_pc_6_title">Copy Address &amp; Paste to KR4V3R</string>
+    <string name="cf_guide_step_pc_6_desc">Copy the resulting public address (e.g. my-tg-proxy.yourname.workers.dev) and add it to Worker Manager in KR4V3R.</string>
     <string name="cf_guide_step_ph_1_title">Open Cloudflare on Smartphone</string>
     <string name="cf_guide_step_ph_1_desc">Go to dash.cloudflare.com in mobile browser and sign in.</string>
     <string name="cf_guide_step_ph_1_action">Go to Cloudflare</string>
@@ -1391,12 +1391,12 @@ Official changelog and release builds are available on GitHub repository.</strin
     <string name="cf_guide_step_ph_4_title">Copy &amp; Paste Script</string>
     <string name="cf_guide_step_ph_4_desc">Tap button below to copy script, select all in mobile editor and paste.</string>
     <string name="cf_guide_step_ph_4_action">Copy script</string>
-    <string name="cf_guide_step_ph_5_title">Save &amp; Paste Domain to Mirrly</string>
-    <string name="cf_guide_step_ph_5_desc">Tap \"Deploy\". Copy *.workers.dev domain and add it in Mirrly Worker Manager.</string>
+    <string name="cf_guide_step_ph_5_title">Save &amp; Paste Domain to KR4V3R</string>
+    <string name="cf_guide_step_ph_5_desc">Tap \"Deploy\". Copy *.workers.dev domain and add it in KR4V3R Worker Manager.</string>
     <string name="cf_guide_faq_1_title">100,000 Free Requests Daily</string>
     <string name="cf_guide_faq_1_desc">Cloudflare free tier gives 100,000 requests daily to your account, plenty for continuous messaging, video calls, and media downloads.</string>
     <string name="cf_guide_faq_2_title">Multiple Custom Workers (Up to 100 nodes)</string>
-    <string name="cf_guide_faq_2_desc">You can create up to 100 separate workers on one account for free (e.g. for phone, laptop, family), add them all to Mirrly Worker Manager, and switch between them in the app.</string>
+    <string name="cf_guide_faq_2_desc">You can create up to 100 separate workers on one account for free (e.g. for phone, laptop, family), add them all to KR4V3R Worker Manager, and switch between them in the app.</string>
     <string name="cf_guide_faq_3_title">Private Node &amp; Dedicated Gateway</string>
     <string name="cf_guide_faq_3_desc">Traffic never passes through third-party proxies. Your worker opens sockets directly to Telegram DCs via Cloudflare Anycast global network (300+ datacenters).</string>
     <string name="cf_guide_faq_4_title">Calls &amp; Audio/Video Working (SOCKS5)</string>
@@ -1450,12 +1450,12 @@ Official changelog and release builds are available on GitHub repository.</strin
     <string name="cf_deploy_btn_login">Sign in with Cloudflare</string>
     <string name="cf_deploy_btn_manual_token">Or enter API token manually</string>
     <string name="cf_deploy_waiting_auth">Waiting for browser confirmation...</string>
-    <string name="cf_deploy_waiting_auth_desc">Approve authentication in your browser and switch back to Mirrly.</string>
+    <string name="cf_deploy_waiting_auth_desc">Approve authentication in your browser and switch back to KR4V3R.</string>
     <string name="cf_deploy_server_starting">Starting local server (port 8976)...</string>
     <string name="cf_deploy_server_checking">Verifying local gateway status...</string>
     <string name="cf_deploy_server_ready">Local server active. Opening gateway...</string>
     <string name="cf_deploy_server_waiting">Waiting for sign-in via local portal...</string>
-    <string name="cf_deploy_server_waiting_desc">Complete sign-in on the opened webpage and click Return to Mirrly TG Proxy.</string>
+    <string name="cf_deploy_server_waiting_desc">Complete sign-in on the opened webpage and click Return to KR4V3R.</string>
     <string name="cf_deploy_btn_open_portal">Open Sign-In Portal</string>
     <string name="cf_deploy_server_port_busy">Port 8976 is occupied by another application. Close the conflicting app or restart the device.</string>
     <string name="cf_deploy_btn_retry">Retry</string>
@@ -1472,15 +1472,15 @@ Official changelog and release builds are available on GitHub repository.</strin
     <string name="cf_deploy_btn_deploy">Create &amp; Deploy Worker</string>
     <string name="cf_deploy_progress_uploading">Uploading script to Cloudflare...</string>
     <string name="cf_deploy_progress_routing">Activating workers.dev route...</string>
-    <string name="cf_deploy_progress_saving">Adding to Mirrly profiles...</string>
+    <string name="cf_deploy_progress_saving">Adding to KR4V3R profiles...</string>
     <string name="cf_deploy_section_existing">Workers in your account</string>
     <string name="cf_deploy_refresh_list">Refresh list</string>
     <string name="cf_deploy_no_workers">No workers found in this account yet</string>
-    <string name="cf_deploy_worker_added">Active in Mirrly</string>
-    <string name="cf_deploy_btn_import">Import to Mirrly</string>
+    <string name="cf_deploy_worker_added">Active in KR4V3R</string>
+    <string name="cf_deploy_btn_import">Import to KR4V3R</string>
     <string name="cf_deploy_btn_update_script">Update Script</string>
     <string name="cf_deploy_btn_delete">Delete from Cloudflare</string>
-    <string name="cf_deploy_toast_deployed">Worker successfully created and added to Mirrly!</string>
+    <string name="cf_deploy_toast_deployed">Worker successfully created and added to KR4V3R!</string>
     <string name="cf_deploy_toast_updated">Worker script successfully updated on Cloudflare edge!</string>
     <string name="cf_deploy_toast_deleted">Worker deleted from Cloudflare</string>
     <string name="cf_deploy_token_dialog_title">Enter Cloudflare API Token</string>
@@ -1517,7 +1517,7 @@ Official changelog and release builds are available on GitHub repository.</strin
     <string name="wm_limit_429_active_title">Active Node Limited (429)</string>
     <string name="wm_limit_429_active_desc">Daily request limit reached for active node. Switch to a fallback or personal worker.</string>
     <string name="wm_limit_429_public_desc">A public shared node reached its daily limit (429). Your active personal node is operating normally.</string>
-    <string name="wm_share_template">A Cloudflare Worker connection for Mirrly TG Proxy was shared with you:
+    <string name="wm_share_template">A Cloudflare Worker connection for KR4V3R was shared with you:
 
 Node name: %1$s
 Domain: %2$s
@@ -1528,9 +1528,9 @@ Import link for the app:
 Web link:
 %4$s
 
-Download latest Mirrly TG Proxy build:
+Download latest KR4V3R build:
 %5$s</string>
-    <string name="wm_share_subject">Cloudflare Worker for Mirrly TG Proxy</string>
+    <string name="wm_share_subject">Cloudflare Worker for KR4V3R</string>
     <string name="wm_share_chooser_title">Share worker</string>
     <string name="wm_filter_all">All</string>
     <string name="wm_filter_official">Official</string>
@@ -1619,7 +1619,7 @@ Download latest Mirrly TG Proxy build:
     <string name="wm_scanner_hint">Point camera at QR code from deploy console (.bat) or friend\'s app.</string>
     <string name="wm_btn_paste_address_link">Paste address or link from clipboard</string>
     <string name="wm_import_links_title">Import nodes by link</string>
-    <string name="wm_import_links_desc">If you click a worker link and it opens in browser instead of app, allow Mirrly TG Proxy to open supported links by default in Android settings.</string>
+    <string name="wm_import_links_desc">If you click a worker link and it opens in browser instead of app, allow KR4V3R to open supported links by default in Android settings.</string>
     <string name="wm_btn_open_link_settings">Open link settings</string>
     <string name="wm_qr_scanner_desc">QR code &amp; quick worker import for friends</string>
     <string name="wm_qr_scanner_sub">Scan QR from batch script (.bat) or app</string>
@@ -1655,7 +1655,7 @@ Download latest Mirrly TG Proxy build:
     <string name="wa_info_cf_limits_title">Cloudflare Workers Free Limits</string>
     <string name="wa_info_cf_limits_desc" formatted="false">HOW BILLING WORKS:\n• On the Cloudflare Workers Free tier, each account is allocated a quota of 100,000 requests per day.\n• Quota reset occurs daily at 00:00 Coordinated Universal Time (UTC).\n\nWHY WSS SAVES REQUESTS:\n• 1 WebSocket connection = exactly 1 Cloudflare request during tunnel establishment (HTTP Upgrade: websocket).\n• After tunnel opening, all Telegram data exchange (messages, photos, multi-gigabyte videos, voice calls) flows inside the open socket and DOES NOT generate new requests.\n\nUSAGE BENCHMARKS:\n• 1 active user uses only 200–800 requests per day (less than 1% of the 100,000 quota).\n• Even a group of 10–20 users on a single personal worker consumes no more than 10–15% of the daily limit.</string>
     <string name="wa_info_zero_cost_title">Local Request Tracking (Zero Cost)</string>
-    <string name="wa_info_zero_cost_desc">HOW THE COUNTER WORKS:\n• The Mirrly TG Proxy analytics module counts requests strictly LOCALLY on your device.\n• WSS session opening events by the proxy core and local availability check results are recorded.\n\nZERO NETWORK OVERHEAD:\n• The counter itself makes no external requests to Cloudflare APIs or third-party servers.\n• Statistics are stored in the device\'s encrypted local cache and consume no network traffic.</string>
+    <string name="wa_info_zero_cost_desc">HOW THE COUNTER WORKS:\n• The KR4V3R analytics module counts requests strictly LOCALLY on your device.\n• WSS session opening events by the proxy core and local availability check results are recorded.\n\nZERO NETWORK OVERHEAD:\n• The counter itself makes no external requests to Cloudflare APIs or third-party servers.\n• Statistics are stored in the device\'s encrypted local cache and consume no network traffic.</string>
     <string name="wa_info_wss_traffic_title">WSS Data Tunneling</string>
     <string name="wa_info_wss_traffic_desc">PURPOSE:\n• Number of established secure WebSocket sessions between the proxy and Cloudflare worker.\n\nOPERATING FEATURES:\n• Each WSS session encapsulates Telegram data center traffic (DC1–DC5) in a secure TLS 1.3 stream.\n• During continuous communication, the socket remains open for hours, consuming only 1 initial request.</string>
     <string name="wa_info_probes_title">Service Health Probes</string>
@@ -1854,7 +1854,7 @@ Download latest Mirrly TG Proxy build:
     <string name="nd_info_smart_insights_title">Network Advice &amp; Diagnostics</string>
     <string name="nd_info_smart_insights_desc">HOW ADVICE ENGINE WORKS:\n• Analytics module inspects latency, jitter, bufferbloat, and packet loss to generate contextual real-time connection enhancement tips.\n\nPRIMARY SCENARIOS:\n• High cellular jitter: advice to switch to stable Wi-Fi to eliminate call glitches.\n• Bufferbloat: suggestion to relieve local router from bandwidth-heavy downloads.\n• Backbone latency: prompt to verify Cloudflare Worker reachability.</string>
     <string name="nd_info_hop_device_title">Device (Local Proxy)</string>
-    <string name="nd_info_hop_device_desc">HOP #1:\n• Mirrly TG Proxy runs a local native proxy on port 10808 (127.0.0.1).\n• Telegram client forwards its traffic directly into this local socket.</string>
+    <string name="nd_info_hop_device_desc">HOP #1:\n• KR4V3R runs a local native proxy on port 10808 (127.0.0.1).\n• Telegram client forwards its traffic directly into this local socket.</string>
     <string name="nd_info_hop_isp_title">Carrier &amp; DPI Filtering</string>
     <string name="nd_info_hop_isp_desc">HOP #3:\n• Telecom carrier transit segment.\n• Proxy leverages WSS obfuscation and protected SNI to evade DPI and censorship inspection.</string>
     <string name="nd_info_hop_tg_dc_title">Telegram Data Centers</string>
@@ -1992,7 +1992,7 @@ Download latest Mirrly TG Proxy build:
     <string name="nd_insight_quota_title">Worker Quota</string>
     <string name="nd_insight_quota_desc">Daily request quota exceeded on public worker (HTTP 429). Setting up a custom Cloudflare Worker in settings is recommended.</string>
     <string name="nd_insight_dpi_title">DPI Filtering</string>
-    <string name="nd_insight_dpi_desc">Carrier is blocking direct sockets. Mirrly WSS tunnel disguises traffic as secure web traffic to bypass filtering.</string>
+    <string name="nd_insight_dpi_desc">Carrier is blocking direct sockets. KR4V3R WSS tunnel disguises traffic as secure web traffic to bypass filtering.</string>
     <string name="nd_insight_jitter_title">LTE Jitter</string>
     <string name="nd_insight_jitter_desc">High radio channel latency variation (jitter ±%1$dms). Connecting to a Wi-Fi network is recommended for stable voice and video calls without interruptions.</string>
     <string name="nd_insight_bufferbloat_title">Bufferbloat</string>
@@ -2008,15 +2008,15 @@ Download latest Mirrly TG Proxy build:
     <string name="unit_plus_minus_ms_val">±%1$s ms</string>
 
     <!-- Task 05: Notifications, Service, Toasts & Background Tasks -->
-    <string name="notif_channel_proxy_name">Mirrly TG Proxy Service</string>
+    <string name="notif_channel_proxy_name">KR4V3R Service</string>
     <string name="notif_channel_proxy_desc">Displays proxy operating status and network traffic speed</string>
-    <string name="notif_channel_update_name">Mirrly TG Proxy Updates</string>
+    <string name="notif_channel_update_name">KR4V3R Updates</string>
     <string name="notif_channel_update_desc">Notifications about available app updates</string>
-    <string name="notif_channel_timer_name">Mirrly Auto-Stop Timer</string>
+    <string name="notif_channel_timer_name">KR4V3R Auto-Stop Timer</string>
     <string name="notif_channel_timer_desc">Warnings about proxy auto-stop triggered by sleep timer</string>
     <string name="notif_channel_failover_name">Uplink Failover Events</string>
     <string name="notif_channel_failover_desc">Notifications about switching to backup tunnel channels (AmneziaWG / Worker WSS)</string>
-    <string name="notif_channel_battery_guard_name">Mirrly Battery Guard</string>
+    <string name="notif_channel_battery_guard_name">KR4V3R Battery Guard</string>
     <string name="notif_channel_battery_guard_desc">Warnings about proxy auto-stop upon low battery level</string>
     <string name="notif_action_stop">Stop</string>
     <string name="notif_action_copy_link">Copy link</string>
@@ -2063,8 +2063,8 @@ Download latest Mirrly TG Proxy build:
     <string name="notif_net_none">No connection</string>
     <string name="notif_net_active">Network active</string>
     <string name="notif_timer_suffix"> • Timer: %1$s</string>
-    <string name="notif_title_template">Mirrly Proxy • %1$s</string>
-    <string name="notif_title_offline">Mirrly Proxy • %1$s • %2$s</string>
+    <string name="notif_title_template">KR4V3R Proxy • %1$s</string>
+    <string name="notif_title_offline">KR4V3R Proxy • %1$s • %2$s</string>
     <string name="notif_status_active">Active</string>
     <string name="notif_status_public_relay">Public relay</string>
     <string name="notif_status_no_net">No connection</string>
@@ -2099,11 +2099,11 @@ Download latest Mirrly TG Proxy build:
     <string name="update_err_dns_blocked">DNS error (ISP block): GitHub CDN server (release-assets.githubusercontent.com) is blocked or unreachable. Enable proxy/VPN or download via browser.</string>
     <string name="update_err_network">Network error: %1$s</string>
     <string name="update_err_unknown">Unknown error</string>
-    <string name="pref_worker_default_name">Mirrly Primary</string>
-    <string name="pref_worker_alpha_name">Mirrly Alpha</string>
-    <string name="pref_worker_beta_name">Mirrly Beta</string>
-    <string name="pref_worker_gamma_name">Mirrly Gamma</string>
-    <string name="pref_worker_delta_name">Mirrly Delta</string>
+    <string name="pref_worker_default_name">KR4V3R Primary</string>
+    <string name="pref_worker_alpha_name">KR4V3R Alpha</string>
+    <string name="pref_worker_beta_name">KR4V3R Beta</string>
+    <string name="pref_worker_gamma_name">KR4V3R Gamma</string>
+    <string name="pref_worker_delta_name">KR4V3R Delta</string>
     <string name="pref_worker_custom_default_name">Custom Worker</string>
     <string name="pref_worker_custom_indexed_name">Custom Worker #%1$d</string>
     <string name="pref_worker_err_invalid_domain">Please enter a valid worker domain (e.g.: my-proxy.username.workers.dev)</string>
@@ -2121,7 +2121,7 @@ Download latest Mirrly TG Proxy build:
     <string name="onboarding_lang_badge_active">ACTIVE</string>
     <string name="onboarding_step2_title">ARCHITECTURE &amp; PURPOSE</string>
     <string name="onboarding_step2_relay_title">Local Network Gateway</string>
-    <string name="onboarding_step2_relay_desc">Mirrly TG Proxy routes Telegram traffic via MTProto and SOCKS5 through the Cloudflare network without a system-wide VPN.</string>
+    <string name="onboarding_step2_relay_desc">KR4V3R routes Telegram traffic via MTProto and SOCKS5 through the Cloudflare network without a system-wide VPN.</string>
     <string name="onboarding_feature_faketls_title">Fake-TLS &amp; SOCKS5</string>
     <string name="onboarding_feature_faketls_desc">TLS cloaking for DPI filtering bypass</string>
     <string name="onboarding_feature_warp_title">Cloudflare WARP &amp; AWG</string>
@@ -2130,8 +2130,8 @@ Download latest Mirrly TG Proxy build:
     <string name="onboarding_feature_rust_desc">Native C++/Rust core without unnecessary CPU load</string>
 
     <!-- Share App Strings -->
-    <string name="share_app_text">Mirrly TG Proxy for Android — local MTProto and SOCKS5 proxy for Telegram without system VPN.\nGitHub: https://github.com/MirrlyDev/Mirrly-TG-Proxy</string>
-    <string name="share_app_chooser_title">Share Mirrly TG Proxy</string>
+    <string name="share_app_text">KR4V3R for Android — local MTProto and SOCKS5 proxy for Telegram without system VPN.</string>
+    <string name="share_app_chooser_title">Share KR4V3R</string>
 
     <!-- Telegram Channel Screen & Button Strings -->
     <string name="tg_channel_btn_title">Telegram Channel — MirrlyDev</string>
@@ -2240,7 +2240,7 @@ Download latest Mirrly TG Proxy build:
     <string name="diagnostic_report_btn_share">Share</string>
     <string name="diagnostic_report_btn_issue">Create GitHub Issue</string>
     <string name="diagnostic_report_toast_copied">Diagnostic report copied to clipboard</string>
-    <string name="diagnostic_report_share_subject">Mirrly TG Proxy — Diagnostic Report</string>
+    <string name="diagnostic_report_share_subject">KR4V3R — Diagnostic Report</string>
     <string name="settings_tile_diagnostic_report_title">Diagnostic Report</string>
     <string name="settings_tile_diagnostic_report_desc">Generate an anonymized technical report for troubleshooting and GitHub Issues</string>
     <string name="diag_btn_view_report">Diagnostic Report</string>
@@ -2248,10 +2248,10 @@ Download latest Mirrly TG Proxy build:
     <string name="diagnostic_report_issue_body">### Issue Description\n\n### Diagnostic Report:\n```markdown\n%1$s\n```</string>
 
     <!-- Full UI and Components Localization Audit -->
-    <string name="tile_proxy_on">Mirrly Proxy</string>
-    <string name="tile_proxy_off">Mirrly Proxy</string>
-    <string name="tile_proxy_label">Mirrly Proxy</string>
-    <string name="tile_vpn_label">Mirrly VPN</string>
+    <string name="tile_proxy_on">KR4V3R Proxy</string>
+    <string name="tile_proxy_off">KR4V3R Proxy</string>
+    <string name="tile_proxy_label">KR4V3R Proxy</string>
+    <string name="tile_vpn_label">KR4V3R VPN</string>
     <string name="tile_subtitle_connected">Connected</string>
     <string name="tile_subtitle_disconnected">Disconnected</string>
     <string name="tile_subtitle_connecting">Connecting…</string>
@@ -2292,10 +2292,10 @@ Download latest Mirrly TG Proxy build:
     <string name="settings_safety_expert">FOR EXPERTS</string>
     <string name="settings_safety_danger">DANGEROUS</string>
     <string name="settings_vpn_in_dev_badge">UNDER DEVELOPMENT</string>
-    <string name="settings_vpn_in_dev_title">MIRRLY VPN MODE IN DEVELOPMENT</string>
-    <string name="settings_vpn_in_dev_desc">The Mirrly VPN network stack is actively being developed. All tunnel parameters and uplinks are available for testing, but connection stability is not guaranteed yet. For reliable Telegram operation, use MTProto or SOCKS5.</string>
-    <string name="settings_vpn_in_dev_dialog_title">Mirrly VPN in Development</string>
-    <string name="settings_vpn_in_dev_dialog_body">Mirrly VPN tunneling mode and incoming protocols (WARP, AWG) are in engineering testing. You can freely inspect and customize settings, but system traffic may route unstably.</string>
+    <string name="settings_vpn_in_dev_title">KR4V3R VPN MODE IN DEVELOPMENT</string>
+    <string name="settings_vpn_in_dev_desc">The KR4V3R VPN network stack is actively being developed. All tunnel parameters and uplinks are available for testing, but connection stability is not guaranteed yet. For reliable Telegram operation, use MTProto or SOCKS5.</string>
+    <string name="settings_vpn_in_dev_dialog_title">KR4V3R VPN in Development</string>
+    <string name="settings_vpn_in_dev_dialog_body">KR4V3R VPN tunneling mode and incoming protocols (WARP, AWG) are in engineering testing. You can freely inspect and customize settings, but system traffic may route unstably.</string>
     <string name="settings_vpn_in_dev_dialog_ok">Understood</string>
     <string name="vpn_in_dev_card_title">VPN in Development</string>
     <string name="vpn_in_dev_card_desc">The system VPN module is under development and temporarily inactive. Use MTProto or SOCKS5 to protect traffic.</string>
@@ -2346,7 +2346,7 @@ Download latest Mirrly TG Proxy build:
     <!-- VPN Protocol selector dialog -->
     <string name="vpn_device_tunnel_inactive">Device tunneling via %1$s</string>
     <string name="vpn_protocol_awg_desc">AmneziaWG with junk packet obfuscation • Anycast</string>
-    <string name="vpn_protocol_dialog_title">Mirrly VPN Protocol</string>
+    <string name="vpn_protocol_dialog_title">KR4V3R VPN Protocol</string>
     <string name="vpn_protocol_dialog_desc">Select protocol for system tunnel:</string>
     <string name="vpn_select_protocol_short">Select Protocol</string>
     <string name="vpn_protocol_awg_badge">AmneziaWG Anycast</string>
@@ -2438,7 +2438,7 @@ Download latest Mirrly TG Proxy build:
     <string name="socks5_onboard_step1_loading">Discovering workers in Cloudflare account...</string>
     <string name="socks5_onboard_step1_found_title">Workers in account · %1$d</string>
     <string name="socks5_onboard_step1_empty_title">No workers found in account</string>
-    <string name="socks5_onboard_step1_empty_desc">Deploy a node with the Mirrly script to tunnel traffic to Telegram servers.</string>
+    <string name="socks5_onboard_step1_empty_desc">Deploy a node with the KR4V3R script to tunnel traffic to Telegram servers.</string>
     <string name="socks5_onboard_step1_btn_use_selected">Use Selected Worker</string>
     <string name="socks5_onboard_step1_btn_deploy">Deploy Worker</string>
     <string name="socks5_onboard_step1_deploying_step1">1/3 Uploading worker.js script...</string>
@@ -2477,7 +2477,7 @@ Download latest Mirrly TG Proxy build:
     <string name="wm_guide_step3_btn_github">Guide</string>
     <string name="wm_guide_step4_title">Step 4. Deploy and Save</string>
     <string name="wm_guide_step4_desc">Tap Save and deploy. Copy the assigned public domain: your-worker.subdomain.workers.dev.</string>
-    <string name="wm_guide_step5_title">Step 5. Add Worker to Mirrly</string>
+    <string name="wm_guide_step5_title">Step 5. Add Worker to KR4V3R</string>
     <string name="wm_guide_step5_desc">Paste your copied worker domain below and tap Add:</string>
     <string name="wm_guide_step5_hint">e.g. worker.subdomain.workers.dev</string>
     <string name="wm_guide_step5_btn_add">Add and Activate Worker</string>
@@ -2633,7 +2633,7 @@ Download latest Mirrly TG Proxy build:
     <string name="ai_chat_copy_message">Message copied</string>
     <string name="ai_chat_copy_code">Code copied</string>
     <string name="ai_chat_thought_process">Model Reasoning</string>
-    <string name="ai_chat_welcome_title">Mirrly Neural Assistant</string>
+    <string name="ai_chat_welcome_title">KR4V3R Neural Assistant</string>
     <string name="ai_chat_welcome_desc">Integrated Gemini language model directly in your local proxy gateway. Ask questions regarding routing, worker setup, or general assistance.</string>
     <string name="ai_chat_suggest_1">How do I deploy a custom Cloudflare Worker?</string>
     <string name="ai_chat_suggest_2">What is the difference between MTProto and SOCKS5?</string>
@@ -2894,7 +2894,7 @@ Download latest Mirrly TG Proxy build:
     <string name="settings_customization_buttons_custom_title">Custom vector code</string>
     <string name="settings_customization_buttons_custom_desc">SVG vector spline or generation via built-in assistant</string>
     <string name="settings_customization_buttons_btn_copy_prompt">Copy prompt</string>
-    <string name="settings_customization_buttons_btn_ai_generate">Create in Mirrly AI</string>
+    <string name="settings_customization_buttons_btn_ai_generate">Create in KR4V3R AI</string>
     <string name="settings_customization_buttons_btn_guide">Code guidelines</string>
     <string name="settings_customization_buttons_prompt_copied">System prompt copied</string>
     <string name="settings_customization_buttons_code_hint">Paste pathData M...Z or &lt;svg&gt; tag...</string>
@@ -2944,7 +2944,7 @@ Download latest Mirrly TG Proxy build:
     <string name="about_community_card_desc">Contributions of community members in visual design, custom icons and concepts</string>
     <string name="about_community_badge_first">FIRST COMMUNITY WORK</string>
     <string name="about_community_author_name">Nikita Grishin</string>
-    <string name="about_community_work_status">First community artwork featured in the Mirrly showcase section</string>
+    <string name="about_community_work_status">First community artwork featured in the KR4V3R showcase section</string>
     <string name="about_community_work_contribution_label">COMMUNITY CONTRIBUTION</string>
     <string name="about_community_work_contribution">Concept creation and design of the application icon: cat with paper airplane</string>
     <string name="about_community_work_gratitude">Thank you for putting a piece of your heart into the project.</string>
@@ -3014,22 +3014,22 @@ Download latest Mirrly TG Proxy build:
     <string name="settings_customization_app_icon_toast_failed">Device firmware blocked launcher icon switching</string>
     <string name="settings_customization_app_icon_info_title">App Icon</string>
     <string name="settings_customization_app_icon_info_desc">HOW IT WORKS:\n• Switching the icon toggles the active Android launcher entry component without reinstalling the app.\n• Android 8.0 and newer use adaptive layers to match your launcher icon mask.\n• Android 13 and newer also support Material You themed monochrome icons.\n\nANDROID BEHAVIOR:\n• After confirmation the system launcher may close or minimize the app window for 1–3 seconds while refreshing the home screen.\n• Background proxy and VPN tunnels remain active.</string>
-    <string name="app_icon_default_title">Current</string>
+    <string name="app_icon_default_title">Eclipse</string>
     <string name="app_icon_default_sub">Default</string>
-    <string name="app_icon_legacy_title">Legacy</string>
-    <string name="app_icon_legacy_sub">3D Glass</string>
+    <string name="app_icon_legacy_title">Whirl</string>
+    <string name="app_icon_legacy_sub">Fire</string>
     <string name="app_icon_outline_title">Outline</string>
-    <string name="app_icon_outline_sub">MirrlyUI</string>
+    <string name="app_icon_outline_sub">Thin ring</string>
     <string name="app_icon_stealth_title">Monochrome</string>
     <string name="app_icon_stealth_sub">Black &amp; White</string>
-    <string name="app_icon_ruby_title">Cyber Ruby</string>
-    <string name="app_icon_ruby_sub">Neon · Ruby</string>
-    <string name="app_icon_cobalt_title">Cobalt Blue</string>
-    <string name="app_icon_cobalt_sub">Neon · Cobalt</string>
-    <string name="app_icon_amber_title">Electric Amber</string>
-    <string name="app_icon_amber_sub">Neon · Amber</string>
-    <string name="app_icon_violet_title">Violet Surge</string>
-    <string name="app_icon_violet_sub">Neon · SOCKS5</string>
+    <string name="app_icon_ruby_title">Ruby</string>
+    <string name="app_icon_ruby_sub">Pink flame</string>
+    <string name="app_icon_cobalt_title">Cobalt</string>
+    <string name="app_icon_cobalt_sub">Blue flame</string>
+    <string name="app_icon_amber_title">Amber</string>
+    <string name="app_icon_amber_sub">Golden flame</string>
+    <string name="app_icon_violet_title">Violet</string>
+    <string name="app_icon_violet_sub">Violet flame</string>
 
     <!-- Snake Game Strings -->
     <string name="snake_title">Snake</string>
@@ -3266,7 +3266,7 @@ Download latest Mirrly TG Proxy build:
 
     <!-- Port Conflict Detection & Diagnostics -->
     <string name="port_conflict_notif_title">Proxy port conflict</string>
-    <string name="port_conflict_notif_body_with_apps">Ports %1$s are in use · %2$s. Mirrly does not stop other apps — switch to free ports.</string>
+    <string name="port_conflict_notif_body_with_apps">Ports %1$s are in use · %2$s. KR4V3R does not stop other apps — switch to free ports.</string>
     <string name="port_conflict_notif_body_generic">Ports %1$s are already used by another app. Tap to inspect.</string>
     <string name="port_conflict_preflight_status">Port %1$d is in use by another app</string>
     <string name="port_conflict_start_failed_generic">Failed to start local proxy</string>
@@ -3275,7 +3275,7 @@ Download latest Mirrly TG Proxy build:
     <string name="port_conflict_title_startup">Busy proxy ports detected</string>
     <string name="port_conflict_title_resolved">Ports are free</string>
     <string name="port_conflict_subtitle_runtime">Proxy could not start because the configured port is already bound</string>
-    <string name="port_conflict_subtitle_startup">Configured Mirrly local ports are already occupied on this device</string>
+    <string name="port_conflict_subtitle_startup">Configured KR4V3R local ports are already occupied on this device</string>
     <string name="port_conflict_subtitle_resolved">Conflict cleared · Ready to start proxy</string>
     <string name="port_conflict_section_ports">OCCUPIED PORTS</string>
     <string name="port_conflict_port_line">%1$s · Port %2$d</string>
@@ -3285,10 +3285,10 @@ Download latest Mirrly TG Proxy build:
     <string name="port_conflict_listener_proto_tcp">Active local listener on %1$s</string>
     <string name="port_conflict_listener_proto_unknown">Address already in use on %1$s</string>
     <string name="port_conflict_section_apps">CONFLICTING APPS</string>
-    <string name="port_conflict_ask_disable_exact">Mirrly does not stop other apps. Switch Mirrly to free ports below, or change settings in the detected app manually.</string>
-    <string name="port_conflict_ask_disable_candidates">Mirrly does not stop other apps or VPNs. Switch Mirrly to free ports below, or check the listed apps manually.</string>
-    <string name="port_conflict_no_apps_found">Android hides socket owners without root. Mirrly does not stop other apps or VPNs — use the button below to switch to free ports.</string>
-    <string name="port_conflict_active_vpn_note">Another VPN is active — Mirrly will not stop it. MTProto and SOCKS5 work alongside it on free ports.</string>
+    <string name="port_conflict_ask_disable_exact">KR4V3R does not stop other apps. Switch KR4V3R to free ports below, or change settings in the detected app manually.</string>
+    <string name="port_conflict_ask_disable_candidates">KR4V3R does not stop other apps or VPNs. Switch KR4V3R to free ports below, or check the listed apps manually.</string>
+    <string name="port_conflict_no_apps_found">Android hides socket owners without root. KR4V3R does not stop other apps or VPNs — use the button below to switch to free ports.</string>
+    <string name="port_conflict_active_vpn_note">Another VPN is active — KR4V3R will not stop it. MTProto and SOCKS5 work alongside it on free ports.</string>
     <string name="port_conflict_reason_exact">Confirmed socket owner</string>
     <string name="port_conflict_reason_port_match">Port match · %1$s</string>
     <string name="port_conflict_reason_installed">Installed proxy or VPN app</string>
@@ -3307,9 +3307,9 @@ Download latest Mirrly TG Proxy build:
     <string name="port_conflict_btn_auto_ports_preview">Switch to free ports · %1$s</string>
     <string name="external_vpn_conflict_title">Another VPN is active</string>
     <string name="external_vpn_conflict_subtitle">Android allows only one active system VPN at a time</string>
-    <string name="external_vpn_conflict_body">Starting Mirrly VPN will stop the active external VPN on this device. Mirrly never stops other VPNs without your confirmation.</string>
+    <string name="external_vpn_conflict_body">Starting KR4V3R VPN will stop the active external VPN on this device. KR4V3R never stops other VPNs without your confirmation.</string>
     <string name="external_vpn_conflict_proxy_note">MTProto and SOCKS5 modes work alongside another VPN without stopping it.</string>
-    <string name="external_vpn_conflict_btn_replace">Replace active VPN with Mirrly</string>
+    <string name="external_vpn_conflict_btn_replace">Replace active VPN with KR4V3R</string>
     <string name="external_vpn_conflict_btn_keep">Keep current VPN</string>
 
     <!-- Media Rescue & Anti-Block Settings -->
@@ -3452,8 +3452,8 @@ Download latest Mirrly TG Proxy build:
     <string name="settings_wallpaper_reset_confirm_short">Confirm reset?</string>
 
     <!-- MASQUE WARP Engine -->
-    <string name="masque_vpn_notif_channel">Mirrly MASQUE VPN</string>
-    <string name="masque_vpn_notif_title">Mirrly MASQUE VPN</string>
+    <string name="masque_vpn_notif_channel">KR4V3R MASQUE VPN</string>
+    <string name="masque_vpn_notif_title">KR4V3R MASQUE VPN</string>
     <string name="masque_vpn_notif_connected">System tunnel is active</string>
     <string name="masque_vpn_notif_connected_transport">Tunnel active · %1$s</string>
     <string name="masque_vpn_notif_connecting">Connecting MASQUE…</string>
@@ -3690,4 +3690,45 @@ Download latest Mirrly TG Proxy build:
     <string name="autopilot_plane_media">Media</string>
     <string name="autopilot_rescue_active">Emergency rescue: %1$s</string>
     <string name="autopilot_rescue_recovered">Recovered</string>
+    <string name="brand_link_telegram">Telegram</string>
+    <string name="brand_link_website">Website</string>
+    <string name="brand_link_support">Support</string>
+    <string name="brand_upstream_title">Original project</string>
+    <string name="brand_fork_notice">This product is a third-party fork based on Mirrly TG Proxy source code. Original project: R1Xern (Mirrly Dev).</string>
+    <string name="kr_status_off">Disconnected</string>
+    <string name="kr_status_on">Connected</string>
+    <string name="kr_status_connecting">Connecting…</string>
+    <string name="kr_status_disconnecting">Disconnecting…</string>
+    <string name="kr_tap_to_connect">Tap to connect</string>
+    <string name="kr_wait">Please wait</string>
+    <string name="kr_route">Route</string>
+    <string name="kr_auto">Auto</string>
+    <string name="kr_manual">Manual</string>
+    <string name="kr_vpn_account">WARP account</string>
+    <string name="kr_open_telegram">Open Telegram</string>
+    <string name="kr_ping_ms">%1$d ms</string>
+    <string name="kr_logo_sub">TG PROXY</string>
+    <string name="kr_nav_home">Home</string>
+    <string name="kr_nav_log">Log</string>
+    <string name="kr_group_connection">Connection</string>
+    <string name="kr_group_app">App</string>
+    <string name="kr_group_help">Help</string>
+    <string name="kr_network">Network</string>
+    <string name="kr_vpn_dns">VPN and DNS</string>
+    <string name="kr_autopilot">Autopilot</string>
+    <string name="kr_appearance">Appearance</string>
+    <string name="kr_system">System</string>
+    <string name="kr_language">Language</string>
+    <string name="kr_diagnostics">Diagnostics</string>
+    <string name="kr_updates">Updates</string>
+    <string name="kr_about">About</string>
+    <string name="kr_updates_note">KR4V3R is a personal build: new versions are installed manually.</string>
+    <string name="kr_tools">Tools</string>
+    <string name="kr_tool_servers">Servers and Workers</string>
+    <string name="kr_tool_copy">Copy proxy link</string>
+    <string name="kr_tool_history">Session history</string>
+    <string name="kr_tool_speed">Speed test</string>
+    <string name="kr_tool_timer">Sleep timer</string>
+    <string name="kr_tool_ai">AI assistant</string>
+    <string name="kr_need_worker">Worker needed</string>
 </resources>

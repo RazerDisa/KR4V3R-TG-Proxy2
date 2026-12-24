@@ -945,7 +945,7 @@ private fun StepConnectionInstructions(
                     initiallyExpanded = false
                 ) {
                     Text(
-                        text = "Если Google AI Studio недоступен в вашей сети, включите встроенный VPN или MTProto-прокси в Mirrly TG Proxy. Защищенный DoH SmartDNS гарантирует надежный инференс без сбоев.",
+                        text = "Если Google AI Studio недоступен в вашей сети, включите встроенный VPN или MTProto-прокси в KR4V3R. Защищенный DoH SmartDNS гарантирует надежный инференс без сбоев.",
                         fontSize = 11.5.sp,
                         color = TextWhite.copy(alpha = 0.85f),
                         lineHeight = 16.sp
@@ -1567,7 +1567,7 @@ private fun StepSystemPrompts(
             badge = "ИНЖЕНЕР СЕТИ",
             badgeColor = accentColor,
             tagline = "Анализ логов, сокетов, ТСПУ и генерация векторных иконок",
-            fullPromptText = "«Ты — встроенный технический диагност Mirrly TG Proxy. При любых вопросах о сбоях ОБЯЗАТЕЛЬНО вызови диагностические инструменты Function Calling: get_service_status(), get_network_health(), get_recent_failure_logs() или test_uplink_connection(). Формулируй ответы строго по делу, без эмодзи и маркетинговых штампов. Поддерживаешь генерацию SVG-иконок для кнопок MTProto, SOCKS5 и VPN.»",
+            fullPromptText = "«Ты — встроенный технический диагност KR4V3R. При любых вопросах о сбоях ОБЯЗАТЕЛЬНО вызови диагностические инструменты Function Calling: get_service_status(), get_network_health(), get_recent_failure_logs() или test_uplink_connection(). Формулируй ответы строго по делу, без эмодзи и маркетинговых штампов. Поддерживаешь генерацию SVG-иконок для кнопок MTProto, SOCKS5 и VPN.»",
             isSelected = (currentMode == AiPrompts.MODE_DIAGNOSTIC),
             accentColor = accentColor,
             onSelect = {
@@ -1583,7 +1583,7 @@ private fun StepSystemPrompts(
             badge = "ДЛЯ НАЧИНАЮЩИХ",
             badgeColor = Socks5Accent,
             tagline = "Простые объяснения без сетевого сленга и терминологии",
-            fullPromptText = "«Ты — остроумный и дружелюбный помощник в приложении Mirrly TG Proxy. Отвечай на вопросы пользователя доступно, помогай настроить прокси Telegram и VPN без сложной математической терминологии, сохраняя доброжелательный тон.»",
+            fullPromptText = "«Ты — остроумный и дружелюбный помощник в приложении KR4V3R. Отвечай на вопросы пользователя доступно, помогай настроить прокси Telegram и VPN без сложной математической терминологии, сохраняя доброжелательный тон.»",
             isSelected = (currentMode == AiPrompts.MODE_FUN),
             accentColor = accentColor,
             onSelect = {

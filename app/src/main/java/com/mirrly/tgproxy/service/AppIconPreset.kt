@@ -50,7 +50,7 @@ enum class AppIconPreset(
         fgDrawableRes = R.drawable.ic_launcher_mirrly,
         monochromeMaskRes = R.drawable.ic_launcher_monochrome_mask,
         fgInsetFraction = 0.08f,
-        accentHint = Color(0xFF00F5D4)
+        accentHint = Color(0xFFFF2020)
     ),
     LEGACY(
         id = "legacy",
@@ -63,7 +63,7 @@ enum class AppIconPreset(
         fgDrawableRes = R.drawable.ic_launcher_legacy_fg,
         monochromeMaskRes = R.drawable.ic_launcher_monochrome_mask,
         fgInsetFraction = 0f,
-        accentHint = Color(0xFF00E676)
+        accentHint = Color(0xFFFF6A2A)
     ),
     OUTLINE(
         id = "outline",
@@ -76,7 +76,7 @@ enum class AppIconPreset(
         fgDrawableRes = R.drawable.ic_launcher_outline_fg,
         monochromeMaskRes = R.drawable.ic_launcher_monochrome_mask,
         fgInsetFraction = 0f,
-        accentHint = Color(0xFF00F5D4)
+        accentHint = Color(0xFFFF2020)
     ),
     STEALTH(
         id = "stealth",

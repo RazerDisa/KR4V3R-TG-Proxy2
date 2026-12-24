@@ -274,7 +274,7 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
         monitor: MasquePhysicalNetworkMonitor?
     ): ParcelFileDescriptor? {
         val builder = Builder()
-            .setSession("Mirrly MASQUE VPN")
+            .setSession("KR4V3R VPN")
             .setMtu(prefs.getMtu())
             .setBlocking(false)
 

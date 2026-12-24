@@ -175,14 +175,11 @@ private fun Modifier.offsetX(x: androidx.compose.ui.unit.Dp): Modifier =
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsTopBar(
-    selectedCategory: SettingsCategory,
-    onSelectCategory: (SettingsCategory) -> Unit,
+    title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val haptic = LocalHapticFeedback.current
-    val accent = LocalProtocolColors.current.primary
-    val adaptive = LocalAdaptiveMetrics.current
 
     Column(
         modifier = modifier
@@ -199,10 +196,10 @@ fun SettingsTopBar(
         TopAppBar(
             title = {
                 Text(
-                    text = stringResource(R.string.action_settings),
+                    text = title,
                     color = TextWhite,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
+                    fontSize = 22.sp,
                     maxLines = 1,
                     softWrap = false,
                     overflow = TextOverflow.Ellipsis
@@ -223,70 +220,6 @@ fun SettingsTopBar(
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
         )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = adaptive.horizontalPadding),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            val categoryFontSize = if (adaptive.isCompact) 9.5.sp else 10.sp
-            SettingsCategory.entries.forEach { category ->
-                val isSelected = selectedCategory == category
-                val chipBg by animateColorAsState(
-                    targetValue = if (isSelected) accent.copy(alpha = 0.14f) else Color.Transparent,
-                    animationSpec = tween(180),
-                    label = "catBg_${category.name}"
-                )
-                val chipBorder by animateColorAsState(
-                    targetValue = if (isSelected) accent.copy(alpha = 0.65f) else AmoledBorder,
-                    animationSpec = tween(180),
-                    label = "catBorder_${category.name}"
-                )
-                val chipText by animateColorAsState(
-                    targetValue = if (isSelected) accent else TextMuted,
-                    animationSpec = tween(180),
-                    label = "catText_${category.name}"
-                )
-
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = chipBg,
-                    border = BorderStroke(1.dp, chipBorder),
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null
-                        ) {
-                            if (!isSelected) {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onSelectCategory(category)
-                            }
-                        }
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp, horizontal = 2.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(category.titleRes),
-                            fontSize = categoryFontSize,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            color = chipText,
-                            maxLines = 1,
-                            softWrap = false,
-                            overflow = TextOverflow.Ellipsis,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-            }
-        }
     }
 }
 

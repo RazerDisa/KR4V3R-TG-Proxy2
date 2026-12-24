@@ -1180,7 +1180,7 @@ fun CloudflareDeploySection(
                                                         scriptVersion = CloudflareWorkerPayload.SCRIPT_VERSION
                                                     )
                                                     onWorkerDeployed()
-                                                    Toast.makeText(context, "Импортирован в Mirrly", Toast.LENGTH_SHORT).show()
+                                                    Toast.makeText(context, "Импортирован в KR4V3R", Toast.LENGTH_SHORT).show()
                                                 },
                                                 modifier = Modifier.height(28.dp),
                                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),

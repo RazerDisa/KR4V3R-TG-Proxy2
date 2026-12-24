@@ -66,10 +66,6 @@ object DonationManager {
      * - Does not show if currently snoozed / postponed.
      */
     fun shouldShowDonationBanner(context: Context): Boolean {
-        if (isDismissedForever(context)) return false
-        val postponeUntil = getPostponeUntilMs(context)
-        if (System.currentTimeMillis() < postponeUntil) return false
-        val connections = getSuccessfulConnections(context)
-        return connections >= 2
+        return false // KR4V3R: баннер донатов отключён
     }
 }

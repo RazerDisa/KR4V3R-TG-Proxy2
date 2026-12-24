@@ -110,7 +110,7 @@ object AiDiagnosticTools {
         // 6. apply_svg_button_icon
         toolsArray.put(JSONObject().apply {
             put("name", "apply_svg_button_icon")
-            put("description", "Формирует интерактивную кнопку применения сгенерированного SVG кода центральной кнопки для пользователя. ВНИМАНИЕ: Относится ИСКЛЮЧИТЕЛЬНО к SVG / pathData коду центральных кнопок Mirrly TG Proxy.")
+            put("description", "Формирует интерактивную кнопку применения сгенерированного SVG кода центральной кнопки для пользователя. ВНИМАНИЕ: Относится ИСКЛЮЧИТЕЛЬНО к SVG / pathData коду центральных кнопок KR4V3R.")
             put("parameters", JSONObject().apply {
                 put("type", "OBJECT")
                 put("properties", JSONObject().apply {

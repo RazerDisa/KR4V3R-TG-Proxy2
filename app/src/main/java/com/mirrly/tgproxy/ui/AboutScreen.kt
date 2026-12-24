@@ -223,8 +223,8 @@ fun AboutScreen(
                         }
 
                         Image(
-                            painter = painterResource(id = R.drawable.avatar_developer),
-                            contentDescription = "R1Xern Avatar",
+                            painter = painterResource(id = R.drawable.ic_launcher_mirrly),
+                            contentDescription = com.mirrly.tgproxy.Brand.NAME,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .size(78.dp)
@@ -238,39 +238,12 @@ fun AboutScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "R1Xern",
+                            text = com.mirrly.tgproxy.Brand.NAME,
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Black,
                             letterSpacing = 0.5.sp,
                             color = TextWhite
                         )
-
-                        // Clickable GitHub handle pill
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(Color.Transparent)
-                                .border(1.dp, ActiveGreenLed.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
-                                .springPress(onClick = {
-                                    pendingRedirectUrl = "https://github.com/joycecurcirt539-dot"
-                                })
-                                .padding(horizontal = 10.dp, vertical = 5.dp)
-                        ) {
-                            MirrlyIcon(
-                                id = R.drawable.ic_github,
-                                contentDescription = null,
-                                tint = ActiveGreenLed,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Text(
-                                text = "@joycecurcirt539-dot",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = ActiveGreenLed
-                            )
-                        }
 
                         Text(
                             text = stringResource(R.string.about_creator_subtitle),
@@ -282,11 +255,6 @@ fun AboutScreen(
                     }
                 }
             }
-
-            // 2. OFFICIAL SOURCE & VERIFICATION CARD
-            OfficialSourceCard(
-                modifier = Modifier.staggeredEntrance(index = 1)
-            )
 
             // 3. ARCHITECTURE & MISSION CARD
             Column(
@@ -362,59 +330,44 @@ fun AboutScreen(
                         .background(Color.Transparent)
                         .border(1.dp, AmoledBorder, RoundedCornerShape(18.dp))
                 ) {
-                    // Telegram Channel
-                    LinkCardItem(
-                        iconRes = R.drawable.ic_telegram,
-                        iconTint = Color(0xFF29B6F6),
-                        title = stringResource(R.string.about_link_tg_title),
-                        subtitle = stringResource(R.string.about_link_tg_sub),
-                        onClick = { pendingRedirectUrl = "https://t.me/WhyOKyHb" }
-                    )
-
-                    HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
-
-                    // GitHub Profile
+                    if (com.mirrly.tgproxy.Brand.TELEGRAM_URL.isNotBlank()) {
+                        LinkCardItem(
+                            iconRes = R.drawable.ic_telegram,
+                            iconTint = ActiveGreenLed,
+                            title = stringResource(R.string.brand_link_telegram),
+                            subtitle = com.mirrly.tgproxy.Brand.TELEGRAM_URL.removePrefix("https://"),
+                            onClick = { pendingRedirectUrl = com.mirrly.tgproxy.Brand.TELEGRAM_URL }
+                        )
+                        HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
+                    }
+                    if (com.mirrly.tgproxy.Brand.WEBSITE_URL.isNotBlank()) {
+                        LinkCardItem(
+                            iconRes = R.drawable.ic_send,
+                            iconTint = ActiveGreenLed,
+                            title = stringResource(R.string.brand_link_website),
+                            subtitle = com.mirrly.tgproxy.Brand.WEBSITE_URL.removePrefix("https://"),
+                            onClick = { pendingRedirectUrl = com.mirrly.tgproxy.Brand.WEBSITE_URL }
+                        )
+                        HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
+                    }
+                    if (com.mirrly.tgproxy.Brand.SUPPORT_URL.isNotBlank()) {
+                        LinkCardItem(
+                            iconRes = R.drawable.ic_bug,
+                            iconTint = ActiveGreenLed,
+                            title = stringResource(R.string.brand_link_support),
+                            subtitle = com.mirrly.tgproxy.Brand.SUPPORT_URL.removePrefix("https://"),
+                            onClick = { pendingRedirectUrl = com.mirrly.tgproxy.Brand.SUPPORT_URL }
+                        )
+                        HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
+                    }
+                    // Обязательное указание оригинального проекта (TERMS_OF_USE.md, раздел 5)
                     LinkCardItem(
                         iconRes = R.drawable.ic_github,
                         iconTint = TextWhite,
-                        title = stringResource(R.string.about_link_github_title),
-                        subtitle = "github.com/joycecurcirt539-dot",
-                        onClick = { pendingRedirectUrl = "https://github.com/joycecurcirt539-dot" }
+                        title = stringResource(R.string.brand_upstream_title),
+                        subtitle = stringResource(R.string.brand_fork_notice),
+                        onClick = { pendingRedirectUrl = com.mirrly.tgproxy.Brand.UPSTREAM_REPO_URL }
                     )
-
-                    HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
-
-                    // GitHub Repository
-                    LinkCardItem(
-                        iconRes = R.drawable.ic_github,
-                        iconTint = ActiveGreenLed,
-                        title = stringResource(R.string.about_link_repo_title),
-                        subtitle = stringResource(R.string.about_link_repo_sub),
-                        onClick = { pendingRedirectUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy" }
-                    )
-
-                    HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
-
-                    // Share Application
-                    LinkCardItem(
-                        iconRes = R.drawable.ic_send,
-                        iconTint = ActiveGreenLed,
-                        title = stringResource(R.string.about_link_share_title),
-                        subtitle = stringResource(R.string.about_link_share_sub),
-                        onClick = { context.shareApp() }
-                    )
-
-                    HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
-
-                    // Report Issue / Bug Tracker
-                    LinkCardItem(
-                        iconRes = R.drawable.ic_bug,
-                        iconTint = Color(0xFFFF9E00),
-                        title = stringResource(R.string.about_link_issue_title),
-                        subtitle = stringResource(R.string.about_link_issue_sub),
-                        onClick = { pendingRedirectUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/issues/new" }
-                    )
-
                     HorizontalDivider(thickness = 1.dp, color = Color(0xFF141824))
 
                     // GNU GPLv3 License
@@ -425,288 +378,6 @@ fun AboutScreen(
                         subtitle = stringResource(R.string.about_link_license_sub),
                         onClick = { onOpenLicense() }
                     )
-                }
-            }
-
-            // 6. COMMUNITY SHOWCASE SECTION (APPLE LIQUID GLASS)
-            CommunityShowcaseSection(
-                liquidGlassEnabled = isLiquidGlassEnabled,
-                modifier = Modifier.staggeredEntrance(index = 5)
-            )
-
-            // 7. HALL OF FAME CARD
-            Column(
-                modifier = Modifier.staggeredEntrance(index = 6),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.about_section_fame),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.3.sp,
-                    color = TextMuted
-                )
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(Color.Transparent)
-                        .border(1.dp, AmoledBorder, RoundedCornerShape(18.dp))
-                        .springPress(onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            onOpenHallOfFame()
-                        })
-                        .padding(14.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(Color.Transparent)
-                                .border(1.dp, AmoledBorder, RoundedCornerShape(12.dp))
-                        ) {
-                            MirrlyIcon(
-                                id = R.drawable.ic_hall_of_fame,
-                                contentDescription = null,
-                                tint = Color(0xFFFFBD22),
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.about_fame_card_title),
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = TextWhite
-                                )
-                                Surface(
-                                    shape = RoundedCornerShape(4.dp),
-                                    color = Color.Transparent,
-                                    border = BorderStroke(1.dp, AmoledBorder)
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.badge_top),
-                                        fontSize = 8.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color(0xFFFFBD22),
-                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
-                                    )
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = stringResource(R.string.about_fame_card_desc),
-                                fontSize = 11.5.sp,
-                                color = TextMuted,
-                                lineHeight = 16.sp
-                            )
-                        }
-
-                        MirrlyIcon(
-                            id = R.drawable.ic_chevron_right,
-                            contentDescription = null,
-                            tint = TextMuted,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
-                }
-            }
-
-            // 8. GITHUB REPOSITORY RATING CARD
-            Column(
-                modifier = Modifier.staggeredEntrance(index = 7),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.about_section_star),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.3.sp,
-                    color = TextMuted
-                )
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(Color.Transparent)
-                        .border(1.dp, Color(0xFFFFB703).copy(alpha = 0.35f), RoundedCornerShape(18.dp))
-                        .padding(18.dp)
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(Color.Transparent)
-                                    .border(1.dp, Color(0xFFFFB703).copy(alpha = 0.40f), RoundedCornerShape(10.dp))
-                            ) {
-                                MirrlyIcon(
-                                    id = R.drawable.ic_star,
-                                    contentDescription = null,
-                                    tint = Color(0xFFFFB703),
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.about_star_title),
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = TextWhite
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = stringResource(R.string.about_star_desc),
-                                    fontSize = 12.sp,
-                                    lineHeight = 16.sp,
-                                    color = TextMuted
-                                )
-                            }
-                        }
-
-                        Button(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                pendingRedirectUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy"
-                            },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Color.Transparent,
-                                contentColor = Color(0xFFFFB703)
-                            ),
-                            border = BorderStroke(1.dp, Color(0xFFFFB703)),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(44.dp)
-                                .springPress()
-                        ) {
-                            MirrlyIcon(
-                                id = R.drawable.ic_star,
-                                contentDescription = null,
-                                tint = Color(0xFFFFB703),
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = stringResource(R.string.about_star_btn),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.5.sp,
-                                color = Color(0xFFFFB703)
-                            )
-                        }
-                    }
-                }
-            }
-
-            // 9. PROJECT SUPPORT CARD
-            Column(
-                modifier = Modifier.staggeredEntrance(index = 8),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.about_section_donation),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.3.sp,
-                    color = TextMuted
-                )
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(Color.Transparent)
-                        .border(1.dp, ActiveGreenLed.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
-                        .padding(18.dp)
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(Color.Transparent)
-                                    .border(1.dp, ActiveGreenLed.copy(alpha = 0.40f), RoundedCornerShape(10.dp))
-                            ) {
-                                MirrlyIcon(
-                                    id = R.drawable.ic_donate,
-                                    contentDescription = null,
-                                    tint = ActiveGreenLed,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.about_donation_title),
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = TextWhite
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = stringResource(R.string.about_donation_desc),
-                                    fontSize = 12.sp,
-                                    lineHeight = 16.sp,
-                                    color = TextMuted
-                                )
-                            }
-                        }
-
-                        Button(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                showDonateDialog = true
-                            },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Color.Transparent,
-                                contentColor = ActiveGreenLed
-                            ),
-                            border = BorderStroke(1.dp, ActiveGreenLed),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(44.dp)
-                                .springPress()
-                        ) {
-                            MirrlyIcon(
-                                id = R.drawable.ic_donate,
-                                contentDescription = null,
-                                tint = ActiveGreenLed,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = stringResource(R.string.about_donation_btn),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.5.sp,
-                                color = ActiveGreenLed
-                            )
-                        }
-                    }
                 }
             }
 
@@ -725,7 +396,7 @@ fun AboutScreen(
                     color = TextMuted
                 )
                 Text(
-                    text = "© 2026 Mirrly TG Proxy • GNU GPLv3",
+                    text = "© 2026 R1Xern (Mirrly Dev) • GNU GPLv3",
                     fontSize = 11.sp,
                     color = TextMuted.copy(alpha = 0.6f)
                 )
@@ -802,7 +473,7 @@ fun AboutScreen(
 }
 
 /**
- * Architectural Tech Stack Section showcasing the actual technical layers of Mirrly TG Proxy:
+ * Architectural Tech Stack Section showcasing the actual technical layers of KR4V3R:
  * - Native Engine: Rust 2021 (Tokio, AmneziaWG Noise IKpsk2), C++20 NDK
  * - Protocols: MTProto FakeTLS, SOCKS5 Relay, Cloudflare WSS, VpnService
  * - Platform & UI: Kotlin 2.0, Jetpack Compose, MirrlyUI
@@ -853,7 +524,7 @@ private fun TechStackSection(
             // Tier 2: Protocols & Networking
             TechCategoryGroup(
                 title = "Сетевой стек и протоколы",
-                accentColor = Color(0xFF00F5D4),
+                accentColor = Color(0xFFFF2020),
                 items = listOf(
                     TechSpecItem("MTProto FakeTLS", "TLS 1.3 • ee-secret"),
                     TechSpecItem("SOCKS5 Relay", "RFC 1928 • :10888"),
@@ -867,7 +538,7 @@ private fun TechStackSection(
             // Tier 3: Platform & Interface
             TechCategoryGroup(
                 title = "Платформа и MirrlyUI",
-                accentColor = Color(0xFFB388FF),
+                accentColor = Color(0xFFFF6A5E),
                 items = listOf(
                     TechSpecItem("Kotlin 2.0", "Coroutines Flow"),
                     TechSpecItem("Compose M3", "120 FPS • Zero-Popup"),

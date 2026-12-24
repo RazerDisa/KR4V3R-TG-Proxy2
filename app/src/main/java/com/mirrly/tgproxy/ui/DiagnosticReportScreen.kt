@@ -83,11 +83,9 @@ fun DiagnosticReportScreen(
         context.startActivity(chooser)
     }
 
+    // KR4V3R: отчёты форка не отправляются в трекер автора оригинала
     fun openGitHubIssue() {
-        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        val title = Uri.encode(context.getString(R.string.diagnostic_report_issue_title))
-        val body = Uri.encode(context.getString(R.string.diagnostic_report_issue_body, reportText))
-        pendingIssueUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/issues/new?title=$title&body=$body"
+        shareReport()
     }
 
     Box(

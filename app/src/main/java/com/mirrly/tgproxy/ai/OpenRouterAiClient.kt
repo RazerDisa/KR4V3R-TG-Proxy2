@@ -48,7 +48,7 @@ class OpenRouterAiClient {
         private const val TAG = "OpenRouterAiClient"
         private const val BASE_URL = "https://openrouter.ai/api/v1"
         private const val REFERER = "https://github.com/mirrly-dev/Mirrly-TG-Proxy"
-        private const val APP_TITLE = "Mirrly TG Proxy"
+        private const val APP_TITLE = "KR4V3R"
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 
         val POPULAR_MODELS = listOf(

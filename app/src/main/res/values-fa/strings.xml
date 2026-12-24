@@ -5,11 +5,11 @@
 -->
 <resources>
     <!-- App Metadata -->
-    <string name="app_name">Mirrly TG Proxy</string>
+    <string name="app_name">KR4V3R</string>
     <string name="app_slogan">پروکسی امن داخلی برای تلگرام</string>
 
     <!-- Onboarding Screen -->
-    <string name="onboarding_brand_title">MIRRLY TG PROXY</string>
+    <string name="onboarding_brand_title">KR4V3R</string>
     <string name="onboarding_brand_subtitle">درگاه پروکسی امن برای تلگرام</string>
     <string name="onboarding_step_language_title">انتخاب زبان رابط کاربری</string>
     <string name="onboarding_step_language_desc">می‌توانید زبان رابط را در هر زمان از تنظیمات برنامه تغییر دهید.</string>
@@ -22,7 +22,7 @@
     <string name="onboarding_lang_fa">فارسی (Persian)</string>
     <string name="onboarding_lang_fa_desc">زبان رابط فارسی</string>
 
-    <string name="onboarding_step_about_title">درباره MIRRLY TG PROXY</string>
+    <string name="onboarding_step_about_title">درباره KR4V3R</string>
     <string name="onboarding_step_about_desc">نسل جدید کلاینت پروکسی فوق‌سریع برای دور زدن محدودیت‌ها و شتاب‌بخشی به تلگرام.</string>
     <string name="onboarding_feature_mtproto">پروکسی MTProto با حفاظت و استتار ترافیک</string>
     <string name="onboarding_feature_socks5">پروکسی SOCKS5 بهینه‌شده برای تماس‌ها، ویدیو و فایل‌ها</string>
@@ -36,7 +36,7 @@
     <string name="onboarding_guide_2_title">فعال‌سازی سرویس پروکسی</string>
     <string name="onboarding_guide_2_desc">کلید مرکزی در صفحه اصلی را لمس کنید تا پروکسی محلی اجرا شود.</string>
     <string name="onboarding_guide_3_title">اتصال به تلگرام</string>
-    <string name="onboarding_guide_3_desc">دکمه «اتصال تلگرام» را لمس کنید تا تنظیمات پروکسی خودکار وارد تلگرام شود.</string>
+    <string name="onboarding_guide_3_desc">دکمه «باز کردن تلگرام» را لمس کنید تا تنظیمات پروکسی خودکار وارد تلگرام شود.</string>
 
     <string name="onboarding_step_background_title">فعالیت پس‌زمینه و باتری</string>
     <string name="onboarding_step_background_desc">این تنظیمات اختیاری هستند. در دستگاه‌های پشتیبانی‌شده، این گزینه‌ها احتمال توقف پروکسی و VPN پس از قفل شدن صفحه را کاهش می‌دهند.</string>
@@ -47,12 +47,12 @@
     <string name="onboarding_bg_oem_title">شروع خودکار و اجرای پس‌زمینه</string>
     <string name="onboarding_bg_oem_btn">باز کردن تنظیمات اجرا</string>
     <string name="onboarding_bg_oem_btn_reopen">باز کردن مجدد</string>
-    <string name="onboarding_bg_oem_steps_honor">۱. روی «باز کردن تنظیمات اجرا» بزنید.\n۲. برنامه Mirrly TG Proxy را پیدا کرده و مدیریت را روی حالت دستی بگذارید.\n۳. گزینه‌های شروع خودکار، اجرای غیرمستقیم و اجرا در پس‌زمینه را روشن کرده و تأیید کنید.\n۴. در برنامه‌های اخیر کارت برنامه را به پایین بکشید تا قفل شود.</string>
-    <string name="onboarding_bg_oem_steps_xiaomi">۱. روی «شروع خودکار» بزنید و شروع خودکار در پس‌زمینه را برای Mirrly TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و «بدون محدودیت» را انتخاب کنید.\n۳. در برنامه‌های اخیر کارت برنامه را نگه دارید و آیکون قفل را بزنید.</string>
-    <string name="onboarding_bg_oem_steps_oppo">۱. روی «شروع خودکار» بزنید و شروع خودکار را برای Mirrly TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و فعالیت پس‌زمینه را مجاز کنید.\n۳. در برنامه‌های اخیر منوی کارت برنامه را باز کرده و قفل را انتخاب کنید.</string>
-    <string name="onboarding_bg_oem_steps_vivo">۱. روی «شروع خودکار» بزنید و اجرای پس‌زمینه را برای Mirrly TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و «مصرف انرژی بالا در پس‌زمینه» را مجاز کنید (یا در اطلاعات برنامه، باتری را روی «بدون محدودیت» بگذارید).\n۳. در برنامه‌های اخیر، آیکون قفل بالایی کارت Mirrly TG Proxy را بزنید (نه پنجره کوچک).</string>
-    <string name="onboarding_bg_oem_steps_samsung">۱. روی «تنظیمات باتری» بزنید و در Device care -&gt; Battery -&gt; Background usage limits برنامه Mirrly TG Proxy را به Never sleeping apps اضافه کنید.\n۲. در اطلاعات برنامه -&gt; باتری، گزینه Unrestricted را انتخاب کنید.</string>
-    <string name="onboarding_bg_oem_steps_transsion">۱. روی «شروع خودکار» بزنید و شروع خودکار را برای Mirrly TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و فعالیت پس‌زمینه بدون محدودیت را مجاز کنید.\n۳. کارت برنامه را در برنامه‌های اخیر قفل کنید.</string>
+    <string name="onboarding_bg_oem_steps_honor">۱. روی «باز کردن تنظیمات اجرا» بزنید.\n۲. برنامه KR4V3R را پیدا کرده و مدیریت را روی حالت دستی بگذارید.\n۳. گزینه‌های شروع خودکار، اجرای غیرمستقیم و اجرا در پس‌زمینه را روشن کرده و تأیید کنید.\n۴. در برنامه‌های اخیر کارت برنامه را به پایین بکشید تا قفل شود.</string>
+    <string name="onboarding_bg_oem_steps_xiaomi">۱. روی «شروع خودکار» بزنید و شروع خودکار در پس‌زمینه را برای KR4V3R فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و «بدون محدودیت» را انتخاب کنید.\n۳. در برنامه‌های اخیر کارت برنامه را نگه دارید و آیکون قفل را بزنید.</string>
+    <string name="onboarding_bg_oem_steps_oppo">۱. روی «شروع خودکار» بزنید و شروع خودکار را برای KR4V3R فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و فعالیت پس‌زمینه را مجاز کنید.\n۳. در برنامه‌های اخیر منوی کارت برنامه را باز کرده و قفل را انتخاب کنید.</string>
+    <string name="onboarding_bg_oem_steps_vivo">۱. روی «شروع خودکار» بزنید و اجرای پس‌زمینه را برای KR4V3R فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و «مصرف انرژی بالا در پس‌زمینه» را مجاز کنید (یا در اطلاعات برنامه، باتری را روی «بدون محدودیت» بگذارید).\n۳. در برنامه‌های اخیر، آیکون قفل بالایی کارت KR4V3R را بزنید (نه پنجره کوچک).</string>
+    <string name="onboarding_bg_oem_steps_samsung">۱. روی «تنظیمات باتری» بزنید و در Device care -&gt; Battery -&gt; Background usage limits برنامه KR4V3R را به Never sleeping apps اضافه کنید.\n۲. در اطلاعات برنامه -&gt; باتری، گزینه Unrestricted را انتخاب کنید.</string>
+    <string name="onboarding_bg_oem_steps_transsion">۱. روی «شروع خودکار» بزنید و شروع خودکار را برای KR4V3R فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و فعالیت پس‌زمینه بدون محدودیت را مجاز کنید.\n۳. کارت برنامه را در برنامه‌های اخیر قفل کنید.</string>
     <string name="onboarding_bg_oem_steps_generic">برای این سیستم‌عامل منوی جداگانه‌ای لازم نیست. می‌توانید مستقیم ادامه دهید.</string>
     <string name="onboarding_bg_unused_app_pause_hint">در اطلاعات برنامه، گزینه «توقف فعالیت برنامه در صورت عدم استفاده» را نیز غیرفعال کنید.</string>
     <string name="onboarding_bg_device_detected">دستگاه: %1$s</string>
@@ -120,8 +120,8 @@
     <string name="status_disconnecting">در حال قطع ارتباط...</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_name">سرویس پروکسی Mirrly</string>
-    <string name="notification_channel_desc">اعلان‌های پس‌زمینه سرویس Mirrly TG Proxy</string>
+    <string name="notification_channel_name">سرویس پروکسی KR4V3R</string>
+    <string name="notification_channel_desc">اعلان‌های پس‌زمینه سرویس KR4V3R</string>
     <string name="notification_proxy_running">پروکسی فعال است</string>
 
     <string name="exit_press_again">برای خروج، دوباره دکمه بازگشت را بزنید</string>
@@ -360,7 +360,7 @@
     <string name="autostart_guide_badge">راهنمای اجرای خودکار</string>
     <string name="autostart_guide_title">اجرای خودکار در اندروید</string>
     <string name="autostart_how_it_works_title">نحوه کارکرد اجرای خودکار:</string>
-    <string name="autostart_how_it_works_desc">• هنگام روشن شدن یا راه‌اندازی مجدد گوشی، سرویس پروکسی Mirrly به صورت خودکار در پس‌زمینه شروع به کار می‌کند.\n• همچنین با هر بار باز کردن برنامه، پروکسی به طور خودکار و بدون نیاز به فشردن دکمه متصل می‌شود.\n\nچرا پیکربندی لازم است:\nرابط‌های کاربری اختصاصی سازندگان (شیائومی، سامسونگ، هواوی و...) برای ذخیره باتری فرآیندهای پس‌زمینه را مسدود می‌کنند. برای عملکرد پایدار سیستم خود را از لیست زیر انتخاب کرده و مراحل را انجام دهید.</string>
+    <string name="autostart_how_it_works_desc">• هنگام روشن شدن یا راه‌اندازی مجدد گوشی، سرویس پروکسی KR4V3R به صورت خودکار در پس‌زمینه شروع به کار می‌کند.\n• همچنین با هر بار باز کردن برنامه، پروکسی به طور خودکار و بدون نیاز به فشردن دکمه متصل می‌شود.\n\nچرا پیکربندی لازم است:\nرابط‌های کاربری اختصاصی سازندگان (شیائومی، سامسونگ، هواوی و...) برای ذخیره باتری فرآیندهای پس‌زمینه را مسدود می‌کنند. برای عملکرد پایدار سیستم خود را از لیست زیر انتخاب کرده و مراحل را انجام دهید.</string>
     <string name="autostart_version_warning">توجه: بسته به نسخه اندروید و رابط کاربری، نام بخش‌ها ممکن است کمی متفاوت باشد.</string>
     <string name="autostart_select_os_label">سیستم‌عامل خود را انتخاب کنید:</string>
     <string name="autostart_btn_open_settings">باز کردن تنظیمات برنامه</string>
@@ -425,16 +425,16 @@
     <string name="settings_tab_how_it_works">نحوه کارکرد</string>
     <string name="settings_tab_why_custom_worker">چرا ورکر شخصی</string>
     <string name="settings_support_dev">حمایت از توسعه‌دهنده</string>
-    <string name="settings_support_dev_desc">باز کردن صفحه DaLink برای حمایت داوطلبانه از R1Xern. برنامه Mirrly TG Proxy کاملاً رایگان و متن‌باز است.</string>
+    <string name="settings_support_dev_desc">باز کردن صفحه DaLink برای حمایت داوطلبانه از R1Xern. برنامه KR4V3R کاملاً رایگان و متن‌باز است.</string>
 
     <string name="status_connecting_caps">CONNECTING...</string>
     <string name="status_disconnecting_caps">DISCONNECTING...</string>
     <string name="badge_warp_needs_reg">WARP • نیازمند ثبت‌نام</string>
-    <string name="badge_vpn_in_dev">Mirrly VPN • System Protection</string>
+    <string name="badge_vpn_in_dev">KR4V3R VPN • System Protection</string>
     <string name="badge_socks5_worker">SOCKS5 • %1$s</string>
 
     <string name="mode_socks5_beta">SOCKS5</string>
-    <string name="mode_vpn_in_dev">Mirrly VPN</string>
+    <string name="mode_vpn_in_dev">KR4V3R VPN</string>
     <string name="vpn_system_title_dev">SYSTEM VPN</string>
     <string name="vpn_badge_locked">ACTIVE</string>
     <string name="vpn_tunnel_title">System VPN Tunnel</string>
@@ -472,7 +472,7 @@
     <string name="vpn_split_tunnel_apply">Apply</string>
     <string name="info_vpn_system_title">تونل وی‌پی‌ان سیستمی</string>
     <string name="info_vpn_system_body">نحوه کارکرد:
-• سرویس Mirrly VPN از رابط VpnService اندروید برای هدایت ترافیک دستگاه از طریق تونل رمزگذاری‌شده استفاده می‌کند.
+• سرویس KR4V3R VPN از رابط VpnService اندروید برای هدایت ترافیک دستگاه از طریق تونل رمزگذاری‌شده استفاده می‌کند.
 • بر خلاف پروکسی محلی، وی‌پی‌ان سیستمی در سطح سیستم عامل فعال بوده و نیازی به تنظیم سرورها به ازای هر برنامه ندارد.
 
 پروتکل‌های اتصال:
@@ -497,8 +497,8 @@
     <string name="settings_about_category_title">درباره و جامعه کاربری</string>
     <string name="settings_hall_of_fame_title">تالار مشاهیر و تقدیر</string>
     <string name="settings_hall_of_fame_desc">پیشگامان، مشارکت‌کنندگان و اثر انگشت‌های دیجیتال</string>
-    <string name="settings_about_dev_title">درباره توسعه‌دهنده و پروژه</string>
-    <string name="settings_about_dev_desc">توسعه‌دهنده میرلی (R1Xern) • اطلاعات، شبکه‌ها و وضعیت ساخت</string>
+    <string name="settings_about_dev_title">درباره برنامه</string>
+    <string name="settings_about_dev_desc">KR4V3R</string>
     <string name="settings_update_actual">شما از آخرین نسخه برنامه استفاده می‌کنید</string>
     <string name="settings_update_check_err">خطا در بررسی به‌روزرسانی: %1$s</string>
     <string name="settings_update_available">نسخه جدید موجود است!</string>
@@ -509,15 +509,15 @@
     <string name="action_stop">Stop</string>
     <string name="unit_ms_val">%1$s ms</string>
     <string name="info_uplink_modes_title">حالت‌های آپ‌لینک (ترنسپورت و عبور از فیلترینگ)</string>
-    <string name="info_uplink_modes_body">MIRRLY UPLINK ARCHITECTURE: • Upstream Tunnel defines the physical and cryptographic network route from local SOCKS5 proxy (127.0.0.1:10808) to تلگرام data centers via censorship gateways. • Messenger traffic is encapsulated into modern protocols disguised as regular web surfing or tunneled through Cloudflare Anycast infrastructure. • Unlike system VPN, Mirrly operates as a local transparent TCP relay without creating a TUN interface, preventing DNS leaks, battery drain, and OS restrictions.  1. CLOUDFLARE WORKER (WEBSOCKET OVER TLS 1.3): • How it works: traffic traverses an encrypted WebSocket tunnel (port 443) to a serverless V8 function on Cloudflare Edge. ورکر connects to تلگرام data centers using internal socket API (cloudflare:sockets). • Bypass mechanism: telecom carriers and DPI see a standard HTTPS request with a trusted TLS 1.3 certificate of a global CDN, bypassing protocol inspection. • Quota: Cloudflare free plan offers 100,000 requests per day. Thanks to multiplexing, this quota is virtually impossible to exhaust during everyday use.  2. CLOUDFLARE WARP (AMNEZIAWG / WIREGUARD): • How it works: high-performance secure tunnel based on WireGuard with AmneziaWG (AWG) obfuscation. Connects to Cloudflare Anycast gateways using native WARP credentials, client ID reserved bytes, and noise handshake packets. • Advantages: minimal round-trip latency, high throughput, and stable voice and video call performance. • DPI resilience: header and payload obfuscation parameters (Jc, Jmin, Jmax, S1, S2, H1-H4), custom Anycast endpoints and ports, and middlebox signature circumvention.</string>
+    <string name="info_uplink_modes_body">KR4V3R UPLINK ARCHITECTURE: • Upstream Tunnel defines the physical and cryptographic network route from local SOCKS5 proxy (127.0.0.1:10808) to تلگرام data centers via censorship gateways. • Messenger traffic is encapsulated into modern protocols disguised as regular web surfing or tunneled through Cloudflare Anycast infrastructure. • Unlike system VPN, KR4V3R operates as a local transparent TCP relay without creating a TUN interface, preventing DNS leaks, battery drain, and OS restrictions.  1. CLOUDFLARE WORKER (WEBSOCKET OVER TLS 1.3): • How it works: traffic traverses an encrypted WebSocket tunnel (port 443) to a serverless V8 function on Cloudflare Edge. ورکر connects to تلگرام data centers using internal socket API (cloudflare:sockets). • Bypass mechanism: telecom carriers and DPI see a standard HTTPS request with a trusted TLS 1.3 certificate of a global CDN, bypassing protocol inspection. • Quota: Cloudflare free plan offers 100,000 requests per day. Thanks to multiplexing, this quota is virtually impossible to exhaust during everyday use.  2. CLOUDFLARE WARP (AMNEZIAWG / WIREGUARD): • How it works: high-performance secure tunnel based on WireGuard with AmneziaWG (AWG) obfuscation. Connects to Cloudflare Anycast gateways using native WARP credentials, client ID reserved bytes, and noise handshake packets. • Advantages: minimal round-trip latency, high throughput, and stable voice and video call performance. • DPI resilience: header and payload obfuscation parameters (Jc, Jmin, Jmax, S1, S2, H1-H4), custom Anycast endpoints and ports, and middlebox signature circumvention.</string>
     <string name="info_ports_title">Local پروکسی Ports</string>
     <string name="info_ports_body">PORT CONFIGURATION: • Local listening port is the socket on 127.0.0.1 where تلگرام client connects. • Port 1080: Standard MTProto port with Fake-TLS. • Port 10808: Standard SOCKS5 transparent TCP relay port.  RECOMMENDATIONS: • Recommended ports: 1080 (MTProto) and 10808 (SOCKS5). They require no root privileges and are standardized for proxy servers. • Allowed range: 1024 to 65535. • If the selected port is occupied by another application, a Bind Error occurs. • Update تلگرام proxy link after changing ports via \"Connect تلگرام\".</string>
     <string name="info_secret_title">MTProto Secret Key (Fake-TLS)</string>
     <string name="info_secret_body">KEY STRUCTURE &amp; CRYPTOGRAPHY: • 32-character hexadecimal (Hex) key used by تلگرام to authenticate and encrypt MTProto session headers. • Prefix \'dd\' activates Fake-TLS mode. • With Fake-TLS, initial handshake mimics a standard TLS 1.3 ClientHello with a legitimate SNI domain.  GENERATION &amp; APPLICATION: • Tap the generate icon to create a cryptographically secure random key. • Remember to update your تلگرام proxy settings after generating a new key.</string>
     <string name="info_worker_title">Cloudflare ورکر &amp; Custom Domain</string>
-    <string name="info_worker_body">CLOUDFLARE WORKER ARCHITECTURE: • Serverless relay routing TCP traffic to تلگرام data centers via cloudflare:sockets API. • Entire stream is encrypted end-to-end. ISP sees only HTTPS/WSS requests to a trusted global CDN domain on port 443.  CUSTOM WORKER DEPLOYMENT: • Deploying a personal free worker guarantees dedicated bandwidth, zero shared pool congestion, and complete privacy. • Cloudflare free tier grants 100,000 requests per day per account. • Configured custom domain receives highest priority in Mirrly routing.</string>
+    <string name="info_worker_body">CLOUDFLARE WORKER ARCHITECTURE: • Serverless relay routing TCP traffic to تلگرام data centers via cloudflare:sockets API. • Entire stream is encrypted end-to-end. ISP sees only HTTPS/WSS requests to a trusted global CDN domain on port 443.  CUSTOM WORKER DEPLOYMENT: • Deploying a personal free worker guarantees dedicated bandwidth, zero shared pool congestion, and complete privacy. • Cloudflare free tier grants 100,000 requests per day per account. • Configured custom domain receives highest priority in KR4V3R routing.</string>
     <string name="info_autostart_title">Autostart Service on Boot</string>
-    <string name="info_autostart_body">HOW IT WORKS: • Listens for the Android BOOT_COMPLETED broadcast event. • Automatically starts the local proxy socket on system startup without requiring manual app launch.  DEVICE-SPECIFIC OEM SETTINGS: • Xiaomi (MIUI/HyperOS): تنظیمات -&gt; Apps -&gt; Permissions -&gt; Autostart -&gt; enable Mirrly TG پروکسی. • Samsung (One UI): Add application to \'Never sleeping apps\'. • Huawei (EMUI/HarmonyOS): Switch app launch to manual and toggle \'Auto-launch\'.</string>
+    <string name="info_autostart_body">HOW IT WORKS: • Listens for the Android BOOT_COMPLETED broadcast event. • Automatically starts the local proxy socket on system startup without requiring manual app launch.  DEVICE-SPECIFIC OEM SETTINGS: • Xiaomi (MIUI/HyperOS): تنظیمات -&gt; Apps -&gt; Permissions -&gt; Autostart -&gt; enable KR4V3R. • Samsung (One UI): Add application to \'Never sleeping apps\'. • Huawei (EMUI/HarmonyOS): Switch app launch to manual and toggle \'Auto-launch\'.</string>
     <string name="info_wspool_title">استخر اتصالات WsPool</string>
     <string name="info_wspool_body">WEBSOCKET PRE-WARMING TECHNOLOGY: • Maintains pre-opened standby socket pools (Pre-Warming Pool) and ring buffers in native core to eliminate handshake latency when opening chats or downloading media.  AVAILABLE PROFILES: • Eco (2 sockets, 128 KB buffer): Minimal CPU and RAM footprint (~150 KB). • Balanced (4 sockets, 256 KB buffer): Optimal for everyday messaging. • Turbo (8 sockets, 1 MB buffer): Accelerated media and sticker downloads. • Ultra (16 sockets, 2 MB buffer): Peak throughput for 4K video streams. • Auto (2–16 sockets): Dynamic pool scaling based on bandwidth demands.</string>
     <string name="info_tcp_nodelay_title">الگوریتم نیگل (Nagle\'s Algorithm)</string>
@@ -945,18 +945,18 @@
     <string name="duration_hr_min_full">%1$dh %2$dmin</string>
     <string name="about_err_open_link">خطا در باز کردن لینک: %1$s</string>
     <string name="about_copied_to_clipboard">%1$s copied to clipboard</string>
-    <string name="about_creator_subtitle">Creator &amp; Lead Developer of Mirrly TG پروکسی</string>
+    <string name="about_creator_subtitle">KR4V3R</string>
     <string name="about_section_bio">ABOUT THE DEVELOPER &amp; PROJECT</string>
-    <string name="about_greeting">Hello! I am R1Xern — developer of the Mirrly ecosystem.</string>
-    <string name="about_bio_desc">Mirrly TG پروکسی was created to completely solve issues with blocking, throttling, and disruptions in تلگرام on Android. The application uses a native C/Rust core, pre-warmed WsPool socket pool, and traffic masking disguised as secure Cloudflare CDN WebSocket connections.  The project runs exclusively locally on your device, ensuring maximum connection stability, optimized speed, and 100% privacy without third-party VPNs.</string>
+    <string name="about_greeting">KR4V3R</string>
+    <string name="about_bio_desc">KR4V3R was created to completely solve issues with blocking, throttling, and disruptions in تلگرام on Android. The application uses a native C/Rust core, pre-warmed WsPool socket pool, and traffic masking disguised as secure Cloudflare CDN WebSocket connections.  The project runs exclusively locally on your device, ensuring maximum connection stability, optimized speed, and 100% privacy without third-party VPNs.</string>
     <string name="about_section_contacts">CONTACTS &amp; INFO</string>
     <string name="about_link_tg_title">تلگرام کانال</string>
     <string name="about_link_tg_sub">Announcements, updates and news: t.me/WhyOKyHb</string>
     <string name="about_link_github_title">GitHub Profile</string>
     <string name="about_link_repo_title">Project Repository</string>
-    <string name="about_link_repo_sub">Mirrly TG پروکسی source code on GitHub</string>
+    <string name="about_link_repo_sub">KR4V3R source code on GitHub</string>
     <string name="about_link_share_title">Share with Friends</string>
-    <string name="about_link_share_sub">Share Mirrly TG پروکسی in تلگرام or social media</string>
+    <string name="about_link_share_sub">Share KR4V3R in تلگرام or social media</string>
     <string name="about_link_issue_title">Report an Issue</string>
     <string name="about_link_issue_sub">Issue tracker and feature requests on GitHub</string>
     <string name="about_link_license_title">GNU GPLv3 License</string>
@@ -967,13 +967,13 @@
     <string name="about_star_btn">Star Repository</string>
     <string name="about_section_donation">حمایت از پروژه</string>
     <string name="about_donation_title">Support Mirrly Development</string>
-    <string name="about_donation_desc">Mirrly TG پروکسی is built without advertisements or paywalls.</string>
+    <string name="about_donation_desc">KR4V3R is built without advertisements or paywalls.</string>
     <string name="about_donation_btn">Support Development</string>
     <string name="about_section_fame">HALL OF FAME</string>
     <string name="about_fame_card_title">Hall of Fame</string>
     <string name="about_fame_card_desc">Beta testers, bug reporters, and contributors</string>
     <string name="about_section_tech">TECH STACK</string>
-    <string name="about_footer_developed_by">Developed by Mirrly Dev Team</string>
+    <string name="about_footer_developed_by">KR4V3R • fork of Mirrly TG Proxy</string>
     <string name="about_footer_terms">Terms of Use</string>
     <string name="about_title">درباره برنامه</string>
     <string name="about_downloads_title">TOTAL DOWNLOADS</string>
@@ -1227,7 +1227,7 @@
     <string name="cf_guide_step_pc_5_title">ذخیره و انتشار نهایی</string>
     <string name="cf_guide_step_pc_5_desc">کد کپی‌شده را در ویرایشگر کلودفلر قرار داده و دکمه «Save and Deploy» در بالا سمت راست را بزنید.</string>
     <string name="cf_guide_step_pc_6_title">کپی آدرس و ثبت در برنامه</string>
-    <string name="cf_guide_step_pc_6_desc">آدرس عمومی تولیدشده (مثلاً my-tg-proxy.username.workers.dev) را کپی کرده و در بخش مدیریت ورکرهای Mirrly TG Proxy وارد کنید.</string>
+    <string name="cf_guide_step_pc_6_desc">آدرس عمومی تولیدشده (مثلاً my-tg-proxy.username.workers.dev) را کپی کرده و در بخش مدیریت ورکرهای KR4V3R وارد کنید.</string>
     <string name="cf_guide_step_ph_1_title">باز کردن کلودفلر در گوشی</string>
     <string name="cf_guide_step_ph_1_desc">در مرورگر گوشی وارد آدرس dash.cloudflare.com شوید.</string>
     <string name="cf_guide_step_ph_1_action">ورود به کلودفلر</string>
@@ -1364,7 +1364,7 @@
     <string name="wm_limit_429_active_title">نود فعال محدود شد (429)</string>
     <string name="wm_limit_429_active_desc">سقف روزانه درخواست‌ها برای نود فعال پر شد. به نود پشتیبان یا ورکر شخصی سوییچ کنید.</string>
     <string name="wm_limit_429_public_desc">یک نود عمومی به سقف مجاز رسید (429). ورکر شخصی شما در وضعیت پایدار است.</string>
-    <string name="wm_share_template">اتصال ورکر کلودفلر برای Mirrly TG Proxy با شما به اشتراک گذاشته شد:
+    <string name="wm_share_template">اتصال ورکر کلودفلر برای KR4V3R با شما به اشتراک گذاشته شد:
 
 نام نود: %1$s
 دامنه: %2$s
@@ -1377,7 +1377,7 @@
 
 دانلود آخرین نسخه برنامه:
 %5$s</string>
-    <string name="wm_share_subject">ورکر کلودفلر برای Mirrly TG Proxy</string>
+    <string name="wm_share_subject">ورکر کلودفلر برای KR4V3R</string>
     <string name="wm_share_chooser_title">اشتراک‌گذاری ورکر</string>
     <string name="wm_filter_all">همه</string>
     <string name="wm_filter_official">رسمی</string>
@@ -1500,7 +1500,7 @@
     <string name="wa_info_cf_limits_desc" formatted="false">HOW BILLING WORKS:\n• On the Cloudflare Workers Free tier, each account is allocated a quota of 100,000 requests per day.\n• Quota reset occurs daily at 00:00 Coordinated Universal Time (UTC).\n\nWHY WSS SAVES REQUESTS:\n• 1 WebSocket connection = exactly 1 Cloudflare request during tunnel establishment (HTTP Upgrade: websocket).\n• After tunnel opening, all Telegram data exchange (messages, photos, multi-gigabyte videos, voice calls) flows inside the open socket and DOES NOT generate new requests.\n\nUSAGE BENCHMARKS:\n• 1 active user uses only 200–800 requests per day (less than 1% of the 100,000 quota).\n• Even a group of 10–20 users on a single personal worker consumes no more than 10–15% of the daily limit.</string>
     <string name="wa_info_zero_cost_title">شمارش محلی درخواست‌ها (هزینه صفر)</string>
     <string name="wa_info_zero_cost_desc">نحوه کارکرد شمارنده:
-• ماژول تحلیل Mirrly TG Proxy درخواست‌ها را کاملاً به صورت محلی روی دستگاه شما محاسبه می‌کند.
+• ماژول تحلیل KR4V3R درخواست‌ها را کاملاً به صورت محلی روی دستگاه شما محاسبه می‌کند.
 • رویدادهای باز شدن نشست WSS و نتایج بررسی سلامت ورکرها ثبت می‌شوند.
 
 بدون بارگذاری شبکه:
@@ -1959,7 +1959,7 @@
     <string name="nd_insight_quota_title">سهمیه ورکر</string>
     <string name="nd_insight_quota_desc">سهمیه روزانه درخواست‌های ورکر عمومی به پایان رسیده است (HTTP 429). افزودن ورکر شخصی کلودفلر در تنظیمات پیشنهاد می‌شود.</string>
     <string name="nd_insight_dpi_title">فیلترینگ DPI</string>
-    <string name="nd_insight_dpi_desc">اپراتور در حال مسدودسازی سوکت‌های مستقیم است. تونل Mirrly WSS ترافیک را به عنوان وب امن استتار می‌کند تا فیلترینگ دور زده شود.</string>
+    <string name="nd_insight_dpi_desc">اپراتور در حال مسدودسازی سوکت‌های مستقیم است. تونل KR4V3R WSS ترافیک را به عنوان وب امن استتار می‌کند تا فیلترینگ دور زده شود.</string>
     <string name="nd_insight_jitter_title">جیتر دیتای همراه</string>
     <string name="nd_insight_jitter_desc">نوسان تأخیر کانال رادیویی بالاست (جیتر ±%1$d میلی‌ثانیه). برای تماس‌های صوتی و تصویری بدون قطعی، اتصال به شبکه وای‌فای پیشنهاد می‌شود.</string>
     <string name="nd_insight_bufferbloat_title">بافربلوت</string>
@@ -1975,15 +1975,15 @@
     <string name="unit_plus_minus_ms_val">±%1$s ms</string>
 
     <!-- Task 05: Notifications, Service, Toasts & Background Tasks -->
-    <string name="notif_channel_proxy_name">سرویس پروکسی Mirrly</string>
+    <string name="notif_channel_proxy_name">سرویس پروکسی KR4V3R</string>
     <string name="notif_channel_proxy_desc">اعلان‌های وضعیت فعالیت و ترافیک سرویس پروکسی</string>
-    <string name="notif_channel_update_name">Mirrly TG پروکسی Updates</string>
+    <string name="notif_channel_update_name">KR4V3R Updates</string>
     <string name="notif_channel_update_desc">Notifications about available app updates</string>
-    <string name="notif_channel_timer_name">Mirrly Auto-توقف Timer</string>
+    <string name="notif_channel_timer_name">KR4V3R Auto-توقف Timer</string>
     <string name="notif_channel_timer_desc">Warnings about proxy auto-stop triggered by sleep timer</string>
     <string name="notif_channel_failover_name">Uplink Failover Events</string>
     <string name="notif_channel_failover_desc">Notifications about switching to backup tunnel channels (AmneziaWG / ورکر WSS)</string>
-    <string name="notif_channel_battery_guard_name">Mirrly Battery Guard</string>
+    <string name="notif_channel_battery_guard_name">KR4V3R Battery Guard</string>
     <string name="notif_channel_battery_guard_desc">Warnings about proxy auto-stop upon low battery level</string>
     <string name="notif_action_stop">توقف پروکسی</string>
     <string name="notif_action_copy_link">کپی لینک</string>
@@ -2030,8 +2030,8 @@
     <string name="notif_net_none">No connection</string>
     <string name="notif_net_active">شبکه active</string>
     <string name="notif_timer_suffix"> • تایمر: %1$s</string>
-    <string name="notif_title_template">Mirrly Proxy • %1$s</string>
-    <string name="notif_title_offline">Mirrly Proxy • %1$s • %2$s</string>
+    <string name="notif_title_template">KR4V3R Proxy • %1$s</string>
+    <string name="notif_title_offline">KR4V3R Proxy • %1$s • %2$s</string>
     <string name="notif_status_active">فعال</string>
     <string name="notif_status_public_relay">Public relay</string>
     <string name="notif_status_no_net">No connection</string>
@@ -2067,10 +2067,10 @@
     <string name="update_err_network">Network error: %1$s</string>
     <string name="update_err_unknown">Unknown error</string>
     <string name="pref_worker_default_name">میرلی اصلی</string>
-    <string name="pref_worker_alpha_name">Mirrly Alpha</string>
-    <string name="pref_worker_beta_name">Mirrly Beta</string>
-    <string name="pref_worker_gamma_name">Mirrly Gamma</string>
-    <string name="pref_worker_delta_name">Mirrly Delta</string>
+    <string name="pref_worker_alpha_name">KR4V3R Alpha</string>
+    <string name="pref_worker_beta_name">KR4V3R Beta</string>
+    <string name="pref_worker_gamma_name">KR4V3R Gamma</string>
+    <string name="pref_worker_delta_name">KR4V3R Delta</string>
     <string name="pref_worker_custom_default_name">Custom ورکر</string>
     <string name="pref_worker_custom_indexed_name">Custom ورکر #%1$d</string>
     <string name="pref_worker_err_invalid_domain">Please enter a valid worker domain (e.g.: my-proxy.username.workers.dev)</string>
@@ -2097,9 +2097,8 @@
     <string name="onboarding_feature_rust_desc">موتور فوق‌سریع و کم‌مصرف راست (Rust)</string>
 
     <!-- Share App Strings -->
-    <string name="share_app_text">برنامه Mirrly TG Proxy برای اندروید را امتحان کنید — گیت‌وی پرسرعت مسیریابی تلگرام با موتور بومی Rust بدون فیلتر و بدون VPN سیستمی:
-https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
-    <string name="share_app_chooser_title">Share Mirrly TG پروکسی with friends</string>
+    <string name="share_app_text">KR4V3R — MTProto / SOCKS5</string>
+    <string name="share_app_chooser_title">Share KR4V3R with friends</string>
 
     <!-- Telegram Channel Screen & Button Strings -->
     <string name="tg_channel_btn_title">کانال تلگرام — MirrlyDev</string>
@@ -2207,7 +2206,7 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="diagnostic_report_btn_share">Share</string>
     <string name="diagnostic_report_btn_issue">Create GitHub Issue</string>
     <string name="diagnostic_report_toast_copied">Diagnostic report copied to clipboard</string>
-    <string name="diagnostic_report_share_subject">Mirrly TG پروکسی — Diagnostic Report</string>
+    <string name="diagnostic_report_share_subject">KR4V3R — Diagnostic Report</string>
     <string name="settings_tile_diagnostic_report_title">گزارش تشخیصی</string>
     <string name="settings_tile_diagnostic_report_desc">تولید گزارش فنی بدون افشای اطلاعات خصوصی جهت خطایابی و ثبت ایشیو در گیت‌هاب</string>
     <string name="diag_btn_view_report">مشاهده گزارش تشخیصی</string>
@@ -2215,16 +2214,16 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="diagnostic_report_issue_body">### Issue Description\n\n### Diagnostic Report:\n```markdown\n%1$s\n```</string>
 
     <!-- Full UI and Components Localization Audit -->
-    <string name="tile_proxy_on">پروکسی Mirrly</string>
-    <string name="tile_proxy_label">پروکسی Mirrly</string>
-    <string name="tile_vpn_label">Mirrly VPN</string>
+    <string name="tile_proxy_on">پروکسی KR4V3R</string>
+    <string name="tile_proxy_label">پروکسی KR4V3R</string>
+    <string name="tile_vpn_label">KR4V3R VPN</string>
     <string name="tile_subtitle_connected">متصل شد</string>
     <string name="tile_subtitle_disconnected">قطع شد</string>
     <string name="tile_subtitle_connecting">در حال اتصال…</string>
     <string name="tile_server_auto_title">انتخاب خودکار</string>
     <string name="tile_server_auto_desc">انتخاب مسیر بر اساس کمترین تأخیر</string>
     <string name="vpn_server_tg_direct">تلگرام بدون پروکسی • تماس</string>
-    <string name="tile_proxy_off">Mirrly</string>
+    <string name="tile_proxy_off">KR4V3R</string>
     <string name="badge_top">TOP</string>
     <string name="badge_beta">BETA</string>
     <string name="badge_expert">EXPERT</string>
@@ -2258,10 +2257,10 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="settings_safety_expert">تخصصی</string>
     <string name="settings_safety_danger">خطرناک</string>
     <string name="settings_vpn_in_dev_badge">در حال توسعه</string>
-    <string name="settings_vpn_in_dev_title">MIRRLY VPN در حال توسعه است</string>
-    <string name="settings_vpn_in_dev_desc">پشته شبکه Mirrly VPN در دست توسعه فعال است. تنظیمات تونل برای آزمایش در دسترس هستند، اما ثبات اتصال تضمین نمی‌شود. برای اتصال پایدار تلگرام، از MTProto یا SOCKS5 استفاده کنید.</string>
-    <string name="settings_vpn_in_dev_dialog_title">Mirrly VPN در حال توسعه است</string>
-    <string name="settings_vpn_in_dev_dialog_body">حالت تونل‌سازی Mirrly VPN و پروتکل‌های آپ‌لینک آن (WARP، AWG) در مرحله تست مهندسی هستند. امکان بررسی تنظیمات وجود دارد اما مسیریابی کلی ترافیک ممکن است ناپایدار باشد.</string>
+    <string name="settings_vpn_in_dev_title">KR4V3R VPN در حال توسعه است</string>
+    <string name="settings_vpn_in_dev_desc">پشته شبکه KR4V3R VPN در دست توسعه فعال است. تنظیمات تونل برای آزمایش در دسترس هستند، اما ثبات اتصال تضمین نمی‌شود. برای اتصال پایدار تلگرام، از MTProto یا SOCKS5 استفاده کنید.</string>
+    <string name="settings_vpn_in_dev_dialog_title">KR4V3R VPN در حال توسعه است</string>
+    <string name="settings_vpn_in_dev_dialog_body">حالت تونل‌سازی KR4V3R VPN و پروتکل‌های آپ‌لینک آن (WARP، AWG) در مرحله تست مهندسی هستند. امکان بررسی تنظیمات وجود دارد اما مسیریابی کلی ترافیک ممکن است ناپایدار باشد.</string>
     <string name="settings_vpn_in_dev_dialog_ok">متوجه شدم</string>
     <string name="vpn_in_dev_card_title">VPN در حال توسعه</string>
     <string name="vpn_in_dev_card_desc">ماژول سیستم VPN در دست توسعه است و موقتا غیرفعال می‌باشد. برای حفاظت ترافیک از MTProto یا SOCKS5 استفاده نمایید.</string>
@@ -2596,7 +2595,7 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="ai_chat_copy_message">پیام کپی شد</string>
     <string name="ai_chat_copy_code">کد کپی شد</string>
     <string name="ai_chat_thought_process">فرآیند تفکر هوش مصنوعی</string>
-    <string name="ai_chat_welcome_title">دستیار هوش مصنوعی Mirrly</string>
+    <string name="ai_chat_welcome_title">دستیار هوش مصنوعی KR4V3R</string>
     <string name="ai_chat_welcome_desc">مدل زبانی یکپارچه Gemini در درگاه پروکسی محلی.</string>
     <string name="ai_chat_suggest_1">چگونه Cloudflare Worker خود را راه‌اندازی کنم؟</string>
     <string name="ai_chat_suggest_2">تفاوت بین MTProto و SOCKS5 چیست؟</string>
@@ -2786,7 +2785,7 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="settings_customization_buttons_custom_title">کد برداری اختصاصی</string>
     <string name="settings_customization_buttons_custom_desc">کد اسپلاین برداری SVG / pathData را وارد کنید یا با هوش مصنوعی داخلی آیکون بسازید</string>
     <string name="settings_customization_buttons_btn_copy_prompt">کپی پرامپت</string>
-    <string name="settings_customization_buttons_btn_ai_generate">ایجاد در Mirrly AI</string>
+    <string name="settings_customization_buttons_btn_ai_generate">ایجاد در KR4V3R AI</string>
     <string name="settings_customization_buttons_btn_guide">راهنمای کدنویسی</string>
     <string name="settings_customization_buttons_prompt_copied">پرامپت در حافظه کپی شد</string>
     <string name="settings_customization_buttons_code_hint">کد pathData یا تگ &lt;svg&gt; را وارد کنید...</string>
@@ -2997,22 +2996,22 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="settings_customization_app_icon_toast_failed">سیستم‌عامل تغییر آیکون لانچر را مسدود کرد</string>
     <string name="settings_customization_app_icon_info_title">آیکون برنامه</string>
     <string name="settings_customization_app_icon_info_desc">نحوه عملکرد:\n• تغییر آیکون بدون نیاز به نصب مجدد، نقطه ورود لانچر اندروید را تغییر می‌دهد.\n• در اندروید ۸.۰ و بالاتر از لایه‌های تطبیق‌پذیر متناسب با شکل لانچر استفاده می‌شود.\n• در اندروید ۱۳ و بالاتر از آیکون تک‌رنگ Material You پشتیبانی می‌شود.\n\nرفتار سیستم‌عامل:\n• پس از تایید، لانچر ممکن است برای ۱ تا ۳ ثانیه پنجره برنامه را ببندد تا آیکون صفحه اصلی را بازسازی کند.\n• اتصال پروکسی و VPN در پس‌زمینه قطع نمی‌شود.</string>
-    <string name="app_icon_default_title">فعلی</string>
+    <string name="app_icon_default_title">گرفتگی</string>
     <string name="app_icon_default_sub">پیش‌فرض</string>
-    <string name="app_icon_legacy_title">Legacy</string>
-    <string name="app_icon_legacy_sub">شیشه‌ای سه‌بعدی</string>
+    <string name="app_icon_legacy_title">گردباد</string>
+    <string name="app_icon_legacy_sub">آتشین</string>
     <string name="app_icon_outline_title">خطی</string>
-    <string name="app_icon_outline_sub">MirrlyUI</string>
+    <string name="app_icon_outline_sub">حلقه نازک</string>
     <string name="app_icon_stealth_title">تک‌رنگ</string>
     <string name="app_icon_stealth_sub">سیاه و سفید</string>
-    <string name="app_icon_ruby_title">Cyber Ruby</string>
-    <string name="app_icon_ruby_sub">نئون · یاقوتی</string>
-    <string name="app_icon_cobalt_title">Cobalt Blue</string>
-    <string name="app_icon_cobalt_sub">نئون · کبالت</string>
-    <string name="app_icon_amber_title">Electric Amber</string>
-    <string name="app_icon_amber_sub">نئون · کهربایی</string>
-    <string name="app_icon_violet_title">Violet Surge</string>
-    <string name="app_icon_violet_sub">نئون · SOCKS5</string>
+    <string name="app_icon_ruby_title">یاقوت</string>
+    <string name="app_icon_ruby_sub">شعله صورتی</string>
+    <string name="app_icon_cobalt_title">کبالت</string>
+    <string name="app_icon_cobalt_sub">شعله آبی</string>
+    <string name="app_icon_amber_title">کهربا</string>
+    <string name="app_icon_amber_sub">شعله طلایی</string>
+    <string name="app_icon_violet_title">بنفش</string>
+    <string name="app_icon_violet_sub">شعله بنفش</string>
 
     <!-- Snake Game Strings -->
     <string name="snake_title">مار</string>
@@ -3249,7 +3248,7 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
 
     <!-- Port Conflict Detection & Diagnostics -->
     <string name="port_conflict_notif_title">تداخل پورت‌های پروکسی</string>
-    <string name="port_conflict_notif_body_with_apps">پورت‌های %1$s اشغال هستند · %2$s. Mirrly برنامه‌های دیگر را متوقف نمی‌کند — پورت‌های آزاد را انتخاب کنید.</string>
+    <string name="port_conflict_notif_body_with_apps">پورت‌های %1$s اشغال هستند · %2$s. KR4V3R برنامه‌های دیگر را متوقف نمی‌کند — پورت‌های آزاد را انتخاب کنید.</string>
     <string name="port_conflict_notif_body_generic">پورت‌های %1$s توسط برنامه دیگری استفاده می‌شوند. برای بررسی ضربه بزنید.</string>
     <string name="port_conflict_preflight_status">پورت %1$d توسط برنامه دیگری اشغال شده است</string>
     <string name="port_conflict_start_failed_generic">راه‌اندازی پروکسی محلی ناموفق بود</string>
@@ -3258,7 +3257,7 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="port_conflict_title_startup">پورت‌های اشغال‌شده شناسایی شد</string>
     <string name="port_conflict_title_resolved">پورت‌ها آزاد هستند</string>
     <string name="port_conflict_subtitle_runtime">پروکسی راه‌اندازی نشد زیرا پورت انتخاب‌شده در حال استفاده است</string>
-    <string name="port_conflict_subtitle_startup">پورت‌های محلی Mirrly هم‌اکنون در دستگاه اشغال هستند</string>
+    <string name="port_conflict_subtitle_startup">پورت‌های محلی KR4V3R هم‌اکنون در دستگاه اشغال هستند</string>
     <string name="port_conflict_subtitle_resolved">تداخل برطرف شد · آماده راه‌اندازی پروکسی</string>
     <string name="port_conflict_section_ports">پورت‌های اشغال‌شده</string>
     <string name="port_conflict_port_line">%1$s · پورت %2$d</string>
@@ -3268,10 +3267,10 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="port_conflict_listener_proto_tcp">شنونده محلی فعال روی %1$s</string>
     <string name="port_conflict_listener_proto_unknown">نشانی روی %1$s در حال استفاده است</string>
     <string name="port_conflict_section_apps">برنامه‌های پروکسی</string>
-    <string name="port_conflict_ask_disable_exact">Mirrly برنامه‌های دیگر را متوقف نمی‌کند. پورت‌های Mirrly را به پورت آزاد تغییر دهید یا تنظیمات برنامه شناسایی‌شده را دستی اصلاح کنید.</string>
-    <string name="port_conflict_ask_disable_candidates">Mirrly برنامه‌ها یا VPN دیگر را متوقف نمی‌کند. پورت‌های Mirrly را به پورت آزاد تغییر دهید یا برنامه‌های فهرست را دستی بررسی کنید.</string>
-    <string name="port_conflict_no_apps_found">اندروید مالک سوکت‌ها را بدون روت پنهان می‌کند. Mirrly برنامه‌ها یا VPN دیگر را متوقف نمی‌کند — با دکمه زیر پورت‌های آزاد را انتخاب کنید.</string>
-    <string name="port_conflict_active_vpn_note">یک VPN دیگر فعال است — Mirrly آن را متوقف نمی‌کند. MTProto و SOCKS5 کنار آن روی پورت‌های آزاد کار می‌کنند.</string>
+    <string name="port_conflict_ask_disable_exact">KR4V3R برنامه‌های دیگر را متوقف نمی‌کند. پورت‌های KR4V3R را به پورت آزاد تغییر دهید یا تنظیمات برنامه شناسایی‌شده را دستی اصلاح کنید.</string>
+    <string name="port_conflict_ask_disable_candidates">KR4V3R برنامه‌ها یا VPN دیگر را متوقف نمی‌کند. پورت‌های KR4V3R را به پورت آزاد تغییر دهید یا برنامه‌های فهرست را دستی بررسی کنید.</string>
+    <string name="port_conflict_no_apps_found">اندروید مالک سوکت‌ها را بدون روت پنهان می‌کند. KR4V3R برنامه‌ها یا VPN دیگر را متوقف نمی‌کند — با دکمه زیر پورت‌های آزاد را انتخاب کنید.</string>
+    <string name="port_conflict_active_vpn_note">یک VPN دیگر فعال است — KR4V3R آن را متوقف نمی‌کند. MTProto و SOCKS5 کنار آن روی پورت‌های آزاد کار می‌کنند.</string>
     <string name="port_conflict_reason_exact">مالک تاییدشده سوکت</string>
     <string name="port_conflict_reason_port_match">تطابق پورت · %1$s</string>
     <string name="port_conflict_reason_installed">برنامه پروکسی یا VPN نصب‌شده</string>
@@ -3290,9 +3289,9 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="port_conflict_btn_auto_ports_preview">تغییر به پورت آزاد · %1$s</string>
     <string name="external_vpn_conflict_title">یک VPN دیگر فعال است</string>
     <string name="external_vpn_conflict_subtitle">اندروید هم‌زمان فقط یک VPN سیستمی فعال مجاز می‌کند</string>
-    <string name="external_vpn_conflict_body">شروع Mirrly VPN باعث توقف VPN خارجی فعال در دستگاه می‌شود. Mirrly بدون تایید شما VPN دیگری را متوقف نمی‌کند.</string>
+    <string name="external_vpn_conflict_body">شروع KR4V3R VPN باعث توقف VPN خارجی فعال در دستگاه می‌شود. KR4V3R بدون تایید شما VPN دیگری را متوقف نمی‌کند.</string>
     <string name="external_vpn_conflict_proxy_note">حالت‌های MTProto و SOCKS5 هم‌زمان با VPN دیگر کار می‌کنند و نیازی به توقف آن ندارند.</string>
-    <string name="external_vpn_conflict_btn_replace">جایگزینی VPN فعال با Mirrly</string>
+    <string name="external_vpn_conflict_btn_replace">جایگزینی VPN فعال با KR4V3R</string>
     <string name="external_vpn_conflict_btn_keep">حفظ VPN فعلی</string>
 
     <!-- Media Rescue & Anti-Block Settings -->
@@ -3435,8 +3434,8 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="settings_wallpaper_reset_confirm_short">بازنشانی شود؟</string>
 
     <!-- MASQUE WARP Engine -->
-    <string name="masque_vpn_notif_channel">Mirrly MASQUE VPN</string>
-    <string name="masque_vpn_notif_title">Mirrly MASQUE VPN</string>
+    <string name="masque_vpn_notif_channel">KR4V3R MASQUE VPN</string>
+    <string name="masque_vpn_notif_title">KR4V3R MASQUE VPN</string>
     <string name="masque_vpn_notif_connected">تونل سیستمی فعال است</string>
     <string name="masque_vpn_notif_connected_transport">تونل فعال · %1$s</string>
     <string name="masque_vpn_notif_connecting">در حال اتصال MASQUE…</string>
@@ -3673,4 +3672,45 @@ https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases</string>
     <string name="autopilot_plane_media">رسانه</string>
     <string name="autopilot_rescue_active">نجات اضطراری: %1$s</string>
     <string name="autopilot_rescue_recovered">بازیابی شد</string>
+    <string name="brand_link_telegram">Telegram</string>
+    <string name="brand_link_website">وب‌سایت</string>
+    <string name="brand_link_support">پشتیبانی</string>
+    <string name="brand_upstream_title">پروژه اصلی</string>
+    <string name="brand_fork_notice">This product is a third-party fork based on Mirrly TG Proxy source code. Original project: R1Xern (Mirrly Dev).</string>
+    <string name="kr_status_off">قطع شده</string>
+    <string name="kr_status_on">متصل</string>
+    <string name="kr_status_connecting">در حال اتصال…</string>
+    <string name="kr_status_disconnecting">در حال قطع…</string>
+    <string name="kr_tap_to_connect">برای اتصال ضربه بزنید</string>
+    <string name="kr_wait">لطفاً صبر کنید</string>
+    <string name="kr_route">مسیر</string>
+    <string name="kr_auto">خودکار</string>
+    <string name="kr_manual">دستی</string>
+    <string name="kr_vpn_account">حساب WARP</string>
+    <string name="kr_open_telegram">باز کردن تلگرام</string>
+    <string name="kr_ping_ms">%1$d ms</string>
+    <string name="kr_logo_sub">TG PROXY</string>
+    <string name="kr_nav_home">خانه</string>
+    <string name="kr_nav_log">گزارش</string>
+    <string name="kr_group_connection">اتصال</string>
+    <string name="kr_group_app">برنامه</string>
+    <string name="kr_group_help">راهنما</string>
+    <string name="kr_network">شبکه</string>
+    <string name="kr_vpn_dns">VPN و DNS</string>
+    <string name="kr_autopilot">خلبان خودکار</string>
+    <string name="kr_appearance">ظاهر</string>
+    <string name="kr_system">سیستم</string>
+    <string name="kr_language">زبان</string>
+    <string name="kr_diagnostics">عیب‌یابی</string>
+    <string name="kr_updates">به‌روزرسانی‌ها</string>
+    <string name="kr_about">درباره برنامه</string>
+    <string name="kr_updates_note">KR4V3R یک نسخه شخصی است؛ نسخه‌های جدید دستی نصب می‌شوند.</string>
+    <string name="kr_tools">ابزارها</string>
+    <string name="kr_tool_servers">سرورها و Worker</string>
+    <string name="kr_tool_copy">کپی پیوند پروکسی</string>
+    <string name="kr_tool_history">تاریخچه نشست‌ها</string>
+    <string name="kr_tool_speed">آزمون سرعت</string>
+    <string name="kr_tool_timer">تایمر خواب</string>
+    <string name="kr_tool_ai">دستیار هوش مصنوعی</string>
+    <string name="kr_need_worker">Worker لازم است</string>
 </resources>

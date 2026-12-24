@@ -71,7 +71,7 @@ import kotlin.math.max
 import kotlin.math.sin
 
 /**
- * Экран тестирования пропускной способности и сетевой стабильности туннеля Mirrly TG Proxy.
+ * Экран тестирования пропускной способности и сетевой стабильности туннеля KR4V3R.
  * Спроектирован строго по дизайн-системе MirrlyUI (Zero Background / Outline-Only, Zero-Popup, springPress).
  */
 @Composable
@@ -585,7 +585,7 @@ private fun SpeedometerGauge(
 ) {
     val isCustomTheme = com.mirrly.tgproxy.MirrlyApplication.instance.prefsManager.getThemeAccentMode() != com.mirrly.tgproxy.ui.theme.ThemeAccentMode.PROTOCOL_DEFAULT
     val primaryAccent = rememberSpeedTestAccent(isSocks5)
-    val secondaryAccent = if (isCustomTheme) LocalProtocolColors.current.secondary else if (isSocks5) Color(0xFF7C4DFF) else Color(0xFF00FF87)
+    val secondaryAccent = if (isCustomTheme) LocalProtocolColors.current.secondary else if (isSocks5) Color(0xFFE30A14) else Color(0xFF00FF87)
     val hotAccent = if (isCustomTheme) LocalProtocolColors.current.light else if (isSocks5) Color(0xFFFF4FD8) else Color(0xFF00E5FF)
 
     val isTesting = stage == SpeedTestStage.DC_BENCHMARK ||

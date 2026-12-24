@@ -313,7 +313,7 @@ fun NetworkDiagnosticScreen(
                 val mosColor = when {
                     mosScore >= 4.20 -> Color(0xFF00FF87)
                     mosScore >= 3.80 -> Color(0xFF38BDF8)
-                    mosScore >= 3.10 -> Color(0xFFB388FF)
+                    mosScore >= 3.10 -> Color(0xFFFF6A5E)
                     mosScore >= 2.40 -> Color(0xFFFFB703)
                     else -> Color(0xFFFF0055)
                 }
@@ -434,7 +434,7 @@ fun NetworkDiagnosticScreen(
 
             // ── TUNNEL SPEED TEST PROMO CARD ──
             if (onOpenSpeedTest != null) {
-                val speedTestAccent = if (isCustomTheme) customAccentColor else if (isSocks5) Color(0xFFB388FF) else ActiveGreenLed
+                val speedTestAccent = if (isCustomTheme) customAccentColor else if (isSocks5) Color(0xFFFF6A5E) else ActiveGreenLed
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -592,7 +592,7 @@ fun NetworkDiagnosticScreen(
 
                         DiagnosticMetricRow(
                             iconRes = R.drawable.ic_diag_jitter,
-                            iconColor = Color(0xFFB388FF),
+                            iconColor = Color(0xFFFF6A5E),
                             title = stringResource(R.string.nd_jitter_title),
                             value = stringResource(R.string.unit_plus_minus_ms_val, jitterMs),
                             badgeText = if (jitterMs <= 15) stringResource(R.string.nd_badge_stable) else if (jitterMs <= 35) stringResource(R.string.nd_badge_moderate) else stringResource(R.string.nd_badge_unstable),
@@ -648,7 +648,7 @@ fun NetworkDiagnosticScreen(
                                 title = stringResource(R.string.nd_calls_quality_title),
                                 value = stringResource(R.string.nd_calls_unsupported_mtproto),
                                 badgeText = stringResource(R.string.nd_badge_socks5_only),
-                                badgeColor = Color(0xFF818CF8),
+                                badgeColor = Color(0xFFFF5A4A),
                                 onInfoClick = { infoKey = "mos" }
                             )
                         }
@@ -807,7 +807,7 @@ fun NetworkDiagnosticScreen(
 
                         DiagnosticMetricRow(
                             iconRes = R.drawable.ic_diag_worker,
-                            iconColor = Color(0xFFB388FF),
+                            iconColor = Color(0xFFFF6A5E),
                             title = stringResource(R.string.nd_active_worker_title),
                             value = workerDisplayValue,
                             badgeText = workerBadgeText,
@@ -819,7 +819,7 @@ fun NetworkDiagnosticScreen(
 
                         DiagnosticMetricRow(
                             iconRes = R.drawable.ic_diag_protocol,
-                            iconColor = if (isSocks5) Color(0xFF818CF8) else Color(0xFF00FF87),
+                            iconColor = if (isSocks5) Color(0xFFFF5A4A) else Color(0xFF00FF87),
                             title = stringResource(R.string.nd_protocol_port_title),
                             value = if (isSocks5) {
                                 "SOCKS5 TCP Relay (:10888)"
@@ -829,7 +829,7 @@ fun NetworkDiagnosticScreen(
                                 "MTProto Obfuscated2 (:1443)"
                             },
                             badgeText = if (MirrlyApplication.instance.config.isTlsEnabled) "WSS TLS 1.3" else "WS PLAIN :80",
-                            badgeColor = if (isSocks5) Color(0xFF818CF8) else Color(0xFF00FF87),
+                            badgeColor = if (isSocks5) Color(0xFFFF5A4A) else Color(0xFF00FF87),
                             onInfoClick = { infoKey = "protocol_mode" }
                         )
 
@@ -837,11 +837,11 @@ fun NetworkDiagnosticScreen(
 
                         DiagnosticMetricRow(
                             iconRes = R.drawable.ic_diag_formula,
-                            iconColor = if (isSocks5) Color(0xFF818CF8) else Color(0xFF00FF87),
+                            iconColor = if (isSocks5) Color(0xFFFF5A4A) else Color(0xFF00FF87),
                             title = stringResource(R.string.nd_cf_quota_title),
                             value = stringResource(R.string.nd_cf_quota_val),
                             badgeText = stringResource(R.string.nd_chart_100k_day),
-                            badgeColor = if (isSocks5) Color(0xFF818CF8) else Color(0xFF00FF87),
+                            badgeColor = if (isSocks5) Color(0xFFFF5A4A) else Color(0xFF00FF87),
                             onInfoClick = {
                                 if (onOpenAnalytics != null) {
                                     onOpenAnalytics()
@@ -999,17 +999,17 @@ private fun NetworkDiagnosticTopBar(
                     modifier = Modifier
                         .padding(end = 12.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(if (isSocks5) Color(0xFF818CF8).copy(alpha = 0.12f) else Color(0xFF00FF87).copy(alpha = 0.12f))
+                        .background(if (isSocks5) Color(0xFFFF5A4A).copy(alpha = 0.12f) else Color(0xFF00FF87).copy(alpha = 0.12f))
                         .border(
                             0.8.dp,
-                            if (isSocks5) Color(0xFF818CF8).copy(alpha = 0.45f) else Color(0xFF00FF87).copy(alpha = 0.45f),
+                            if (isSocks5) Color(0xFFFF5A4A).copy(alpha = 0.45f) else Color(0xFF00FF87).copy(alpha = 0.45f),
                             RoundedCornerShape(8.dp)
                         )
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = if (isSocks5) "SOCKS5" else "MTProto",
-                        color = if (isSocks5) Color(0xFF818CF8) else Color(0xFF00FF87),
+                        color = if (isSocks5) Color(0xFFFF5A4A) else Color(0xFF00FF87),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -1119,7 +1119,7 @@ fun LiveLatencySparklineCard(
     val isCustomTheme = MirrlyApplication.instance.prefsManager.getThemeAccentMode() != com.mirrly.tgproxy.ui.theme.ThemeAccentMode.PROTOCOL_DEFAULT
     val customAccent = LocalProtocolColors.current.primary
     val okColor = if (isCustomTheme) customAccent else Color(0xFF00FF87)
-    val primaryColor = if (isCustomTheme) customAccent else if (isSocks5) Color(0xFF818CF8) else Color(0xFF00FF87)
+    val primaryColor = if (isCustomTheme) customAccent else if (isSocks5) Color(0xFFFF5A4A) else Color(0xFF00FF87)
     var selectedIndex by remember { mutableStateOf<Int?>(null) }
 
     val validPoints = remember(rttHistory) {
@@ -1525,7 +1525,7 @@ fun ContentReadinessGrid(
     }
     val filesBadgeColor = when {
         !isProxyActive -> TextMuted
-        bufferbloatMs <= 25 -> Color(0xFF818CF8)
+        bufferbloatMs <= 25 -> Color(0xFFFF5A4A)
         bufferbloatMs <= 75 -> Color(0xFF38BDF8)
         else -> Color(0xFFFFB703)
     }
@@ -1549,7 +1549,7 @@ fun ContentReadinessGrid(
     }
     val callsBadgeColor = when {
         !isProxyActive -> TextMuted
-        !isSocks5 -> Color(0xFF818CF8)
+        !isSocks5 -> Color(0xFFFF5A4A)
         mosScore >= 4.20 -> Color(0xFF00FF87)
         mosScore >= 3.80 -> Color(0xFF38BDF8)
         mosScore >= 3.10 -> Color(0xFFFFB703)
@@ -1614,7 +1614,7 @@ fun ContentReadinessGrid(
             ) {
                 ContentReadinessItem(
                     iconRes = R.drawable.ic_diag_files,
-                    iconColor = Color(0xFFB388FF),
+                    iconColor = Color(0xFFFF6A5E),
                     title = stringResource(R.string.nd_ready_files_title),
                     statusText = filesStatus,
                     badgeText = filesBadge,
@@ -1625,7 +1625,7 @@ fun ContentReadinessGrid(
 
                 ContentReadinessItem(
                     iconRes = R.drawable.ic_diag_voip,
-                    iconColor = Color(0xFF818CF8),
+                    iconColor = Color(0xFFFF5A4A),
                     title = stringResource(R.string.nd_ready_calls_title),
                     statusText = callsStatus,
                     badgeText = callsBadge,
@@ -1739,7 +1739,7 @@ fun HopByHopBottleneckRadar(
     val isCustomTheme = MirrlyApplication.instance.prefsManager.getThemeAccentMode() != com.mirrly.tgproxy.ui.theme.ThemeAccentMode.PROTOCOL_DEFAULT
     val customAccent = LocalProtocolColors.current.primary
     val okColor = if (isCustomTheme) customAccent else Color(0xFF00FF87)
-    val primaryColor = if (isCustomTheme) customAccent else if (isSocks5) Color(0xFF818CF8) else Color(0xFF00FF87)
+    val primaryColor = if (isCustomTheme) customAccent else if (isSocks5) Color(0xFFFF5A4A) else Color(0xFF00FF87)
 
     // Hop States: 0 = Off, 1 = Ok, 2 = Warn, 3 = Error
     val hop1State = if (isProxyActive) 1 else 0

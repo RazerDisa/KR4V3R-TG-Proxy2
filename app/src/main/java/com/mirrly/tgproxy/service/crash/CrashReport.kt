@@ -91,7 +91,7 @@ data class CrashReport(
 
     fun toMarkdown(): String {
         val sb = StringBuilder()
-        sb.append("# Mirrly TG Proxy — Crash Report\n\n")
+        sb.append("# KR4V3R — Crash Report\n\n")
         sb.append("## Общая информация\n")
         sb.append("- **Дата и время**: $timestampIso\n")
         sb.append("- **Исключение**: `$exceptionClass`\n")

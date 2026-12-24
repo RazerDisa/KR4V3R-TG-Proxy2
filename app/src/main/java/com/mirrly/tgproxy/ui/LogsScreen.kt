@@ -340,7 +340,7 @@ fun LogsScreen(
                     .adaptiveContentPadding(),
                 contentPadding = PaddingValues(
                     top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + headerHeightDp + 6.dp,
-                    bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + if (isSelectionMode) 84.dp else 24.dp
+                    bottom = 0.dp + if (isSelectionMode) 84.dp else 24.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
@@ -478,27 +478,14 @@ fun LogsScreen(
                         modifier = Modifier.staggeredEntrance(index = 0),
                         title = {
                             Text(
-                                text = stringResource(R.string.logs_title),
+                                text = stringResource(R.string.kr_nav_log),
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 18.sp,
+                                fontSize = 26.sp,
                                 color = TextWhite,
                                 maxLines = 1,
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis
                             )
-                        },
-                        navigationIcon = {
-                            IconButton(onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onBack()
-                            }) {
-                                MirrlyIcon(
-                                    id = R.drawable.ic_arrow_left,
-                                    contentDescription = stringResource(R.string.action_back),
-                                    tint = TextWhite,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                            }
                         },
                         actions = {
                             // Toggle Search Bar
@@ -715,7 +702,7 @@ fun LogsScreen(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(
-                    bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 14.dp,
+                    bottom = 0.dp + 14.dp,
                     start = 16.dp,
                     end = 16.dp
                 )
@@ -841,7 +828,7 @@ fun LogsScreen(
             exit = fadeOut(animationSpec = tween(150)) + slideOutVertically(animationSpec = tween(180)) { it / 2 },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp)
+                .padding(bottom = 0.dp + 16.dp)
         ) {
             Surface(
                 shape = RoundedCornerShape(20.dp),

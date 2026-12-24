@@ -95,7 +95,7 @@ object VpnTunManager {
     fun establish(
         vpnService: VpnService,
         config: ProxyConfig,
-        sessionName: String = "Mirrly VPN",
+        sessionName: String = "KR4V3R VPN",
         splitTunnel: SplitTunnelConfig? = null,
         customDnsServers: List<String>? = null,
         explicitMtu: Int? = null

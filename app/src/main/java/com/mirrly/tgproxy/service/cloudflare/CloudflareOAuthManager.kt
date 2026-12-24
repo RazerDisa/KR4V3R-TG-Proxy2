@@ -814,7 +814,7 @@ object CloudflareOAuthManager {
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
             <meta name="theme-color" content="#000000">
-            <title>Mirrly TG Proxy — Авторизация Cloudflare</title>
+            <title>KR4V3R — Авторизация Cloudflare</title>
             <style>
                 :root {
                     --bg-amoled: #000000;
@@ -1023,7 +1023,7 @@ object CloudflareOAuthManager {
         <body>
             <div class="card">
                 <div class="tunnel-graphic">
-                    <div class="node-icon" title="Mirrly TG Proxy">
+                    <div class="node-icon" title="KR4V3R">
                         <svg viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="5" y="2" width="14" height="20" rx="3" ry="3"/>
                             <line x1="12" y1="18" x2="12.01" y2="18"/>
@@ -1045,7 +1045,7 @@ object CloudflareOAuthManager {
                 </div>
 
                 <h1>Подключение Cloudflare</h1>
-                <p class="desc">Свяжите аккаунт Cloudflare с Mirrly TG Proxy для автоматического развертывания личных воркеров и обхода блокировок.</p>
+                <p class="desc">Свяжите аккаунт Cloudflare с KR4V3R для автоматического развертывания личных воркеров и обхода блокировок.</p>
 
                 <div class="benefits-grid">
                     <div class="benefit-item">
@@ -1070,7 +1070,7 @@ object CloudflareOAuthManager {
                     <svg viewBox="0 0 24 24">
                         <path d="M18.8 11.2c-.3-2.7-2.6-4.8-5.4-4.8-2.2 0-4.1 1.3-4.9 3.2-1.8.2-3.2 1.7-3.2 3.6 0 2 1.6 3.6 3.6 3.6h9.6c1.8 0 3.2-1.4 3.2-3.2 0-1.6-1.2-3-2.9-3.2zm-9.1 4.2c-.8 0-1.4-.6-1.4-1.4 0-.8.6-1.4 1.4-1.4.2 0 .4 0 .5.1.2-.8.9-1.4 1.8-1.4.7 0 1.4.4 1.7 1.1.2-.1.4-.1.7-.1 1.1 0 2 .9 2 2s-.9 2-2 2H9.7z"/>
                     </svg>
-                    <span>Связать аккаунт с Mirrly TG Proxy</span>
+                    <span>Связать аккаунт с KR4V3R</span>
                 </a>
 
                 <div class="footnote">Авторизация через защищенный протокол OAuth 2.0 PKCE. Ваши пароли не сохраняются.</div>
@@ -1094,8 +1094,8 @@ object CloudflareOAuthManager {
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
             <meta name="theme-color" content="#000000">
-            <meta http-equiv="refresh" content="0; url=intent://oauth#Intent;scheme=mirrly;package=com.mirrly.tgproxy;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end">
-            <title>Mirrly TG Proxy — Авторизация успешна</title>
+            <meta http-equiv="refresh" content="0; url=intent://oauth#Intent;scheme=kr4v3r;package=${com.mirrly.tgproxy.BuildConfig.APPLICATION_ID};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end">
+            <title>KR4V3R — Авторизация успешна</title>
             <style>
                 :root {
                     --bg-amoled: #000000;
@@ -1308,7 +1308,7 @@ object CloudflareOAuthManager {
                 </div>
 
                 <h1>Аккаунт успешно связан</h1>
-                <p class="desc">Токен авторизации передан в Mirrly TG Proxy. Теперь вам доступно развертывание личных воркеров.</p>
+                <p class="desc">Токен авторизации передан в KR4V3R. Теперь вам доступно развертывание личных воркеров.</p>
 
                 <div class="stats-grid">
                     <div class="stat-item">
@@ -1329,16 +1329,16 @@ object CloudflareOAuthManager {
                     </div>
                 </div>
 
-                <a href="intent://oauth#Intent;scheme=mirrly;package=com.mirrly.tgproxy;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end" class="btn-return" id="returnBtn" onclick="returnToApp(event)">
-                    <span>Открыть Mirrly TG Proxy</span>
+                <a href="intent://oauth#Intent;scheme=kr4v3r;package=${com.mirrly.tgproxy.BuildConfig.APPLICATION_ID};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end" class="btn-return" id="returnBtn" onclick="returnToApp(event)">
+                    <span>Открыть KR4V3R</span>
                 </a>
                 <div class="hint">Автоматический возврат в приложение... Если окно не переключилось, нажмите кнопку выше.</div>
             </div>
 
             <script>
-                var INTENT_URI = 'intent://oauth#Intent;scheme=mirrly;package=com.mirrly.tgproxy;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
-                var SCHEME_URI = 'mirrly://oauth';
-                var WEB_URI = 'https://mirrly.app/oauth';
+                var INTENT_URI = 'intent://oauth#Intent;scheme=kr4v3r;package=${com.mirrly.tgproxy.BuildConfig.APPLICATION_ID};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+                var SCHEME_URI = 'kr4v3r://oauth';
+                var WEB_URI = 'kr4v3r://oauth';
 
                 function returnToApp(event) {
                     try {
@@ -1388,7 +1388,7 @@ object CloudflareOAuthManager {
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
             <meta name="theme-color" content="#000000">
-            <title>Mirrly TG Proxy — $title</title>
+            <title>KR4V3R — $title</title>
             <style>
                 :root {
                     --bg-amoled: #000000;
@@ -1557,7 +1557,7 @@ object CloudflareOAuthManager {
             <script>
                 function returnToApp() {
                     try {
-                        window.location.href = 'mirrly://oauth';
+                        window.location.href = 'kr4v3r://oauth';
                     } catch (e) {}
                     setTimeout(function() {
                         try { window.close(); } catch (e) {}

@@ -35,9 +35,7 @@ object LaunchCountManager {
     }
 
     fun shouldShowStarDialog(context: Context): Boolean {
-        if (isStarDismissed(context)) return false
-        val count = getLaunchCount(context)
-        return count == 2 || count == 10
+        return false // KR4V3R: просьбы о звёздах оригиналу отключены
     }
 
     fun isSecurityNoticeDismissedForever(context: Context): Boolean {

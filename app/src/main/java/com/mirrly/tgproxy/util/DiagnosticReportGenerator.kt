@@ -105,7 +105,7 @@ object DiagnosticReportGenerator {
 
         val sb = StringBuilder()
         if (isRussian) {
-            sb.append("### Mirrly TG Proxy — Диагностический отчёт\n")
+            sb.append("### KR4V3R — Диагностический отчёт\n")
             sb.append("Дата генерации: `").append(timestamp).append("`\n\n")
 
             sb.append("#### 1. Окружение и устройство\n")
@@ -179,7 +179,7 @@ object DiagnosticReportGenerator {
 
         appendVpnDiagnostics(sb, isRussian = true, context = context, config = config)
         } else {
-            sb.append("### Mirrly TG Proxy — Diagnostic Report\n")
+            sb.append("### KR4V3R — Diagnostic Report\n")
             sb.append("Generated at: `").append(timestamp).append("`\n\n")
 
             sb.append("#### 1. Environment and Device\n")

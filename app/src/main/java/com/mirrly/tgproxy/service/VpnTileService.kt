@@ -18,7 +18,7 @@ import com.mirrly.tgproxy.ui.theme.VpnUiState
 /**
  * Отдельная плитка быстрых настроек Android для режима системного VPN (MirrlyVpnService).
  * Требования:
- * - Название строго "Mirrly VPN" (без "вкл/выкл").
+ * - Название строго "KR4V3R VPN" (без "вкл/выкл").
  * - Иконка в выключенном состоянии: ic_vpn (щит с замком).
  * - Иконка во включенном состоянии: ic_qs_warp_active (облако Cloudflare WARP).
  */
@@ -107,7 +107,7 @@ class VpnTileService : TileService() {
             else -> Tile.STATE_INACTIVE
         }
 
-        // Строгое название "Mirrly VPN" по требованию пользователя
+        // Строгое название "KR4V3R VPN" по требованию пользователя
         tile.label = getString(R.string.tile_vpn_label)
 
         // Иконка: облачко WARP при активном туннеле, выключенное контурное облачко (без заливки) при неактивном

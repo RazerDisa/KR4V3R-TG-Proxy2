@@ -237,8 +237,8 @@ fun CyberEnergyCanvas(
     val targetParticleColor = when {
         isVpnMode -> protoColors.primary
         isConnected -> protoColors.primary
-        isSocks5 -> Color(0xFFC084FC).copy(alpha = 0.75f)
-        else -> Color(0xFF00F5D4).copy(alpha = 0.75f)
+        isSocks5 -> Color(0xFFFF6A5E).copy(alpha = 0.75f)
+        else -> Color(0xFFFF2020).copy(alpha = 0.75f)
     }
     val particleColor by animateColorAsState(
         targetValue = targetParticleColor,
@@ -808,6 +808,8 @@ fun CyberParticlesOverlay(
     val density = LocalDensity.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val app = com.mirrly.tgproxy.MirrlyApplication.instance
+    val particlesEnabled by app.prefsManager.customBackgroundParticlesFlow.collectAsState()
+    if (!particlesEnabled) return
     val isAnimationsDisabled by app.prefsManager.animationsDisabledFlow.collectAsState()
     val isSocks5 by app.prefsManager.isSocks5Flow.collectAsState()
     val proxyMode by app.prefsManager.proxyModeFlow.collectAsState()

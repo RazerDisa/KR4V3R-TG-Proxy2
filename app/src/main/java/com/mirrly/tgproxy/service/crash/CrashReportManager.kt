@@ -152,8 +152,8 @@ object CrashReportManager {
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "Mirrly TG Proxy Crash Report - ${report.timestampIso}")
-                putExtra(Intent.EXTRA_TEXT, "Mirrly TG Proxy Crash Report (${report.exceptionClass})\nFile: ${file.name}")
+                putExtra(Intent.EXTRA_SUBJECT, "KR4V3R Crash Report - ${report.timestampIso}")
+                putExtra(Intent.EXTRA_TEXT, "KR4V3R Crash Report (${report.exceptionClass})\nFile: ${file.name}")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
@@ -168,17 +168,9 @@ object CrashReportManager {
         }
     }
 
+    // KR4V3R: сбои форка не отправляются в трекер автора оригинала
     fun openGitHubIssue(context: Context, report: CrashReport) {
-        try {
-            val issueUrl = report.buildGitHubIssueUrl()
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(issueUrl)).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            context.startActivity(intent)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            copyCrashReport(context, report)
-        }
+        copyCrashReport(context, report)
     }
 
     private fun recordCrashSynchronously(context: Context, thread: Thread, throwable: Throwable) {

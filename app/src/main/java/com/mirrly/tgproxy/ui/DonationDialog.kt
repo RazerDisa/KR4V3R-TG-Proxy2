@@ -123,7 +123,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Donation methods supported in Mirrly TG Proxy.
+ * Donation methods supported in KR4V3R.
  */
 enum class DonationMethod(
     val id: String,

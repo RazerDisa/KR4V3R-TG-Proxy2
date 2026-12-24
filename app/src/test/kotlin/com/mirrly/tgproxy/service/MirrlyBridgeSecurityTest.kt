@@ -21,7 +21,7 @@ class MirrlyBridgeSecurityTest {
     @Test
     fun bridgeReceiverRequiresSignaturePermissionInManifest() {
         val xml = locateManifest().readText()
-        assertTrue(xml.contains("android:name=\"com.mirrly.tgproxy.permission.BRIDGE_CONTROL\""))
+        assertTrue(xml.contains("android:name=\"com.kr4v3r.tgproxy.permission.BRIDGE_CONTROL\""))
         assertTrue(xml.contains("android:protectionLevel=\"signature\""))
 
         val receiverStart = xml.indexOf("android:name=\".service.MirrlyBridgeReceiver\"")
@@ -32,7 +32,7 @@ class MirrlyBridgeSecurityTest {
 
         assertTrue(
             "MirrlyBridgeReceiver must require BRIDGE_CONTROL signature permission",
-            receiverOpenTag.contains("android:permission=\"com.mirrly.tgproxy.permission.BRIDGE_CONTROL\"")
+            receiverOpenTag.contains("android:permission=\"com.kr4v3r.tgproxy.permission.BRIDGE_CONTROL\"")
         )
     }
 

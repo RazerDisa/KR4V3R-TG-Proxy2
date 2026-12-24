@@ -103,7 +103,7 @@ class CrashReportTest {
         val report = createSampleCrashReport()
         val md = report.toMarkdown()
 
-        assertTrue(md.contains("# Mirrly TG Proxy — Crash Report"))
+        assertTrue(md.contains("# KR4V3R — Crash Report"))
         assertTrue(md.contains("java.lang.NullPointerException"))
         assertTrue(md.contains("Google Pixel 8 Pro"))
         assertTrue(md.contains("Android**: 14 (API 34)"))

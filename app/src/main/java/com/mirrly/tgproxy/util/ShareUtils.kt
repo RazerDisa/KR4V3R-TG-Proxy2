@@ -5,7 +5,7 @@ import android.content.Intent
 import com.mirrly.tgproxy.R
 
 /**
- * Triggers native Android Share Sheet to let the user share Mirrly TG Proxy with friends.
+ * Triggers native Android Share Sheet to let the user share KR4V3R with friends.
  */
 fun Context.shareApp() {
     val shareText = getString(R.string.share_app_text)

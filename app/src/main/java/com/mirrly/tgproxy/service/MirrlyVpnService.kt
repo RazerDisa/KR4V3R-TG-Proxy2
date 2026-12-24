@@ -504,17 +504,6 @@ class MirrlyVpnService : VpnService() {
             uptimeMs = 0L
         )
 
-        val isDebug = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        val signatureStatus = com.mirrly.tgproxy.util.SignatureVerifier.verify(applicationContext)
-        if (!isDebug && (packageName != "com.mirrly.tgproxy" ||
-                signatureStatus == com.mirrly.tgproxy.util.SignatureStatus.UNOFFICIAL_MODIFIED)) {
-            MirrlyApplication.instance.prefsManager.setVpnModeEnabled(false)
-            updateState(VpnInternalState.FAILED, VpnFailureReason.ESTABLISH_FAILED)
-            stopForegroundSafely()
-            stopSelf()
-            return
-        }
-
         MirrlyApplication.instance.prefsManager.setVpnModeEnabled(true)
 
         startJob?.cancel()
@@ -786,7 +775,7 @@ class MirrlyVpnService : VpnService() {
                 val tunResult = VpnTunManager.establish(
                     vpnService = this@MirrlyVpnService,
                     config = config,
-                    sessionName = "Mirrly VPN (${config.vpnUplinkMode.displayName})",
+                    sessionName = "KR4V3R VPN (${config.vpnUplinkMode.displayName})",
                     splitTunnel = splitConfig,
                     customDnsServers = effectiveDnsList,
                     explicitMtu = profileMtu
@@ -1232,8 +1221,8 @@ class MirrlyVpnService : VpnService() {
         val current = _vpnStatus.value
         val profileTitle = current.activeProfileName.trim()
         val title = when {
-            profileTitle.startsWith("Mirrly VPN • ") -> profileTitle
-            profileTitle.isNotBlank() -> "Mirrly VPN • $profileTitle"
+            profileTitle.startsWith("KR4V3R VPN • ") -> profileTitle
+            profileTitle.isNotBlank() -> "KR4V3R VPN • $profileTitle"
             else -> getString(R.string.vpn_tunnel_title)
         }
 

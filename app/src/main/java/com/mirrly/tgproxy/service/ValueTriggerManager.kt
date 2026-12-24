@@ -40,10 +40,7 @@ object ValueTriggerManager {
     }
 
     fun shouldShowValueBanner(context: Context): Boolean {
-        val prefs = getPrefs(context)
-        val shown = prefs.getBoolean(KEY_PROMPT_SHOWN, false)
-        val minutes = prefs.getInt(KEY_ACTIVE_MINUTES, 0)
-        return minutes >= 60 && !shown
+        return false // KR4V3R: баннер отключён
     }
 
     fun markValuePromptShown(context: Context) {

@@ -16,18 +16,18 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.mirrly.tgproxy"
+        applicationId = "com.kr4v3r.tgproxy"
         minSdk = 26
         targetSdk = 36
-        versionCode = 38
-        versionName = "2.1.8"
+        versionCode = 1
+        versionName = "1.0.0"
 
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
         }
-        manifestPlaceholders["appLabel"] = "Mirrly TG Proxy"
+        manifestPlaceholders["appLabel"] = "KR4V3R"
         if (singleAbiProp != null) {
             ndk {
                 abiFilters += activeAbis
@@ -101,7 +101,7 @@ android {
                 logger.warn("WARNING: Release keystore is not configured. Falling back to debug signing for non-release build task.")
                 signingConfigs.getByName("debug")
             }
-            manifestPlaceholders["appLabel"] = "Mirrly TG Proxy"
+            manifestPlaceholders["appLabel"] = "KR4V3R"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -112,7 +112,7 @@ android {
             applicationIdSuffix = ".beta"
             versionNameSuffix = "-beta"
             matchingFallbacks += listOf("release")
-            manifestPlaceholders["appLabel"] = "Mirrly (Beta)"
+            manifestPlaceholders["appLabel"] = "KR4V3R (Beta)"
             signingConfig = if (isReleaseSigningConfigured) {
                 signingConfigs.getByName("release")
             } else {
@@ -123,7 +123,7 @@ android {
             if (isReleaseSigningConfigured) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            manifestPlaceholders["appLabel"] = "Mirrly (Debug)"
+            manifestPlaceholders["appLabel"] = "KR4V3R (Debug)"
         }
     }
 
@@ -174,7 +174,7 @@ android {
         outputs.all {
             val output = this as? com.android.build.gradle.internal.api.BaseVariantOutputImpl
             val abi = output?.getFilter("ABI") ?: "universal"
-            output?.outputFileName = "MTGP [$vName+$vCode] [$abi].apk"
+            output?.outputFileName = "KR4V3R-$vName-$abi.apk"
         }
     }
 }

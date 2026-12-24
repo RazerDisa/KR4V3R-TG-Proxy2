@@ -513,7 +513,7 @@ fun AiChatScreen(
                     Column(modifier = Modifier.weight(1f, fill = false)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "Mirrly TG Proxy",
+                                text = "KR4V3R",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onBackground

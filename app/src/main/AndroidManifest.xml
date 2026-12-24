@@ -3,10 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <permission
-        android:name="com.mirrly.tgproxy.permission.BRIDGE_CONTROL"
+        android:name="com.kr4v3r.tgproxy.permission.BRIDGE_CONTROL"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="com.mirrly.tgproxy.permission.BRIDGE_CONTROL" />
+    <uses-permission android:name="com.kr4v3r.tgproxy.permission.BRIDGE_CONTROL" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -81,6 +81,7 @@
         <package android:name="com.wireguard.android" />
         <package android:name="com.evozi.injector" />
         <package android:name="com.termux" />
+        <package android:name="com.mirrly.tgproxy" />
         <package android:name="com.mirrly.tgproxy.debug" />
         <package android:name="com.mirrly.tgproxy.beta" />
         <!-- OEM startup and background managers for autostart deep-linking on Android 11+ -->
@@ -193,33 +194,17 @@
                     android:host="worker" />
             </intent-filter>
 
-            <!-- Deep Link: mirrly://oauth (Return from Cloudflare OAuth callback) -->
+            <!-- Deep Link: kr4v3r://oauth (Return from Cloudflare OAuth callback) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="mirrly"
+                    android:scheme="kr4v3r"
                     android:host="oauth" />
                 <data
-                    android:scheme="mirrly"
+                    android:scheme="kr4v3r"
                     android:host="cloudflare" />
-            </intent-filter>
-
-            <!-- Android App Links: https://mirrly.app/worker or https://mirrly.app/oauth -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:scheme="http" />
-                <data android:host="mirrly.app" />
-                <data android:host="www.mirrly.app" />
-                <data android:host="mirrly.me" />
-                <data android:host="www.mirrly.me" />
-                <data android:pathPrefix="/worker" />
-                <data android:pathPrefix="/oauth" />
-                <data android:path="/" />
             </intent-filter>
         </activity>
 
@@ -439,7 +424,7 @@
             android:name=".service.MirrlyBridgeReceiver"
             android:enabled="true"
             android:exported="true"
-            android:permission="com.mirrly.tgproxy.permission.BRIDGE_CONTROL">
+            android:permission="com.kr4v3r.tgproxy.permission.BRIDGE_CONTROL">
             <intent-filter>
                 <action android:name="com.mirrly.tgproxy.BRIDGE_CMD" />
                 <action android:name="com.mirrly.tgproxy.QUERY_STATUS" />

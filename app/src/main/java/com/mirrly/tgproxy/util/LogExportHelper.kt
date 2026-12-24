@@ -30,7 +30,7 @@ object LogExportHelper {
         val now = dateFormat.format(Date())
 
         val sb = StringBuilder()
-        sb.append("=== Mirrly TG Proxy — Журнал событий ===\n")
+        sb.append("=== KR4V3R — Журнал событий ===\n")
         if (!title.isNullOrBlank()) {
             sb.append("Секция: ").append(title).append("\n")
         }
@@ -71,7 +71,7 @@ object LogExportHelper {
         val now = dateFormat.format(Date())
 
         val sb = StringBuilder()
-        sb.append("# Mirrly TG Proxy — Журнал событий\n\n")
+        sb.append("# KR4V3R — Журнал событий\n\n")
         if (!title.isNullOrBlank()) {
             sb.append("- **Раздел**: ").append(title).append("\n")
         }
@@ -179,7 +179,7 @@ object LogExportHelper {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_STREAM, uri)
                 putExtra(Intent.EXTRA_SUBJECT, file.name)
-                putExtra(Intent.EXTRA_TEXT, "Mirrly TG Proxy — Экспорт логов: ${file.name}")
+                putExtra(Intent.EXTRA_TEXT, "KR4V3R — Экспорт логов: ${file.name}")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }

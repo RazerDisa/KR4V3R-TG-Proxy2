@@ -19,6 +19,12 @@
 package com.mirrly.tgproxy.ui
 
 import android.Manifest
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
+import com.mirrly.tgproxy.ui.kraver.KraverBottomBar
+import com.mirrly.tgproxy.ui.kraver.KraverBottomBarHeight
+import com.mirrly.tgproxy.ui.kraver.KraverTab
 import com.mirrly.tgproxy.R
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -318,25 +324,10 @@ class MainActivity : ComponentActivity() {
                     val server = app.proxyServer
                     var isProxyRunning by remember { mutableStateOf(server.isRunning) }
 
-                val signatureStatus = remember {
-                    com.mirrly.tgproxy.util.SignatureVerifier.verify(applicationContext)
-                }
-                val isUnofficial = remember {
-                    val isClonedPackage = applicationContext.packageName != "com.mirrly.tgproxy"
-                    val isDebug = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-
-                    (signatureStatus == com.mirrly.tgproxy.util.SignatureStatus.UNOFFICIAL_MODIFIED ||
-                     isClonedPackage) && !isDebug
-                }
-                val isSecurityNoticeDismissedForever = remember {
-                    com.mirrly.tgproxy.service.LaunchCountManager.isSecurityNoticeDismissedForever(applicationContext)
-                }
-                val isDailySecurityDue = remember {
-                    com.mirrly.tgproxy.service.LaunchCountManager.shouldShowDailySecurityNotice(applicationContext)
-                }
-                var showUnofficialDialog by remember {
-                    mutableStateOf((isUnofficial || isDailySecurityDue) && !isSecurityNoticeDismissedForever)
-                }
+                // Форк KR4V3R: предупреждение о "неофициальной сборке" автора оригинала здесь не нужно,
+                // происхождение приложения указано на экране "О приложении".
+                val isUnofficial = false
+                var showUnofficialDialog by remember { mutableStateOf(false) }
                 var isUnofficialManualOpen by remember { mutableStateOf(false) }
 
                 val shouldShowStarDialog = remember {
@@ -537,14 +528,14 @@ class MainActivity : ComponentActivity() {
                 }
                 val customWallpaperImage = rememberWallpaperImage(previewFile, customWallpaperRevision)
 
-                var settingsInitialCategory by remember { mutableStateOf(SettingsCategory.NETWORK) }
+                var settingsInitialCategory by remember { mutableStateOf<SettingsCategory?>(null) }
                 var settingsCategoryNonce by remember { mutableIntStateOf(0) }
                 var expandWallpaperOnSettingsOpen by remember { mutableStateOf(false) }
 
                 // Stable callbacks for child screens (Enables Smart Recomposition Skipping)
                 val onOpenSettings = remember {
                     {
-                        settingsInitialCategory = SettingsCategory.NETWORK
+                        settingsInitialCategory = null
                         expandWallpaperOnSettingsOpen = false
                         settingsCategoryNonce++
                         navigateTo("settings")
@@ -633,7 +624,7 @@ class MainActivity : ComponentActivity() {
                 }
 
                 val standardBackdropAlpha = animateFloatAsState(
-                    targetValue = if (currentScreen == "home") 0f else 0.48f,
+                    targetValue = if (currentScreen == "home") 0f else 1f,
                     animationSpec = tween(durationMillis = 350, easing = FastOutSlowInEasing),
                     label = "backdropAlpha"
                 )
@@ -1043,7 +1034,8 @@ class MainActivity : ComponentActivity() {
                         animationSpec = tween(durationMillis = 240, easing = LinearOutSlowInEasing),
                         label = "sheetBackdropAlpha"
                     )
-                    val isCanvasVisible = activeScreens.contains("home") || isWmVisible || showOnboarding || showAiChat || isSheetOpen
+                    val particlesOn by app.prefsManager.customBackgroundParticlesFlow.collectAsState()
+                    val isCanvasVisible = (hasCustomWallpaper || particlesOn || showOnboarding || showAiChat) && (activeScreens.contains("home") || isWmVisible || showOnboarding || showAiChat || isSheetOpen)
                     if (isCanvasVisible) {
                         Box(
                             modifier = Modifier
@@ -1076,7 +1068,7 @@ class MainActivity : ComponentActivity() {
                                 vpnColors = effectiveVpnColors,
                                 externalTouchPoint = globalTouchPoint,
                                 isConstellationPaused = isConstellationPausedEff,
-                                hasCustomBackground = hasCustomWallpaper,
+                                hasCustomBackground = true,
                                 parallaxOffsetProvider = {
                                     if (wallpaperParallaxEnabled && !isVideoWallpaperPowerSaving) {
                                         val tilt = tiltOffsetState.value
@@ -1105,9 +1097,9 @@ class MainActivity : ComponentActivity() {
                                     val alphaVal = if (showOnboarding || showAiChat) {
                                         0f
                                     } else if (isHomeTab) {
-                                        wmP * 0.48f
+                                        wmP * 0.9f
                                     } else if (currentScreen == "worker_manager") {
-                                        wmP.coerceIn(0f, 1f) * 0.48f
+                                        wmP.coerceIn(0f, 1f) * 0.9f
                                     } else {
                                         standardBackdropAlpha.value
                                     }
@@ -1137,6 +1129,11 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
+                    val tabInsets = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + KraverBottomBarHeight
+                    val tabModifier = Modifier
+                        .padding(bottom = tabInsets)
+                        .consumeWindowInsets(PaddingValues(bottom = tabInsets))
+
                     // ── 1. HOME SCREEN (Layered & Hardware Blur Cached) ──
                     if (activeScreens.contains("home")) {
                         Box(
@@ -1148,7 +1145,7 @@ class MainActivity : ComponentActivity() {
                                     val baseScale = homeScale.value
                                     val baseAlpha = homeAlpha.value
                                     val effectiveScale = if (isInteractiveWm) (1.0f - 0.04f * wmP) else baseScale
-                                    val effectiveAlpha = if (isInteractiveWm) (1.0f - 0.25f * wmP) else baseAlpha
+                                    val effectiveAlpha = if (showOnboarding || showAiChat) 0f else if (isInteractiveWm) (1.0f - wmP).coerceIn(0f, 1f) else baseAlpha
 
                                     translationX = widthPx * homeOffsetFraction.value
                                     scaleX = effectiveScale
@@ -1159,29 +1156,31 @@ class MainActivity : ComponentActivity() {
                                     renderEffect = blurEffect
                                 }
                         ) {
-                            HomeScreen(
-                                onOpenSettings = onOpenSettings,
-                                onOpenAutopilot = onOpenAutopilot,
-                                onOpenLogs = onOpenLogs,
-                                onOpenHistory = onOpenHistory,
-                                onOpenUpdate = onOpenUpdate,
-                                onOpenWorkerGuide = onOpenWorkerGuide,
-                                onOpenWorkerManager = onOpenWorkerManager,
-                                onOpenWorkerManagerSection = onOpenWorkerManagerSection,
-                                onOpenDiagnostics = onOpenDiagnostics,
-                                onOpenSpeedTest = onOpenSpeedTest,
-                                onOpenVpnMode = onOpenVpnMode,
-                                onOpenAiChat = onOpenAiChat,
-                                onOpenSnake = onOpenSnake,
-                                onDragWorkerManager = onDragWorkerManager,
-                                onSettleWorkerManager = onSettleWorkerManager,
-                                isVpnTabActive = isVpnTabActive,
-                                onVpnTabChange = { isVpnTabActive = it },
-                                confirmVpnReplaceRequest = confirmVpnReplaceRequest,
-                                onConsumeConfirmVpnReplace = { confirmVpnReplaceState.value = false },
-                                onOpenTelegramChannel = onOpenTelegramChannel,
-                                isInteractive = (currentScreen == "home" && !showOnboarding && !showAiChat && !isSheetOpen)
-                            )
+                            Box(modifier = tabModifier) {
+                                HomeScreen(
+                                    onOpenSettings = onOpenSettings,
+                                    onOpenAutopilot = onOpenAutopilot,
+                                    onOpenLogs = onOpenLogs,
+                                    onOpenHistory = onOpenHistory,
+                                    onOpenUpdate = onOpenUpdate,
+                                    onOpenWorkerGuide = onOpenWorkerGuide,
+                                    onOpenWorkerManager = onOpenWorkerManager,
+                                    onOpenWorkerManagerSection = onOpenWorkerManagerSection,
+                                    onOpenDiagnostics = onOpenDiagnostics,
+                                    onOpenSpeedTest = onOpenSpeedTest,
+                                    onOpenVpnMode = onOpenVpnMode,
+                                    onOpenAiChat = onOpenAiChat,
+                                    onOpenSnake = onOpenSnake,
+                                    onDragWorkerManager = onDragWorkerManager,
+                                    onSettleWorkerManager = onSettleWorkerManager,
+                                    isVpnTabActive = isVpnTabActive,
+                                    onVpnTabChange = { isVpnTabActive = it },
+                                    confirmVpnReplaceRequest = confirmVpnReplaceRequest,
+                                    onConsumeConfirmVpnReplace = { confirmVpnReplaceState.value = false },
+                                    onOpenTelegramChannel = onOpenTelegramChannel,
+                                    isInteractive = (currentScreen == "home" && !showOnboarding && !showAiChat && !isSheetOpen)
+                                )
+                            }
                         }
                     }
 
@@ -1198,11 +1197,13 @@ class MainActivity : ComponentActivity() {
                                     renderEffect = if (showOnboarding || showAiChat || isSheetOpen) blurCache.getBlurEffect(1f) else null
                                 }
                         ) {
-                            LogsScreen(
-                                onBack = onNavigateBack,
-                                onOpenSettings = onOpenSettings,
-                                isVisible = isLogs
-                            )
+                            Box(modifier = tabModifier) {
+                                LogsScreen(
+                                    onBack = onNavigateBack,
+                                    onOpenSettings = onOpenSettings,
+                                    isVisible = isLogs
+                                )
+                            }
                         }
                     }
 
@@ -1238,27 +1239,58 @@ class MainActivity : ComponentActivity() {
                                     renderEffect = if (showOnboarding || showAiChat || isSheetOpen) blurCache.getBlurEffect(1f) else null
                                 }
                         ) {
-                            SettingsScreen(
-                                onBack = onNavigateBack,
-                                onOpenAbout = onOpenAbout,
-                                onOpenTelegramChannel = onOpenTelegramChannel,
-                                onOpenUpdate = onOpenUpdate,
-                                onOpenWorkerGuide = onOpenWorkerGuide,
-                                onOpenWorkerManager = onOpenWorkerManager,
-                                onOpenHallOfFame = onOpenHallOfFame,
-                                onOpenOnboarding = onOpenOnboarding,
-                                onOpenDiagnosticReport = onOpenDiagnosticReport,
-                                onOpenSecurityAdvisory = {
-                                    isUnofficialManualOpen = true
-                                    showUnofficialDialog = true
-                                },
-                                onOpenAiChat = onOpenAiChatWithPrompt,
-                                initialIsVpn = isVpnTabActive,
-                                initialCategory = settingsInitialCategory,
-                                initialCategoryNonce = settingsCategoryNonce,
-                                expandWallpaperOnOpen = expandWallpaperOnSettingsOpen
-                            )
+                            Box(modifier = tabModifier) {
+                                SettingsScreen(
+                                    onBack = onNavigateBack,
+                                    onOpenAbout = onOpenAbout,
+                                    onOpenTelegramChannel = onOpenTelegramChannel,
+                                    onOpenUpdate = onOpenUpdate,
+                                    onOpenWorkerGuide = onOpenWorkerGuide,
+                                    onOpenWorkerManager = onOpenWorkerManager,
+                                    onOpenHallOfFame = onOpenHallOfFame,
+                                    onOpenOnboarding = onOpenOnboarding,
+                                    onOpenDiagnosticReport = onOpenDiagnosticReport,
+                                    onOpenSecurityAdvisory = {
+                                        isUnofficialManualOpen = true
+                                        showUnofficialDialog = true
+                                    },
+                                    onOpenAiChat = onOpenAiChatWithPrompt,
+                                    initialIsVpn = isVpnTabActive,
+                                    isActive = currentScreen == "settings" && !showOnboarding && !showAiChat,
+                                    onOpenDiagnostics = onOpenDiagnostics,
+                                    initialCategory = settingsInitialCategory,
+                                    initialCategoryNonce = settingsCategoryNonce,
+                                    expandWallpaperOnOpen = expandWallpaperOnSettingsOpen
+                                )
+                            }
                         }
+                    }
+
+                    // ── НИЖНЯЯ ПАНЕЛЬ KR4V3R ──
+                    val mainTab = when (currentScreen) {
+                        "home" -> KraverTab.HOME
+                        "logs" -> KraverTab.LOG
+                        "settings" -> KraverTab.SETTINGS
+                        else -> null
+                    }
+                    if (mainTab != null && !showOnboarding && !showAiChat) {
+                        KraverBottomBar(
+                            selected = mainTab,
+                            onSelect = { tab ->
+                                if (tab != mainTab || tab == KraverTab.SETTINGS) {
+                                    while (screenStack.size > 1) screenStack.removeAt(screenStack.size - 1)
+                                    when (tab) {
+                                        KraverTab.HOME -> Unit
+                                        KraverTab.LOG -> navigateTo("logs")
+                                        KraverTab.SETTINGS -> onOpenSettings()
+                                    }
+                                }
+                            },
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .background(Color.Black)
+                                .navigationBarsPadding()
+                        )
                     }
 
                     // ── 5. WORKER MANAGER SCREEN (Top-to-Bottom Interactive Sheet) ──
@@ -1838,8 +1870,7 @@ class MainActivity : ComponentActivity() {
         val host = data.host?.lowercase() ?: ""
         val path = data.path?.lowercase() ?: ""
 
-        val isOAuth = (scheme == "mirrly" && (host == "oauth" || host == "cloudflare" || path.contains("oauth"))) ||
-                ((scheme == "https" || scheme == "http") && (host == "mirrly.app" || host == "www.mirrly.app" || host == "mirrly.me" || host == "www.mirrly.me") && path.startsWith("/oauth"))
+        val isOAuth = (scheme == com.mirrly.tgproxy.Brand.DEEP_LINK_SCHEME && (host == "oauth" || host == "cloudflare" || path.contains("oauth")))
 
         if (isOAuth) {
             val sanitizedUri = buildString {

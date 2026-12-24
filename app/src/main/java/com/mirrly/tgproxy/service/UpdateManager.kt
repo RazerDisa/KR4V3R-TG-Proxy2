@@ -300,6 +300,19 @@ object UpdateManager {
         notifyIfFound: Boolean = true,
         forceRefresh: Boolean = false
     ): Result<ReleaseInfo> {
+        if (!com.mirrly.tgproxy.Brand.UPDATES_ENABLED) {
+            return Result.success(
+                ReleaseInfo(
+                    tagName = "v${BuildConfig.VERSION_NAME}",
+                    versionName = BuildConfig.VERSION_NAME,
+                    htmlUrl = "",
+                    releaseNotes = "",
+                    isUpdateAvailable = false,
+                    isNotModified = true,
+                    versionCode = BuildConfig.VERSION_CODE
+                )
+            )
+        }
         return checkMutex.withLock {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             val currentAppVersion = BuildConfig.VERSION_NAME

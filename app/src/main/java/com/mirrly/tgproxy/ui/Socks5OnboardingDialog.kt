@@ -715,14 +715,14 @@ fun Socks5OnboardingDialog(
                                 MirrlyIcon(
                                     id = R.drawable.ic_arrow_left,
                                     contentDescription = null,
-                                    tint = Color(0xFF00F5D4),
+                                    tint = Color(0xFFFF2020),
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
                                     text = stringResource(R.string.socks5_onboard_step2_swipe_title),
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF00F5D4)
+                                    color = Color(0xFFFF2020)
                                 )
                             }
                             Text(

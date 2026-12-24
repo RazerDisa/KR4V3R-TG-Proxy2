@@ -339,7 +339,7 @@ fun CrashReportSheet(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(text = "Mirrly TG Proxy", color = TextMuted, fontSize = 11.5.sp)
+                        Text(text = "KR4V3R", color = TextMuted, fontSize = 11.5.sp)
                         Text(
                             text = "v${report.appVersionName} (${report.buildType})",
                             color = TextWhite,

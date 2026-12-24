@@ -223,7 +223,7 @@ fun WorkerManagerScreen(
         val encodedDomain = Uri.encode(worker.domain)
         val encodedName = Uri.encode(worker.name)
         val deepLink = "mirrly://worker?domain=$encodedDomain&name=$encodedName"
-        val httpsLink = "https://mirrly.app/worker?domain=$encodedDomain&name=$encodedName"
+        val httpsLink = deepLink
 
         val shareText = context.getString(
             R.string.wm_share_template,
@@ -231,7 +231,7 @@ fun WorkerManagerScreen(
             worker.domain,
             deepLink,
             httpsLink,
-            "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases"
+            com.mirrly.tgproxy.Brand.UPSTREAM_REPO_URL
         )
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"

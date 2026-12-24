@@ -98,17 +98,8 @@ object VpnThemeManager {
         VpnCyberGoldPalette
     )
 
-    private var cachedPalette: ProtocolColors? = null
-
+    @Suppress("UNUSED_PARAMETER")
     fun getSystemVpnPalette(context: Context): ProtocolColors {
-        cachedPalette?.let { return it }
-
-        // Deterministic hardware/device seed:
-        val seed = (Build.FINGERPRINT.hashCode() xor Build.MODEL.hashCode()).let {
-            if (it == Int.MIN_VALUE) 0 else abs(it)
-        }
-        val selected = curatedPalettes[seed % curatedPalettes.size]
-        cachedPalette = selected
-        return selected
+        return KraverPalette
     }
 }
