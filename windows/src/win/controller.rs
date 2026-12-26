@@ -61,7 +61,7 @@ impl Controller {
             log!("Прошлый запуск оборвался, VPN включается снова");
         }
         let owner = Arc::new(Owner::default());
-        owner.set(settings.excluded_files());
+        owner.set(settings.selected_files());
         Arc::new(Self {
             wanted: watch::Sender::new(settings.autoconnect || crashed),
             restart: watch::Sender::new(0),
@@ -96,12 +96,15 @@ impl Controller {
                     return Response::Error { message };
                 }
                 let old = std::mem::replace(&mut *self.settings.lock().unwrap(), new.clone());
-                if old.excluded_files() != new.excluded_files() {
-                    self.owner.set(new.excluded_files());
+                if old.selected_files() != new.selected_files() {
+                    self.owner.set(new.selected_files());
                     if let Some(bypass) = &*self.bypass.lock().unwrap() {
                         bypass.reset();
                     }
-                    log!("Исключений: {}", new.excluded_files().len());
+                    match new.selected_files().len() {
+                        0 => log!("Через VPN идут все программы"),
+                        n => log!("Через VPN идут только выбранные программы: {n}"),
+                    }
                 }
                 if old.needs_reconnect(&new) {
                     self.restart.send_modify(|n| *n += 1);
@@ -308,7 +311,7 @@ impl Controller {
                     if ipv6 {
                         net::route_all(luid, true)?;
                     }
-                    log!("Туннель установлен, весь трафик идёт через VPN");
+                    log!("Туннель установлен");
                 }
                 let now = clock.elapsed().as_millis() as u64;
                 let (next, reconnect) = policy.evaluate(

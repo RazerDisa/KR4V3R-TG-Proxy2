@@ -1,4 +1,4 @@
-//! Исключения: выбранные программы ходят в интернет мимо VPN.
+//! Через VPN идут только выбранные программы, остальные ходят в интернет напрямую.
 //!
 //! Драйвер ядра для этого не нужен. Все пакеты и так приходят в наш адаптер;
 //! по порту видно, чья это программа, и её соединения мы ведём через обычную сеть.
@@ -18,11 +18,11 @@ use tokio_util::sync::CancellationToken;
 use super::packet::{self, Flow, SYN, ACK, TCP, UDP};
 use super::{TunWriter, tcp_relay};
 
-/// Спрашивает у системы, принадлежит ли соединение исключённой программе.
+/// Спрашивает у системы, чьё это соединение и нужен ли ему VPN.
 pub trait FlowOwner: Send + Sync + 'static {
-    /// Есть ли вообще исключения: пустой список не должен ничего замедлять.
-    fn any(&self) -> bool;
-    fn is_excluded(&self, flow: &Flow) -> bool;
+    /// Делим ли трафик вообще: если VPN нужен всем, ничего не замедляем.
+    fn splits(&self) -> bool;
+    fn is_direct(&self, flow: &Flow) -> bool;
 }
 
 /// Привязывает сокет к настоящей сети, минуя адаптер VPN.
@@ -39,14 +39,14 @@ const FRAGMENT_TTL: Duration = Duration::from_secs(10);
 const MAX_FLOWS: usize = 4096;
 
 struct Decision {
-    excluded: bool,
+    direct: bool,
     checked: Instant,
     used: Instant,
 }
 
 /// Начало длинной датаграммы, которую Windows разрезала под размер туннеля.
 struct Fragments {
-    excluded: Option<bool>,
+    direct: Option<bool>,
     parts: Vec<BytesMut>,
     created: Instant,
 }
@@ -79,7 +79,7 @@ impl Bypass {
         Arc::new(Self { owner, egress, tun, mtu, state: Mutex::default() })
     }
 
-    /// Список исключений изменился: решения принимаются заново, старые обходы рвутся.
+    /// Список программ изменился: решения принимаются заново, старые обходы рвутся.
     pub fn reset(&self) {
         let mut state = self.state.lock().unwrap();
         state.epoch.cancel();
@@ -89,7 +89,7 @@ impl Bypass {
     /// Возвращает пакеты, которые должны идти в VPN. Остальное обход забирает себе.
     /// Вызывать внутри tokio.
     pub fn route(self: &Arc<Self>, packet: BytesMut) -> Vec<BytesMut> {
-        if !self.owner.any() {
+        if !self.owner.splits() {
             return vec![packet];
         }
         if let Some(key) = fragment_key(&packet) {
@@ -120,17 +120,17 @@ impl Bypass {
                 && now.duration_since(known.checked) < ttl
             {
                 known.used = now;
-                return known.excluded;
+                return known.direct;
             }
             // Повтор SYN, пока мы ещё дозваниваемся.
             if state.tcp.contains_key(flow) {
                 return true;
             }
         }
-        let excluded = self.owner.is_excluded(flow);
+        let direct = self.owner.is_direct(flow);
         let mut state = self.state.lock().unwrap();
-        state.decisions.insert(key, Decision { excluded, checked: now, used: now });
-        excluded
+        state.decisions.insert(key, Decision { direct, checked: now, used: now });
+        direct
     }
 
     fn take(self: &Arc<Self>, packet: BytesMut) {
@@ -228,13 +228,13 @@ impl Bypass {
             state.fragments.clear();
         }
         let entry = state.fragments.entry(key).or_insert_with(|| Fragments {
-            excluded: None,
+            direct: None,
             parts: Vec::new(),
             created: Instant::now(),
         });
-        entry.excluded = entry.excluded.or(decision);
+        entry.direct = entry.direct.or(decision);
         entry.parts.push(packet);
-        match entry.excluded {
+        match entry.direct {
             None => Vec::new(),
             Some(false) => std::mem::take(&mut entry.parts),
             Some(true) => {

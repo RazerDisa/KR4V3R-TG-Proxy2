@@ -138,7 +138,7 @@ mod app {
             }
             "pick_exe" => {
                 let picked = rfd::FileDialog::new()
-                    .set_title("Программа, которая пойдёт мимо VPN")
+                    .set_title("Программа, которая пойдёт через VPN")
                     .add_filter("Программы", &["exe"])
                     .pick_file();
                 match picked {

@@ -28,16 +28,16 @@ impl TunWriter for Tun {
     }
 }
 struct Owner {
-    excluded: AtomicBool,
+    direct: AtomicBool,
     asked: AtomicUsize,
 }
 impl FlowOwner for Owner {
-    fn any(&self) -> bool {
+    fn splits(&self) -> bool {
         true
     }
-    fn is_excluded(&self, _: &Flow) -> bool {
+    fn is_direct(&self, _: &Flow) -> bool {
         self.asked.fetch_add(1, Ordering::SeqCst);
-        self.excluded.load(Ordering::SeqCst)
+        self.direct.load(Ordering::SeqCst)
     }
 }
 struct Direct;
@@ -47,9 +47,9 @@ impl Egress for Direct {
     }
 }
 
-fn setup(excluded: bool) -> (Arc<Bypass>, Arc<Owner>, mpsc::UnboundedReceiver<Vec<u8>>) {
+fn setup(direct: bool) -> (Arc<Bypass>, Arc<Owner>, mpsc::UnboundedReceiver<Vec<u8>>) {
     let (tx, rx) = mpsc::unbounded_channel();
-    let owner = Arc::new(Owner { excluded: AtomicBool::new(excluded), asked: AtomicUsize::new(0) });
+    let owner = Arc::new(Owner { direct: AtomicBool::new(direct), asked: AtomicUsize::new(0) });
     (Bypass::new(owner.clone(), Arc::new(Direct), Arc::new(Tun(tx)), 1280), owner, rx)
 }
 
@@ -68,7 +68,7 @@ impl TxToken for T {
     fn consume<X, F: FnOnce(&mut [u8]) -> X>(self, len: usize, f: F) -> X {
         let mut b = BytesMut::zeroed(len);
         let x = f(&mut b);
-        assert!(self.0.route(b).is_empty(), "excluded traffic leaked into the VPN");
+        assert!(self.0.route(b).is_empty(), "direct traffic leaked into the VPN");
         x
     }
 }
@@ -266,16 +266,16 @@ async fn long_datagram_cut_by_windows_is_joined_or_left_alone() {
 }
 
 #[tokio::test]
-async fn ordinary_programs_stay_in_the_vpn_and_list_changes_apply_at_once() {
+async fn selected_programs_stay_in_the_vpn_and_list_changes_apply_at_once() {
     let addr: SocketAddr = "127.0.0.1:9".parse().unwrap();
     let (bypass, owner, mut tun) = setup(false);
     assert_eq!(bypass.route(udp(addr, b"x")).len(), 1);
-    owner.excluded.store(true, Ordering::SeqCst);
+    owner.direct.store(true, Ordering::SeqCst);
     assert_eq!(bypass.route(udp(addr, b"x")).len(), 1, "cached");
     bypass.reset();
     assert!(bypass.route(udp(addr, b"x")).is_empty());
 
-    // Соединение, начатое до исключения, обрывается, и программа открывает его заново напрямую.
+    // Соединение, начатое до смены списка, обрывается, и программа открывает его заново напрямую.
     let mut ack = BytesMut::zeroed(40);
     ack[0] = 0x45;
     ack[3] = 40;

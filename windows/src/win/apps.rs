@@ -1,4 +1,4 @@
-//! Программы для списка исключений: запущенные и из меню «Пуск», со значками.
+//! Программы для списка «Через VPN»: запущенные и из меню «Пуск», со значками.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -25,7 +25,7 @@ pub struct App {
     pub icon: Option<String>,
 }
 
-/// Части самой Windows, исключать которые бессмысленно.
+/// Части самой Windows, выбирать которые бессмысленно.
 const SYSTEM: [&str; 9] = [
     "kr4v3r.exe", "kr4v3r-service.exe", "explorer.exe", "applicationframehost.exe", "textinputhost.exe",
     "systemsettings.exe", "cmd.exe", "control.exe", "mmc.exe",

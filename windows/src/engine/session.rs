@@ -1,4 +1,4 @@
-//! Один сеанс VPN: движок MASQUE, умный DNS, проверка связи и исключения.
+//! Один сеанс VPN: движок MASQUE, умный DNS, проверка связи и обход для невыбранных программ.
 
 use std::net::{IpAddr, Ipv4Addr};
 use std::sync::{Arc, Mutex};
@@ -142,7 +142,7 @@ impl Session {
     }
 }
 
-/// Пока туннеля нет, пакеты в VPN девать некуда, но исключённым программам он и не нужен.
+/// Пока туннеля нет, пакеты в VPN девать некуда, но остальным программам он и не нужен.
 async fn discard(from_tun: &mut mpsc::Receiver<BytesMut>, bypass: &Arc<Bypass>) {
     while let Some(packet) = from_tun.recv().await {
         if packet::dst_ip(&packet).is_some_and(|ip| !is_local(ip) && ip != VIRTUAL_DNS_V4 && ip != VIRTUAL_DNS_V6) {

@@ -74,7 +74,7 @@
 <nav aria-label="Разделы">
   <div class="logo"><b>KR4V3R</b><i>VPN</i></div>
   <button data-page="home"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>Главная</button>
-  <button data-page="apps"><svg viewBox="0 0 24 24"><path d="M4 12h6l4-6h6M10 12l4 6h6M17 3l3 3-3 3M17 15l3 3-3 3"/></svg>Исключения</button>
+  <button data-page="apps"><svg viewBox="0 0 24 24"><path d="M4 12h6l4-6h6M10 12l4 6h6M17 3l3 3-3 3M17 15l3 3-3 3"/></svg>Через VPN</button>
   <button data-page="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Настройки<span class="dot" id="updateDot" hidden></span></button>
   <button data-page="logs"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h8"/></svg>Журнал</button>
   <div class="version" id="version"></div>
@@ -95,11 +95,11 @@
   </section>
 
   <section id="apps" hidden>
-    <h1>Исключения</h1>
-    <p class="lead">Эти программы выходят в интернет напрямую, мимо VPN. Изменения действуют сразу, переподключаться не нужно.</p>
-    <div class="card"><div class="row"><div class="text">Исключения включены<small>Если выключить, через VPN пойдёт всё, а список сохранится</small></div><button class="switch" role="switch" data-set="exclusions_enabled" aria-label="Исключения включены"></button></div></div>
+    <h1>Программы через VPN</h1>
+    <p class="lead">VPN работает только для программ из этого списка, остальные выходят в интернет напрямую. Изменения действуют сразу.</p>
+    <div class="card"><div class="row"><div class="text">Только выбранные программы<small>Если выключить, через VPN пойдёт всё, а список сохранится</small></div><button class="switch" role="switch" data-set="only_selected" aria-label="Только выбранные программы"></button></div></div>
     <div class="bar"><button class="btn main" id="addApp"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить программу</button></div>
-    <div class="card" id="excluded"></div>
+    <div class="card" id="chosen"></div>
   </section>
 
   <section id="picker" hidden>
@@ -191,6 +191,11 @@ function duration(ms) {
   const s = Math.max(0, Math.floor(ms / 1000)), two = n => String(n).padStart(2, '0');
   return `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
 }
+// Чтобы не гадать, почему у браузера прежний адрес.
+function scope() {
+  const n = settings && settings.only_selected ? settings.programs.length : 0;
+  return n ? ` · программ через VPN: ${n}` : '';
+}
 function showStatus(s) {
   const wasDown = !status; status = s;
   $('startService').hidden = !!s; $('power').disabled = !s;
@@ -205,7 +210,7 @@ function showStatus(s) {
   document.body.dataset.state = state; $('state').textContent = title;
   const error = phase === 'connecting' && s.error;
   $('hint').textContent = error ? 'Не получается подключиться, пробую ещё раз. Подробности в журнале'
-    : phase === 'on' && s.since_ms ? duration(Date.now() - s.since_ms) : hint;
+    : phase === 'on' && s.since_ms ? duration(Date.now() - s.since_ms) + scope() : hint;
   $('hint').className = error ? 'error' : '';
   $('power').setAttribute('aria-label', s.wanted ? 'Выключить VPN' : 'Включить VPN');
   const live = s.phase !== 'off';
@@ -230,7 +235,7 @@ function showSettings() {
     c.matches('select') ? c.value = value : c.setAttribute('aria-checked', value);
   }
   $('presetRow').hidden = settings.dns_mode === 'standard';
-  showExcluded(); if (page === 'picker') showFound();
+  showChosen(); if (page === 'picker') showFound();
 }
 async function change(patch) {
   if (!settings) return toast('Служба KR4V3R не запущена');
@@ -248,7 +253,7 @@ $('autostart').onclick = async () => {
 $('resetKey').onclick = () => run(call('reset_identity').then(() => toast('При подключении будет получен новый ключ')));
 for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => run(call('open', { what: b.dataset.open }));
 
-// Исключения
+// Через VPN
 const fileOf = path => path.split(/[\\/]/).pop().toLowerCase();
 function appRow(app, action) {
   const src = app.icon || icons[fileOf(app.path)];
@@ -258,26 +263,26 @@ function appRow(app, action) {
   return el('div', { className: 'row' }, ...parts, action);
 }
 async function loadIcons() {
-  const paths = settings.exclusions.map(e => e.path).filter(p => !icons[fileOf(p)]);
+  const paths = settings.programs.map(e => e.path).filter(p => !icons[fileOf(p)]);
   if (!paths.length) return;
-  try { Object.assign(icons, await call('icons', { paths })); showExcluded(); } catch {}
+  try { Object.assign(icons, await call('icons', { paths })); showChosen(); } catch {}
 }
-function showExcluded() {
-  $('excluded').replaceChildren(...(settings.exclusions.length ? settings.exclusions.map(app => {
+function showChosen() {
+  $('chosen').replaceChildren(...(settings.programs.length ? settings.programs.map(app => {
     const remove = el('button', { className: 'icon', title: 'Убрать', ariaLabel: 'Убрать ' + app.name, innerHTML: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>' });
-    remove.onclick = () => change({ exclusions: settings.exclusions.filter(e => e !== app) });
+    remove.onclick = () => change({ programs: settings.programs.filter(e => e !== app) });
     return appRow(app, remove);
-  }) : [el('div', { className: 'empty', textContent: 'Список пуст: через VPN идут все программы' })]));
+  }) : [el('div', { className: 'empty', textContent: 'Список пуст, поэтому через VPN идут все программы' })]));
 }
 function add(app) {
   if (app.icon) icons[fileOf(app.path)] = app.icon;
-  if (settings.exclusions.some(e => fileOf(e.path) === fileOf(app.path))) return;
-  return change({ exclusions: [...settings.exclusions, { name: app.name, path: app.path }] });
+  if (settings.programs.some(e => fileOf(e.path) === fileOf(app.path))) return;
+  return change({ programs: [...settings.programs, { name: app.name, path: app.path }] });
 }
 function showFound() {
   if (!apps) return $('found').replaceChildren(el('div', { className: 'empty', textContent: 'Ищу программы…' }));
   const query = $('search').value.trim().toLowerCase();
-  const added = new Set(settings.exclusions.map(e => fileOf(e.path)));
+  const added = new Set(settings.programs.map(e => fileOf(e.path)));
   const list = apps.filter(a => (a.name + ' ' + fileOf(a.path)).toLowerCase().includes(query));
   $('found').replaceChildren(...(list.length ? list.map(app => {
     const has = added.has(fileOf(app.path));

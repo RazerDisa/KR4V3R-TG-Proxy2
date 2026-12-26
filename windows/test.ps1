@@ -1,9 +1,9 @@
-﻿# Проверка на настоящей Windows: VPN работает, исключения идут мимо, сбой не оставляет без интернета.
+﻿# Проверка на настоящей Windows: VPN работает, выбор программ действует, сбой не оставляет без интернета.
 $ErrorActionPreference = 'Stop'
 $dir = "$env:ProgramFiles\KR4V3R"
 $svc = "$dir\kr4v3r-service.exe"
 $curl = "$env:SystemRoot\System32\curl.exe"
-$direct = "$env:RUNNER_TEMP\curl-direct.exe"
+$chosen = "$env:RUNNER_TEMP\curl-vpn.exe"
 $script:failed = @()
 
 function Ask($what) { (& $svc ask $what) | ConvertFrom-Json }
@@ -55,7 +55,7 @@ try {
   Check 'вторая копия не запускается' (@(Get-Process KR4V3R -ErrorAction SilentlyContinue).Count -eq 1)
   $rights = (icacls "$env:ProgramData\KR4V3R") -join ' '
   Check 'папка с ключом закрыта от обычных пользователей' ($rights -notmatch 'Users|Everyone')
-  Copy-Item $curl $direct -Force
+  Copy-Item $curl $chosen -Force
   $before = Trace $curl
   Check 'интернет без VPN' ($before.warp -eq 'off')
 
@@ -75,37 +75,48 @@ try {
 
   Start-Sleep 3; $lit = Shot '2-on'
   Check 'окно нарисовано, затмение загорается' ($dark -gt 0 -and $lit -gt $dark + 2) "$dark -> $lit"
+  # Выбираем одну программу: VPN остаётся только у неё.
   $settings = (Ask get_settings).settings
-  $settings.exclusions = @(@{ name = 'curl'; path = $direct })
+  $settings.programs = @(@{ name = 'curl'; path = $chosen })
   Send @{ cmd = 'set_settings'; settings = $settings } | Out-Null
-  $t = Trace $direct
-  Check 'исключённая программа идёт мимо VPN' ($t.warp -eq 'off' -and $t.ip -eq $before.ip) "warp=$($t.warp)"
+  $t = Trace $chosen
+  Check 'выбранная программа идёт через VPN' ($t.warp -eq 'on') "warp=$($t.warp)"
   $t = Trace $curl
-  Check 'остальные остались в VPN' ($t.warp -eq 'on')
-  $speed = & $direct -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
-  Check 'большая загрузка мимо VPN' ($speed -like '50000000 *') $speed
+  Check 'остальные идут напрямую' ($t.warp -eq 'off' -and $t.ip -eq $before.ip) "warp=$($t.warp)"
+  $speed = & $chosen -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
+  Check 'большая загрузка выбранной программы' ($speed -like '50000000 *') $speed
+  $speed = & $curl -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
+  Check 'большая загрузка напрямую' ($speed -like '50000000 *') $speed
   # Сервер Google отвечает адресом, с которого пришёл запрос UDP.
-  $lookup = "$env:RUNNER_TEMP\nslookup-direct.exe"
+  $lookup = "$env:RUNNER_TEMP\nslookup-vpn.exe"
   Copy-Item "$env:SystemRoot\System32\nslookup.exe" $lookup -Force
-  $settings.exclusions = @(@{ name = 'curl'; path = $direct }, @{ name = 'nslookup'; path = $lookup })
+  $settings.programs = @(@{ name = 'curl'; path = $chosen }, @{ name = 'nslookup'; path = $lookup })
   Send @{ cmd = 'set_settings'; settings = $settings } | Out-Null
-  $seen = (& $lookup -type=txt o-o.myaddr.l.google.com 216.239.32.10 2>$null) -join ' '
-  Check 'UDP исключённой программы идёт мимо VPN' ($seen -match [regex]::Escape($before.ip))
+  $ask = '-type=txt', 'o-o.myaddr.l.google.com', '216.239.32.10'
+  $seen = (& nslookup.exe @ask 2>$null) -join ' '
+  Check 'UDP остальных программ идёт напрямую' ($seen -match [regex]::Escape($before.ip))
+  $seen = (& $lookup @ask 2>$null) -join ' '
+  Check 'UDP выбранной программы не выдаёт адрес' ($seen -and $seen -notmatch [regex]::Escape($before.ip))
+  $settings.only_selected = $false
+  Send @{ cmd = 'set_settings'; settings = $settings } | Out-Null
+  Check 'переключатель возвращает VPN всем' ((Trace $curl).warp -eq 'on')
+  $settings.only_selected = $true
+  Send @{ cmd = 'set_settings'; settings = $settings } | Out-Null
 
   Stop-Process -Name kr4v3r-service -Force
   Start-Sleep -Milliseconds 700
   $t = Trace $curl
   Check 'после сбоя службы интернет есть' ([bool]$t.ip) "warp=$($t.warp)"
   $s = Wait-On 60
-  Check 'служба поднялась и вернула VPN' ($s.phase -eq 'on') $s.phase
+  Check 'служба поднялась и вернула VPN' ($s.phase -eq 'on' -and (Trace $chosen).warp -eq 'on') $s.phase
 
   # Обновление поверх включённого VPN
   Check 'установка поверх' ((Run-Setup $setup) -eq 0)
-  $kept = (Ask get_settings).settings.exclusions
+  $kept = (Ask get_settings).settings.programs
   Check 'настройки сохранились' (@($kept).Count -eq 2)
   Ask connect | Out-Null
   $s = Wait-On 60
-  Check 'VPN работает после обновления' ($s.phase -eq 'on') $s.phase
+  Check 'VPN работает после обновления' ($s.phase -eq 'on' -and (Trace $chosen).warp -eq 'on') $s.phase
 
   Ask disconnect | Out-Null
   Start-Sleep 4

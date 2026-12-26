@@ -17,14 +17,14 @@ use crate::settings::file_name;
 
 #[derive(Default)]
 pub struct Owner {
-    excluded: RwLock<HashSet<String>>,
+    selected: RwLock<HashSet<String>>,
     /// Номера процессов Windows использует повторно, поэтому помним недолго.
     names: Mutex<HashMap<u32, (String, Instant)>>,
 }
 
 impl Owner {
     pub fn set(&self, files: HashSet<String>) {
-        *self.excluded.write().unwrap() = files;
+        *self.selected.write().unwrap() = files;
     }
 
     fn name(&self, pid: u32) -> String {
@@ -39,14 +39,15 @@ impl Owner {
 }
 
 impl FlowOwner for Owner {
-    fn any(&self) -> bool {
-        !self.excluded.read().unwrap().is_empty()
+    fn splits(&self) -> bool {
+        !self.selected.read().unwrap().is_empty()
     }
 
-    fn is_excluded(&self, flow: &Flow) -> bool {
+    fn is_direct(&self, flow: &Flow) -> bool {
+        // Хозяин неизвестен — лучше в VPN, чем выдать настоящий адрес выбранной программы.
         let Some(pid) = owner_pid(flow) else { return false };
         let name = self.name(pid);
-        !name.is_empty() && self.excluded.read().unwrap().contains(&name)
+        !name.is_empty() && !self.selected.read().unwrap().contains(&name)
     }
 }
 

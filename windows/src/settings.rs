@@ -14,12 +14,13 @@ pub struct Settings {
     /// full_custom | smart_ai | standard
     pub dns_mode: String,
     pub dns_preset: String,
-    pub exclusions_enabled: bool,
-    pub exclusions: Vec<Exclusion>,
+    /// Через VPN идут только `programs`. Пустой список означает «все программы».
+    pub only_selected: bool,
+    pub programs: Vec<Program>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Exclusion {
+pub struct Program {
     pub name: String,
     /// Полный путь — для показа; сравнивается имя файла, чтобы обновление программы ничего не ломало.
     pub path: String,
@@ -32,8 +33,8 @@ impl Default for Settings {
             transport: "auto".into(),
             dns_mode: "full_custom".into(),
             dns_preset: "auto".into(),
-            exclusions_enabled: true,
-            exclusions: Vec::new(),
+            only_selected: true,
+            programs: Vec::new(),
         }
     }
 }
@@ -57,22 +58,23 @@ impl Settings {
             &["auto", "webshift", "malw", "dns_ai", "magicdns", "astracat", "nullsproxy"],
         );
         let mut seen = std::collections::HashSet::new();
-        self.exclusions.retain(|e| {
+        self.programs.retain(|e| {
             let file = file_name(&e.path);
             file.ends_with(".exe") && file.len() > 4 && e.path.len() < 1024 && e.name.len() < 256 && seen.insert(file)
         });
-        self.exclusions.truncate(256);
+        self.programs.truncate(256);
         self
     }
 
-    pub fn excluded_files(&self) -> std::collections::HashSet<String> {
-        if !self.exclusions_enabled {
+    /// Имена файлов, которым нужен VPN. Пусто — он нужен всем.
+    pub fn selected_files(&self) -> std::collections::HashSet<String> {
+        if !self.only_selected {
             return Default::default();
         }
-        self.exclusions.iter().map(|e| file_name(&e.path)).collect()
+        self.programs.iter().map(|e| file_name(&e.path)).collect()
     }
 
-    /// Нужно ли из-за изменения переподключать VPN. Исключения применяются на ходу.
+    /// Нужно ли из-за изменения переподключать VPN. Список программ применяется на ходу.
     pub fn needs_reconnect(&self, new: &Self) -> bool {
         self.transport != new.transport || self.dns_mode != new.dns_mode || self.dns_preset != new.dns_preset
     }
@@ -95,17 +97,17 @@ mod tests {
 
     #[test]
     fn bad_values_are_replaced_and_duplicates_dropped() {
-        let e = |path: &str| Exclusion { name: "x".into(), path: path.into() };
+        let e = |path: &str| Program { name: "x".into(), path: path.into() };
         let s = Settings {
             transport: "telepathy".into(),
-            exclusions: vec![e(r"C:\A\Discord.exe"), e(r"D:\b\DISCORD.EXE"), e(r"C:\x.txt"), e(".exe")],
+            programs: vec![e(r"C:\A\Discord.exe"), e(r"D:\b\DISCORD.EXE"), e(r"C:\x.txt"), e(".exe")],
             ..Default::default()
         }
         .sanitized();
         assert_eq!(s.transport, "auto");
-        assert_eq!(s.exclusions.len(), 1);
-        assert!(s.excluded_files().contains("discord.exe"));
-        assert!(Settings { exclusions_enabled: false, ..s }.excluded_files().is_empty());
+        assert_eq!(s.programs.len(), 1);
+        assert!(s.selected_files().contains("discord.exe"));
+        assert!(Settings { only_selected: false, ..s }.selected_files().is_empty());
     }
 
     #[test]
@@ -131,7 +133,7 @@ mod tests {
     #[test]
     fn only_connection_settings_cause_a_reconnect() {
         let a = Settings::default();
-        let b = Settings { autoconnect: true, exclusions_enabled: false, ..a.clone() };
+        let b = Settings { autoconnect: true, only_selected: false, ..a.clone() };
         assert!(!a.needs_reconnect(&b));
         assert!(a.needs_reconnect(&Settings { transport: "http2".into(), ..a.clone() }));
     }
