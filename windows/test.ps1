@@ -28,6 +28,13 @@ function Shot($name) {
   $image = New-Object System.Drawing.Bitmap $b.Width, $b.Height
   [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
   $image.Save("$PSScriptRoot\dist\$name.png")
+  # Доля ярко-красных точек: по ней видно, что окно нарисовалось и затмение горит.
+  $red = 0; $all = 0
+  for ($x = 0; $x -lt $b.Width; $x += 4) { for ($y = 0; $y -lt $b.Height; $y += 4) {
+    $p = $image.GetPixel($x, $y); $all++
+    if ($p.R -gt 170 -and $p.G -lt 90 -and $p.B -lt 90) { $red++ }
+  } }
+  [math]::Round(1000 * $red / $all, 2)
 }
 function Run-Setup($file) {
   $p = Start-Process $file /S -PassThru
@@ -43,7 +50,7 @@ try {
   $app = Get-Process KR4V3R -ErrorAction SilentlyContinue
   Check 'окно открылось после тихой установки' ([bool]$app)
   if (-not $app) { Start-Process "$dir\KR4V3R.exe"; Start-Sleep 10 }
-  Shot '1-start'
+  $dark = Shot '1-start'
   Start-Process "$dir\KR4V3R.exe"; Start-Sleep 3
   Check 'вторая копия не запускается' (@(Get-Process KR4V3R -ErrorAction SilentlyContinue).Count -eq 1)
   $rights = (icacls "$env:ProgramData\KR4V3R") -join ' '
@@ -58,14 +65,16 @@ try {
   $t = Trace $curl
   Check 'трафик идёт через WARP' ($t.warp -eq 'on')
   Check 'адрес сменился' ($t.ip -and $t.ip -ne $before.ip)
-  $t = Trace $curl '-6'
-  Check 'IPv6 через WARP' ($t.warp -eq 'on')
+  # Умный DNS намеренно отдаёт сайты только по IPv4, поэтому IPv6 проверяется по адресу.
+  $v6 = (& $curl -s -m 15 'https://[2606:4700:4700::1111]/cdn-cgi/trace') -join ' '
+  Check 'IPv6 через WARP' ($v6 -match 'warp=on')
   $dns = Resolve-DnsName example.com -Type A -DnsOnly -ErrorAction SilentlyContinue
   Check 'имена сайтов находятся' ([bool]$dns)
   $speed = & $curl -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
   Check 'большая загрузка через VPN' ($speed -like '50000000 *') $speed
 
-  Start-Sleep 2; Shot '2-on'
+  Start-Sleep 3; $lit = Shot '2-on'
+  Check 'окно нарисовано, затмение загорается' ($dark -gt 0 -and $lit -gt $dark + 2) "$dark -> $lit"
   $settings = (Ask get_settings).settings
   $settings.exclusions = @(@{ name = 'curl'; path = $direct })
   Send @{ cmd = 'set_settings'; settings = $settings } | Out-Null
@@ -75,8 +84,13 @@ try {
   Check 'остальные остались в VPN' ($t.warp -eq 'on')
   $speed = & $direct -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
   Check 'большая загрузка мимо VPN' ($speed -like '50000000 *') $speed
-  $h3 = & $direct --version | Select-String HTTP3
-  Write-Host "curl HTTP3: $([bool]$h3)"
+  # Сервер Google отвечает адресом, с которого пришёл запрос UDP.
+  $lookup = "$env:RUNNER_TEMP\nslookup-direct.exe"
+  Copy-Item "$env:SystemRoot\System32\nslookup.exe" $lookup -Force
+  $settings.exclusions = @(@{ name = 'curl'; path = $direct }, @{ name = 'nslookup'; path = $lookup })
+  Send @{ cmd = 'set_settings'; settings = $settings } | Out-Null
+  $seen = (& $lookup -type=txt o-o.myaddr.l.google.com 216.239.32.10 2>$null) -join ' '
+  Check 'UDP исключённой программы идёт мимо VPN' ($seen -match [regex]::Escape($before.ip))
 
   Stop-Process -Name kr4v3r-service -Force
   Start-Sleep -Milliseconds 700
@@ -88,7 +102,7 @@ try {
   # Обновление поверх включённого VPN
   Check 'установка поверх' ((Run-Setup $setup) -eq 0)
   $kept = (Ask get_settings).settings.exclusions
-  Check 'настройки сохранились' (@($kept).Count -eq 1)
+  Check 'настройки сохранились' (@($kept).Count -eq 2)
   Ask connect | Out-Null
   $s = Wait-On 60
   Check 'VPN работает после обновления' ($s.phase -eq 'on') $s.phase

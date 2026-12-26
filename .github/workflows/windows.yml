@@ -60,7 +60,10 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           Copy-Item target\release\KR4V3R.exe, target\release\kr4v3r-service.exe dist\
       - name: Tests
-        run: cargo test --release --locked
+        run: |
+          cargo test --release --locked
+          if ($LASTEXITCODE) { exit 1 }
+          cargo test --release --locked --test updater -- --ignored
       - name: Installer
         run: |
           curl.exe -sSfL -o dist\MicrosoftEdgeWebview2Setup.exe 'https://go.microsoft.com/fwlink/p/?LinkId=2124703'

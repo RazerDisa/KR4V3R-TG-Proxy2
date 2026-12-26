@@ -132,6 +132,7 @@ impl Controller {
             });
             let _ = std::fs::remove_file(&marker);
             tokio::select! {
+                biased;
                 _ = stop.cancelled() => return,
                 _ = wanted.wait_for(|w| *w) => {}
             }
