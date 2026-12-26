@@ -7,11 +7,11 @@ description = "KR4V3R VPN for Windows"
 
 [[bin]]
 name = "KR4V3R"
-path = "src/bin/app.rs"
+path = "programs/app.rs"
 
 [[bin]]
 name = "kr4v3r-service"
-path = "src/bin/service.rs"
+path = "programs/service.rs"
 
 [dependencies]
 async-trait = "0.1.89"
