@@ -5,12 +5,18 @@ on:
     branches: [windows]
     paths: ['windows/**', 'masquevpn/**', '.github/workflows/windows.yml']
   workflow_dispatch:
+  # Этой же сборкой пользуется выпуск релиза.
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: windows-${{ github.ref }}
+  group: windows-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
 
 defaults:
@@ -24,6 +30,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref || github.ref }}
       - uses: actions/cache@v4
         with:
           path: |
@@ -53,11 +61,28 @@ jobs:
           Copy-Item target\release\KR4V3R.exe, target\release\kr4v3r-service.exe dist\
       - name: Tests
         run: cargo test --release --locked
-      - name: Install
+      - name: Installer
         run: |
-          Copy-Item dist "$env:ProgramFiles\KR4V3R" -Recurse
-          & "$env:ProgramFiles\KR4V3R\kr4v3r-service.exe" install
+          curl.exe -sSfL -o dist\MicrosoftEdgeWebview2Setup.exe 'https://go.microsoft.com/fwlink/p/?LinkId=2124703'
+          $sign = Get-AuthenticodeSignature dist\MicrosoftEdgeWebview2Setup.exe
+          if ($sign.Status -ne 'Valid' -or $sign.SignerCertificate.Subject -notlike '*Microsoft Corporation*') { throw 'WebView2: подпись не Microsoft' }
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress | Select-Object -Last 3 }
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          & $nsis -V2 "-DVERSION=$version" installer\setup.nsi
           if ($LASTEXITCODE) { exit 1 }
-      - name: VPN
-        timeout-minutes: 8
+          Get-ChildItem dist | Format-Table Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KR4V3R-Windows
+          path: windows/dist/*-Setup.exe
+          compression-level: 0
+      - name: Installed program
+        timeout-minutes: 12
         run: ./test.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: windows/dist/*.png
+          if-no-files-found: ignore

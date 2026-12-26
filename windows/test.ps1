@@ -22,7 +22,32 @@ function Wait-On($seconds) {
   $s
 }
 
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+function Shot($name) {
+  $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+  $image = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+  [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
+  $image.Save("$PSScriptRoot\dist\$name.png")
+}
+function Run-Setup($file) {
+  $p = Start-Process $file /S -PassThru
+  if (-not $p.WaitForExit(120000)) { throw "$file завис" }
+  $p.ExitCode
+}
+$setup = (Get-ChildItem "$PSScriptRoot\dist\*-Setup.exe").FullName
+
 try {
+  Check 'установщик' ((Run-Setup $setup) -eq 0)
+  Check 'служба работает' ((Get-Service KR4V3RVPN).Status -eq 'Running')
+  Start-Sleep 12
+  $app = Get-Process KR4V3R -ErrorAction SilentlyContinue
+  Check 'окно открылось после тихой установки' ([bool]$app)
+  if (-not $app) { Start-Process "$dir\KR4V3R.exe"; Start-Sleep 10 }
+  Shot '1-start'
+  Start-Process "$dir\KR4V3R.exe"; Start-Sleep 3
+  Check 'вторая копия не запускается' (@(Get-Process KR4V3R -ErrorAction SilentlyContinue).Count -eq 1)
+  $rights = (icacls "$env:ProgramData\KR4V3R") -join ' '
+  Check 'папка с ключом закрыта от обычных пользователей' ($rights -notmatch 'Users|Everyone')
   Copy-Item $curl $direct -Force
   $before = Trace $curl
   Check 'интернет без VPN' ($before.warp -eq 'off')
@@ -40,6 +65,7 @@ try {
   $speed = & $curl -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
   Check 'большая загрузка через VPN' ($speed -like '50000000 *') $speed
 
+  Start-Sleep 2; Shot '2-on'
   $settings = (Ask get_settings).settings
   $settings.exclusions = @(@{ name = 'curl'; path = $direct })
   Send @{ cmd = 'set_settings'; settings = $settings } | Out-Null
@@ -59,12 +85,27 @@ try {
   $s = Wait-On 60
   Check 'служба поднялась и вернула VPN' ($s.phase -eq 'on') $s.phase
 
+  # Обновление поверх включённого VPN
+  Check 'установка поверх' ((Run-Setup $setup) -eq 0)
+  $kept = (Ask get_settings).settings.exclusions
+  Check 'настройки сохранились' (@($kept).Count -eq 1)
+  Ask connect | Out-Null
+  $s = Wait-On 60
+  Check 'VPN работает после обновления' ($s.phase -eq 'on') $s.phase
+
   Ask disconnect | Out-Null
   Start-Sleep 4
   $t = Trace $curl
   Check 'после отключения всё как было' ($t.warp -eq 'off' -and $t.ip -eq $before.ip)
   Check 'адаптер убран' (-not (Get-NetAdapter -Name KR4V3R -ErrorAction SilentlyContinue))
 } finally {
-  try { Ask disconnect | Out-Null; (Ask logs).lines } catch { Write-Host "служба не отвечает: $_" }
+  try { Ask disconnect | Out-Null } catch { Write-Host "служба не отвечает: $_" }
+  Get-Content "$env:ProgramData\KR4V3R\service.log" -ErrorAction SilentlyContinue
 }
+# Копия удалятора NSIS работает отдельно, поэтому ждём исчезновения папки.
+Start-Process "$dir\uninstall.exe" /S -Wait
+for ($i = 0; $i -lt 40 -and (Test-Path $dir); $i++) { Start-Sleep 1 }
+Check 'удаление убирает файлы' (-not (Test-Path $dir) -and -not (Test-Path "$env:ProgramData\KR4V3R"))
+Check 'удаление убирает службу' (-not (Get-Service KR4V3RVPN -ErrorAction SilentlyContinue))
+Check 'интернет после удаления' ([bool](Trace $curl).ip)
 if ($script:failed) { throw "Не прошло: $($script:failed -join '; ')" }

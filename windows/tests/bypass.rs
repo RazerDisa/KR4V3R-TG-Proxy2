@@ -91,7 +91,12 @@ impl Device for Wire {
 
 fn client(wire: &mut Wire, server: SocketAddr) -> (Interface, SocketSet<'static>, smoltcp::iface::SocketHandle) {
     let mut iface = Interface::new(Config::new(HardwareAddress::Ip), wire, Instant::now());
-    iface.update_ip_addrs(|a| a.push(IpCidr::new(CLIENT.parse::<IpAddr>().unwrap().into(), 32)).unwrap());
+    let v6: IpAddr = "2606:4700:110::2".parse().unwrap();
+    iface.update_ip_addrs(|a| {
+        a.push(IpCidr::new(CLIENT.parse::<IpAddr>().unwrap().into(), 32)).unwrap();
+        a.push(IpCidr::new(v6.into(), 128)).unwrap();
+    });
+    iface.routes_mut().add_default_ipv6_route("2606:4700:110::1".parse().unwrap()).unwrap();
     iface.routes_mut().add_default_ipv4_route("172.16.0.1".parse().unwrap()).unwrap();
     let mut sockets = SocketSet::new(vec![]);
     let buffer = || tcp::SocketBuffer::new(vec![0; 65_535]);
@@ -165,6 +170,35 @@ async fn refused_server_is_reported_to_the_program_at_once() {
     })
     .await
     .expect("connection is reset");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn ipv6_connections_are_relayed_too() {
+    let Ok(listener) = tokio::net::TcpListener::bind("[::1]:0").await else {
+        eprintln!("no IPv6 here, skipped");
+        return;
+    };
+    let server = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let (mut s, _) = listener.accept().await.unwrap();
+        s.write_all(b"hello").await.unwrap();
+    });
+    let (bypass, _, incoming) = setup(true);
+    let mut wire = Wire { incoming, bypass };
+    let (mut iface, mut sockets, handle) = client(&mut wire, server);
+    let got = tokio::time::timeout(Duration::from_secs(5), async {
+        loop {
+            iface.poll(Instant::now(), &mut wire, &mut sockets);
+            let s = sockets.get_mut::<tcp::Socket>(handle);
+            if s.can_recv() {
+                return s.recv(|b| (b.len(), b.to_vec())).unwrap();
+            }
+            tokio::time::sleep(Duration::from_millis(2)).await;
+        }
+    })
+    .await
+    .expect("answer arrives");
+    assert_eq!(got, b"hello");
 }
 
 fn udp(to: SocketAddr, payload: &[u8]) -> BytesMut {

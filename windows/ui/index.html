@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>KR4V3R</title>
+<style>
+  :root { --red:#ff2020; --line:#7a3034; --soft:#241113; --panel:#0c0809; --muted:#9a9aa6; --amber:#ffb703; color-scheme:dark }
+  * { box-sizing:border-box; margin:0 }
+  html,body { height:100%; overflow:hidden; background:#000; color:#fff; font:14px/1.45 "Segoe UI Variable Text","Segoe UI",sans-serif; user-select:none; cursor:default }
+  button,select,input { font:inherit; color:inherit }
+  button { cursor:pointer; background:none; border:0 }
+  :focus { outline:none } :focus-visible { outline:2px solid var(--red); outline-offset:2px }
+  [hidden] { display:none!important }
+  svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none }
+  body { display:grid; grid-template-columns:208px 1fr }
+
+  nav { display:flex; flex-direction:column; padding:22px 14px 16px; border-right:1px solid var(--soft) }
+  .logo { padding:0 10px 26px }
+  .logo b { display:block; font-weight:900; font-style:italic; font-size:27px; line-height:1; letter-spacing:-.3px }
+  .logo i { font-style:normal; color:var(--red); font-weight:700; font-size:10px; letter-spacing:5px }
+  nav button { display:flex; align-items:center; gap:12px; height:42px; padding:0 12px; border-radius:12px; color:var(--muted); text-align:left; margin-bottom:4px }
+  nav button:hover { color:#fff; background:#120b0c }
+  nav button[aria-current=page] { color:#fff; background:linear-gradient(100deg,#8d1014,#3a0a0c) }
+  .dot { margin-left:auto; width:8px; height:8px; border-radius:50%; background:var(--amber) }
+  .version { margin-top:auto; padding:0 12px; color:#777782; font-size:12px }
+
+  main { overflow:hidden; position:relative }
+  section { position:absolute; inset:0; overflow-y:auto; padding:28px 34px 34px; scrollbar-color:#3a1a1c transparent }
+  h1 { font-size:22px; font-weight:700; margin-bottom:4px }
+  .lead { color:var(--muted); max-width:60ch; margin-bottom:22px }
+
+  #home { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 34px 22px; overflow:hidden }
+  #power { position:relative; width:min(56vh,430px); aspect-ratio:1; flex:none }
+  #power img { width:100%; height:100%; display:block; filter:grayscale(.85) brightness(.42); transition:filter .7s; -webkit-user-drag:none }
+  #power:hover img { filter:grayscale(.4) brightness(.65) }
+  #power svg { position:absolute; left:51.5%; top:50.5%; width:17%; height:17%; transform:translate(-50%,-50%); stroke-width:2; color:#d9d9de }
+  #power:focus-visible { outline:none } #power:focus-visible svg { color:var(--red) }
+  body[data-state=busy] #power img { filter:brightness(.85); animation:breathe 1.8s ease-in-out infinite }
+  body[data-state=on] #power img { filter:none } body[data-state=on] #power svg { color:#fff }
+  body[data-state=bad] #power img { filter:brightness(.6) saturate(.7) }
+  @keyframes breathe { 50% { opacity:.45 } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important } }
+  #state { font-size:23px; font-weight:700; margin-top:2px }
+  #hint { color:var(--muted); min-height:22px; text-align:center; max-width:54ch }
+  #hint.error { color:var(--amber) }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); width:100%; max-width:620px; margin-top:20px; border:1px solid var(--soft); border-radius:16px; background:var(--panel) }
+  .stats div { padding:12px 8px; text-align:center } .stats div+div { border-left:1px solid var(--soft) }
+  .stats span { display:block; color:var(--muted); font-size:12px } .stats b { font-weight:600; font-size:16px; font-variant-numeric:tabular-nums }
+
+  .card { border:1px solid var(--soft); background:var(--panel); border-radius:16px; margin-bottom:16px; max-width:720px }
+  .row { display:flex; align-items:center; gap:14px; padding:13px 18px; min-height:58px } .row+.row { border-top:1px solid var(--soft) }
+  .row>.text { flex:1; min-width:0 } .row small { display:block; color:var(--muted); font-size:12.5px }
+  .path { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .row img, .noicon { width:32px; height:32px; flex:none } .noicon { border-radius:8px; border:1px solid var(--line) }
+  h2 { font-size:12px; font-weight:600; color:var(--muted); margin:22px 2px 8px }
+  .switch { width:44px; height:24px; border-radius:12px; background:#2b2325; position:relative; flex:none; transition:background .2s }
+  .switch::after { content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; border-radius:50%; background:#b7b7c0; transition:.2s }
+  .switch[aria-checked=true] { background:#c81418 } .switch[aria-checked=true]::after { left:23px; background:#fff }
+  select,input { background:#161011; border:1px solid var(--line); border-radius:10px; height:38px; padding:0 12px; min-width:230px }
+  option { background:#161011 }
+  .btn { height:38px; padding:0 16px; border-radius:10px; border:1px solid var(--line); display:inline-flex; align-items:center; gap:9px; white-space:nowrap }
+  .btn:hover { background:#1a0d0e } .btn:disabled { opacity:.45; cursor:default }
+  .btn.main { background:linear-gradient(#d3161a,#96090d); border-color:#d3161a; font-weight:600 } .btn.main:hover { filter:brightness(1.12) }
+  .icon { width:36px; height:36px; border-radius:10px; display:grid; place-items:center; color:var(--muted); flex:none } .icon:hover { color:#fff; background:#1f1113 }
+  .bar { display:flex; gap:10px; margin-bottom:16px; max-width:720px } .bar input { flex:1; min-width:0 }
+  .empty { padding:30px 18px; text-align:center; color:var(--muted) }
+  .badge { font-size:11.5px; color:#ff8a8a; border:1px solid var(--line); border-radius:20px; padding:1px 9px }
+  #log { font:12px/1.6 Consolas,monospace; color:#c4c4cc; white-space:pre-wrap; word-break:break-word; user-select:text; cursor:text; padding:14px 18px; max-width:none; min-height:200px }
+  .progress { height:4px; border-radius:2px; background:#2b2325; overflow:hidden; margin-top:8px } .progress i { display:block; height:100%; width:0; background:var(--red) }
+  #toast { position:fixed; bottom:20px; left:calc(50% + 104px); transform:translate(-50%,80px); background:#1d1213; border:1px solid var(--line); border-radius:12px; padding:10px 18px; transition:transform .25s; max-width:70vw; visibility:hidden }
+  #toast.show { transform:translate(-50%,0); visibility:visible }
+</style>
+
+<nav aria-label="Разделы">
+  <div class="logo"><b>KR4V3R</b><i>VPN</i></div>
+  <button data-page="home"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>Главная</button>
+  <button data-page="apps"><svg viewBox="0 0 24 24"><path d="M4 12h6l4-6h6M10 12l4 6h6M17 3l3 3-3 3M17 15l3 3-3 3"/></svg>Исключения</button>
+  <button data-page="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Настройки<span class="dot" id="updateDot" hidden></span></button>
+  <button data-page="logs"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h8"/></svg>Журнал</button>
+  <div class="version" id="version"></div>
+</nav>
+
+<main>
+  <section id="home">
+    <button id="power" aria-label="Включить VPN"><img src="eclipse.webp" alt="" draggable="false"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg></button>
+    <div id="state" role="status">Загрузка…</div>
+    <div id="hint"></div>
+    <button class="btn main" id="startService" hidden style="margin-top:12px">Запустить службу</button>
+    <div class="stats">
+      <div><span>Получено</span><b id="rx">—</b></div>
+      <div><span>Отправлено</span><b id="tx">—</b></div>
+      <div><span>Отклик</span><b id="rtt">—</b></div>
+      <div><span>Протокол</span><b id="proto">—</b></div>
+    </div>
+  </section>
+
+  <section id="apps" hidden>
+    <h1>Исключения</h1>
+    <p class="lead">Эти программы выходят в интернет напрямую, мимо VPN. Изменения действуют сразу, переподключаться не нужно.</p>
+    <div class="card"><div class="row"><div class="text">Исключения включены<small>Если выключить, через VPN пойдёт всё, а список сохранится</small></div><button class="switch" role="switch" data-set="exclusions_enabled" aria-label="Исключения включены"></button></div></div>
+    <div class="bar"><button class="btn main" id="addApp"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить программу</button></div>
+    <div class="card" id="excluded"></div>
+  </section>
+
+  <section id="picker" hidden>
+    <h1>Добавить программу</h1>
+    <p class="lead">Сначала показаны запущенные программы. Если нужной нет, укажите её файл .exe.</p>
+    <div class="bar"><input id="search" type="search" placeholder="Поиск" aria-label="Поиск программы"><button class="btn" id="browse">Выбрать файл .exe</button><button class="btn" id="pickerDone">Готово</button></div>
+    <div class="card" id="found"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <h1>Настройки</h1>
+    <h2>Запуск</h2>
+    <div class="card">
+      <div class="row"><div class="text">Запускать программу вместе с Windows<small>Откроется свёрнутой, значок появится возле часов</small></div><button class="switch" role="switch" id="autostart" aria-label="Запускать программу вместе с Windows"></button></div>
+      <div class="row"><div class="text">Включать VPN при старте компьютера<small>Ещё до входа в Windows</small></div><button class="switch" role="switch" data-set="autoconnect" aria-label="Включать VPN при старте компьютера"></button></div>
+    </div>
+    <h2>Подключение</h2>
+    <div class="card">
+      <div class="row"><div class="text">Протокол<small>Если VPN не подключается, попробуйте HTTP/2</small></div><select data-set="transport" aria-label="Протокол"><option value="auto">Автоматически</option><option value="http3">HTTP/3, быстрее</option><option value="http2">HTTP/2, обходит блокировку UDP</option></select></div>
+      <div class="row"><div class="text">DNS<small>Умный DNS открывает сайты, закрытые по стране</small></div><select data-set="dns_mode" aria-label="DNS"><option value="full_custom">Умный для всех сайтов</option><option value="smart_ai">Умный только для закрытых</option><option value="standard">Обычный, Cloudflare</option></select></div>
+      <div class="row" id="presetRow"><div class="text">Сервер умного DNS</div><select data-set="dns_preset" aria-label="Сервер умного DNS"><option value="auto">Самый быстрый</option><option value="webshift">WebShift</option><option value="malw">Malw.link</option><option value="dns_ai">DNS-AI</option><option value="magicdns">MagicDNS</option><option value="astracat">AstraCat</option><option value="nullsproxy">NullsProxy</option></select></div>
+      <div class="row"><div class="text">Ключ Cloudflare WARP<small>Новый ключ помогает, если сервер перестал отвечать</small></div><button class="btn" id="resetKey">Получить новый</button></div>
+    </div>
+    <h2>Программа</h2>
+    <div class="card">
+      <div class="row"><div class="text"><span id="updateTitle">Обновления</span><small id="updateText">Проверка при запуске и раз в сутки</small><div class="progress" id="progress" hidden><i></i></div></div><button class="btn" id="update">Проверить</button></div>
+      <div class="row"><div class="text">Исходный код и лицензия<small>GPL-3.0</small></div><button class="btn" data-open="source">Открыть на GitHub</button></div>
+    </div>
+  </section>
+
+  <section id="logs" hidden>
+    <h1>Журнал</h1>
+    <p class="lead">Пригодится, если что-то не работает. Адресов сайтов и ключей здесь нет.</p>
+    <div class="bar"><button class="btn" id="copyLog">Скопировать</button></div>
+    <div class="card" id="log" tabindex="0"></div>
+  </section>
+</main>
+<div id="toast" role="alert"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let settings = null, status = null, apps = null, icons = {}, update = null, updating = false, page = 'home';
+
+// Связь с программой: call() ждёт ответ, kr.push() — сообщения без запроса.
+const waiting = new Map(); let lastId = 0;
+function call(cmd, data = {}) {
+  return new Promise((ok, fail) => {
+    waiting.set(++lastId, { ok, fail });
+    window.ipc.postMessage(JSON.stringify({ id: lastId, cmd, ...data }));
+  });
+}
+window.kr = {
+  reply(id, error, value) { const w = waiting.get(id); waiting.delete(id); if (w) error ? w.fail(error) : w.ok(value); },
+  push(kind, value) { ({ status: showStatus, update: showUpdate, progress: showProgress })[kind](value); },
+};
+let toastTimer;
+function toast(text) {
+  $('toast').textContent = text; $('toast').classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 4000);
+}
+const run = promise => promise.catch(e => toast(String(e)));
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props); node.append(...children); return node;
+}
+function go(name) {
+  page = name;
+  for (const s of document.querySelectorAll('section')) s.hidden = s.id !== name;
+  for (const b of document.querySelectorAll('nav button')) b.toggleAttribute('aria-current', false);
+  document.querySelector(`nav [data-page=${name === 'picker' ? 'apps' : name}]`).setAttribute('aria-current', 'page');
+  if (name === 'logs') loadLogs();
+}
+
+// Главная
+const PHASES = {
+  off: ['off', 'VPN выключен', 'Нажмите на затмение, чтобы включить'],
+  connecting: ['busy', 'Подключение…', 'Ищу рабочий сервер'],
+  checking: ['busy', 'Проверка связи…', 'Сервер ответил, проверяю выход в интернет'],
+  on: ['on', 'VPN включён', ''],
+  no_network: ['bad', 'Нет интернета', 'Компьютер не подключён к сети. VPN включится сам, когда она появится'],
+  broken: ['bad', 'Связь пропала', 'Данные не проходят, переподключаюсь'],
+};
+function size(n) {
+  const units = ['Б', 'КБ', 'МБ', 'ГБ', 'ТБ']; let i = 0;
+  while (n >= 1000 && i < 4) { n /= 1024; i++; }
+  return (i && n < 100 ? n.toFixed(1).replace('.', ',') : Math.round(n)) + ' ' + units[i];
+}
+function duration(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000)), two = n => String(n).padStart(2, '0');
+  return `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+}
+function showStatus(s) {
+  const wasDown = !status; status = s;
+  $('startService').hidden = !!s; $('power').disabled = !s;
+  if (!s) {
+    document.body.dataset.state = 'bad'; $('state').textContent = 'Служба KR4V3R не запущена';
+    $('hint').textContent = 'Без неё VPN не включить'; $('hint').className = '';
+    for (const id of ['rx', 'tx', 'rtt', 'proto']) $(id).textContent = '—';
+    return;
+  }
+  const phase = s.wanted && s.phase === 'off' ? 'connecting' : s.phase;
+  const [state, title, hint] = PHASES[phase];
+  document.body.dataset.state = state; $('state').textContent = title;
+  const error = phase === 'connecting' && s.error;
+  $('hint').textContent = error ? 'Не получается подключиться, пробую ещё раз. Подробности в журнале'
+    : phase === 'on' && s.since_ms ? duration(Date.now() - s.since_ms) : hint;
+  $('hint').className = error ? 'error' : '';
+  $('power').setAttribute('aria-label', s.wanted ? 'Выключить VPN' : 'Включить VPN');
+  const live = s.phase !== 'off';
+  $('rx').textContent = live ? size(s.rx) : '—'; $('tx').textContent = live ? size(s.tx) : '—';
+  $('rtt').textContent = live && s.rtt_ms ? s.rtt_ms + ' мс' : '—';
+  $('proto').textContent = live && s.phase === 'on' ? { http3: 'HTTP/3', http2: 'HTTP/2' }[s.transport] || '—' : '—';
+  if (wasDown) loadSettings();
+}
+$('power').onclick = () => {
+  if (!status) return;
+  const on = !status.wanted;
+  showStatus({ ...status, wanted: on, phase: on ? 'connecting' : 'off', error: null });
+  run(call(on ? 'connect' : 'disconnect'));
+};
+$('startService').onclick = () => run(call('start_service'));
+
+// Настройки
+async function loadSettings() { try { settings = await call('get_settings'); showSettings(); loadIcons(); } catch {} }
+function showSettings() {
+  for (const c of document.querySelectorAll('[data-set]')) {
+    const value = settings[c.dataset.set];
+    c.matches('select') ? c.value = value : c.setAttribute('aria-checked', value);
+  }
+  $('presetRow').hidden = settings.dns_mode === 'standard';
+  showExcluded(); if (page === 'picker') showFound();
+}
+async function change(patch) {
+  if (!settings) return toast('Служба KR4V3R не запущена');
+  try { settings = await call('set_settings', { settings: { ...settings, ...patch } }); }
+  catch (e) { toast('Не удалось сохранить: ' + e); }
+  showSettings();
+}
+for (const c of document.querySelectorAll('[data-set]'))
+  c.matches('select') ? c.onchange = () => change({ [c.dataset.set]: c.value })
+    : c.onclick = () => settings && change({ [c.dataset.set]: !settings[c.dataset.set] });
+$('autostart').onclick = async () => {
+  const on = $('autostart').getAttribute('aria-checked') !== 'true';
+  try { await call('set_autostart', { on }); $('autostart').setAttribute('aria-checked', on); } catch (e) { toast(e); }
+};
+$('resetKey').onclick = () => run(call('reset_identity').then(() => toast('При подключении будет получен новый ключ')));
+for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => run(call('open', { what: b.dataset.open }));
+
+// Исключения
+const fileOf = path => path.split(/[\\/]/).pop().toLowerCase();
+function appRow(app, action) {
+  const src = app.icon || icons[fileOf(app.path)];
+  const text = el('div', { className: 'text' }, app.name, el('small', { className: 'path', textContent: app.path, title: app.path }));
+  const parts = [src ? el('img', { src, alt: '' }) : el('div', { className: 'noicon' }), text];
+  if (app.running) parts.push(el('span', { className: 'badge', textContent: 'запущена' }));
+  return el('div', { className: 'row' }, ...parts, action);
+}
+async function loadIcons() {
+  const paths = settings.exclusions.map(e => e.path).filter(p => !icons[fileOf(p)]);
+  if (!paths.length) return;
+  try { Object.assign(icons, await call('icons', { paths })); showExcluded(); } catch {}
+}
+function showExcluded() {
+  $('excluded').replaceChildren(...(settings.exclusions.length ? settings.exclusions.map(app => {
+    const remove = el('button', { className: 'icon', title: 'Убрать', ariaLabel: 'Убрать ' + app.name, innerHTML: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>' });
+    remove.onclick = () => change({ exclusions: settings.exclusions.filter(e => e !== app) });
+    return appRow(app, remove);
+  }) : [el('div', { className: 'empty', textContent: 'Список пуст: через VPN идут все программы' })]));
+}
+function add(app) {
+  if (app.icon) icons[fileOf(app.path)] = app.icon;
+  if (settings.exclusions.some(e => fileOf(e.path) === fileOf(app.path))) return;
+  return change({ exclusions: [...settings.exclusions, { name: app.name, path: app.path }] });
+}
+function showFound() {
+  if (!apps) return $('found').replaceChildren(el('div', { className: 'empty', textContent: 'Ищу программы…' }));
+  const query = $('search').value.trim().toLowerCase();
+  const added = new Set(settings.exclusions.map(e => fileOf(e.path)));
+  const list = apps.filter(a => (a.name + ' ' + fileOf(a.path)).toLowerCase().includes(query));
+  $('found').replaceChildren(...(list.length ? list.map(app => {
+    const has = added.has(fileOf(app.path));
+    const button = el('button', { className: 'btn', textContent: has ? 'Добавлена' : 'Добавить', disabled: has });
+    button.onclick = () => add(app);
+    return appRow(app, button);
+  }) : [el('div', { className: 'empty', textContent: 'Ничего не нашлось. Укажите файл .exe' })]));
+}
+$('addApp').onclick = async () => {
+  if (!settings) return toast('Служба KR4V3R не запущена');
+  apps = null; $('search').value = ''; go('picker'); showFound(); $('search').focus();
+  try { apps = await call('apps'); } catch (e) { apps = []; toast(e); }
+  showFound();
+};
+$('search').oninput = showFound;
+$('pickerDone').onclick = () => go('apps');
+$('browse').onclick = () => run(call('pick_exe').then(app => { if (app) { add(app); go('apps'); } }));
+
+// Обновления
+function showUpdate(found) {
+  update = found; $('updateDot').hidden = !found;
+  $('updateTitle').textContent = found ? `Доступна версия ${found.version}` : 'Обновления';
+  $('updateText').textContent = found ? `Установщик, ${size(found.size)}. VPN на минуту отключится` : 'Проверка при запуске и раз в сутки';
+  $('update').textContent = found ? 'Обновить' : 'Проверить'; $('update').classList.toggle('main', !!found);
+}
+function showProgress(part) { $('progress').hidden = false; $('progress').firstChild.style.width = part * 100 + '%'; }
+$('update').onclick = async () => {
+  if (updating) return; updating = true; $('update').disabled = true;
+  try {
+    if (update) { $('updateText').textContent = 'Скачиваю…'; await call('install_update'); $('updateText').textContent = 'Подтвердите установку в окне Windows'; }
+    else { showUpdate(await call('check_update')); if (!update) toast('Установлена последняя версия'); }
+  } catch (e) { toast(e); showUpdate(update); }
+  $('progress').hidden = true; $('update').disabled = false; updating = false;
+};
+
+// Журнал
+async function loadLogs() {
+  try {
+    const lines = await call('logs');
+    const local = l => l.replace(/^(\S+Z) /, (_, t) => new Date(t).toLocaleString('ru-RU') + '  ');
+    $('log').textContent = lines.map(local).join('\n') || 'Пока пусто';
+  } catch (e) { $('log').textContent = 'Служба не отвечает: ' + e; }
+}
+$('copyLog').onclick = () => run(call('copy', { text: $('log').textContent }).then(() => toast('Журнал скопирован')));
+setInterval(() => page === 'logs' && getSelection().isCollapsed && loadLogs(), 3000);
+
+for (const b of document.querySelectorAll('nav button')) b.onclick = () => go(b.dataset.page);
+oncontextmenu = e => { if (!e.target.closest('input,#log')) e.preventDefault(); };
+go('home');
+call('ready').then(info => { $('version').textContent = 'Версия ' + info.version; $('autostart').setAttribute('aria-checked', info.autostart); showStatus(info.status); }).catch(toast);
+</script>
+</html>

@@ -8,7 +8,9 @@ pub mod owner;
 pub mod pipe;
 pub mod protector;
 pub mod setup;
+pub mod shell;
 pub mod tun;
+pub mod updater;
 
 pub fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain([0]).collect()
