@@ -11,7 +11,7 @@ use kr4v3r::engine::TunWriter;
 use kr4v3r::engine::bypass::{Bypass, Egress, FlowOwner};
 use kr4v3r::engine::packet::{self, Flow, RST};
 use masquevpn::smart_dns::wire::build_udp_ip_packet;
-use smoltcp::iface::{Config, Interface, SocketSet};
+use smoltcp::iface::{Config, Interface, PollResult, SocketSet};
 use smoltcp::phy::{Device, DeviceCapabilities, Medium, RxToken, TxToken};
 use smoltcp::socket::tcp;
 use smoltcp::time::Instant;
@@ -127,6 +127,7 @@ async fn large_tcp_transfer_survives_both_ways_and_closes() {
     tokio::time::timeout(Duration::from_secs(40), async {
         loop {
             iface.poll(Instant::now(), &mut wire, &mut sockets);
+            while iface.poll_egress(Instant::now(), &mut wire, &mut sockets) != PollResult::None {}
             let s = sockets.get_mut::<tcp::Socket>(handle);
             if s.can_send() && sent < SIZE {
                 sent += s.send_slice(&data[sent..]).unwrap();

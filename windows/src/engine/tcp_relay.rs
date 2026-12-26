@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bytes::BytesMut;
-use smoltcp::iface::{Config, Interface, SocketSet};
+use smoltcp::iface::{Config, Interface, PollResult, SocketSet};
 use smoltcp::phy::{Checksum, Device, DeviceCapabilities, Medium, RxToken, TxToken};
 use smoltcp::socket::tcp;
 use smoltcp::time::Instant;
@@ -115,6 +115,8 @@ pub async fn run(
 
     loop {
         iface.poll(Instant::now(), &mut device, &mut sockets);
+        // poll() отправляет один сегмент за вызов, остальное ждало бы таймера.
+        while iface.poll_egress(Instant::now(), &mut device, &mut sockets) != PollResult::None {}
         let socket = sockets.get_mut::<tcp::Socket>(handle);
         let mut progress = false;
 
@@ -178,6 +180,7 @@ pub async fn run(
             }
         }
         if progress {
+            tokio::task::yield_now().await;
             continue;
         }
         match socket.state() {
