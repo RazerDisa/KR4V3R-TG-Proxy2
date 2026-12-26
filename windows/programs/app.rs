@@ -27,7 +27,7 @@ mod app {
     use wry::http::Response as Page;
     use wry::{NewWindowResponse, WebContext, WebViewBuilder};
 
-    const SOURCE: &str = "https://github.com/RazerDisa/KR4V3R-TG-Proxy2/tree/windows";
+    const SOURCE: &str = "https://github.com/RazerDisa/KR4V3R-TG-Proxy2";
     const HOME: &str = "http://kr.localhost/";
 
     enum Note {
