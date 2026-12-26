@@ -1,0 +1,81 @@
+[package]
+name = "kr4v3r"
+version = "1.2.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "KR4V3R VPN for Windows"
+
+[[bin]]
+name = "KR4V3R"
+path = "src/bin/app.rs"
+
+[[bin]]
+name = "kr4v3r-service"
+path = "src/bin/service.rs"
+
+[dependencies]
+async-trait = "0.1.89"
+bytes = "1.10.1"
+masquevpn = { path = "../masquevpn" }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10"
+smoltcp = { version = "0.12", default-features = false, features = ["std", "medium-ip", "proto-ipv4", "proto-ipv6", "socket-tcp"] }
+socket2 = "0.6.1"
+tokio = { version = "1.47.1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-util = { version = "0.7.16", features = ["rt"] }
+usque-core = { path = "../masquevpn/crates/usque-core" }
+usque-transport = { path = "../masquevpn/crates/usque-transport" }
+
+[dev-dependencies]
+tokio = { version = "1.47.1", features = ["test-util"] }
+
+[target.'cfg(windows)'.dependencies]
+base64 = "0.22.1"
+png = "0.17"
+reqwest = { version = "0.12.23", default-features = false, features = ["http2", "json", "rustls-tls"] }
+rfd = { version = "0.15", default-features = false }
+tao = "0.34"
+tray-icon = "0.21"
+windows-service = "0.8"
+wintun = "0.5"
+wry = "0.53"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_WindowsFilteringPlatform",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_System_Rpc",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[workspace]
+
+[profile.dev.package.boring-sys]
+opt-level = 1
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+opt-level = 2
+
+[patch.crates-io]
+quiche = { path = "../masquevpn/third_party/quiche-0.30.1" }
+boring-sys = { path = "../masquevpn/third_party/boring-sys-4.22.0" }

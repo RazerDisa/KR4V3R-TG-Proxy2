@@ -1,0 +1,63 @@
+name: Windows
+
+on:
+  push:
+    branches: [windows]
+    paths: ['windows/**', 'masquevpn/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+    working-directory: windows
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            windows/target
+          key: win-${{ hashFiles('windows/Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: win-${{ hashFiles('windows/Cargo.lock') }}-
+      - name: Tools
+        run: |
+          choco install nasm -y --no-progress | Select-Object -Last 3
+          "$env:ProgramFiles\NASM" >> $env:GITHUB_PATH
+          rustup toolchain install 1.97.1 --profile minimal
+      - name: Wintun
+        run: |
+          curl.exe -sSfL -o wintun.zip https://www.wintun.net/builds/wintun-0.14.1.zip
+          $hash = (Get-FileHash wintun.zip).Hash
+          if ($hash -ne '07C256185D6EE3652E09FA55C0B673E2624B565E02C4B9091C79CA7D2F24EF51') { throw "wintun.zip: $hash" }
+          Expand-Archive wintun.zip -DestinationPath target\wintun -Force
+          New-Item dist -ItemType Directory -Force | Out-Null
+          Copy-Item target\wintun\wintun\bin\amd64\wintun.dll dist\
+          $sign = Get-AuthenticodeSignature dist\wintun.dll
+          if ($sign.Status -ne 'Valid') { throw "wintun.dll: $($sign.Status)" }
+      - name: Build
+        run: |
+          cargo build --release --locked
+          if ($LASTEXITCODE) { exit 1 }
+          Copy-Item target\release\KR4V3R.exe, target\release\kr4v3r-service.exe dist\
+      - name: Tests
+        run: cargo test --release --locked
+      - name: Install
+        run: |
+          Copy-Item dist "$env:ProgramFiles\KR4V3R" -Recurse
+          & "$env:ProgramFiles\KR4V3R\kr4v3r-service.exe" install
+          if ($LASTEXITCODE) { exit 1 }
+      - name: VPN
+        timeout-minutes: 8
+        run: ./test.ps1

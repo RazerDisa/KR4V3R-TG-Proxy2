@@ -5,9 +5,8 @@
 
 #![allow(non_snake_case)]
 
-mod android_runtime;
-#[cfg(any(target_os = "android", test))]
-mod path_probe;
+pub mod android_runtime;
+pub mod path_probe;
 mod session_pump;
 pub mod smart_dns;
 mod tun_read_slab;
@@ -52,9 +51,10 @@ pub fn android_log(level: i32, tag: &str, msg: &str) {
     }
 }
 
+/// Engine settings, shared by the Android JNI boundary and the desktop service.
 #[derive(Debug, Clone, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
-struct StartConfigPayload {
+pub struct StartConfigPayload {
     #[serde(default = "default_transport")]
     transport: String,
     #[serde(default = "default_fingerprint")]
@@ -117,7 +117,7 @@ fn default_games_dns_preset() -> String {
 }
 
 impl StartConfigPayload {
-    fn to_core_profile(&self) -> Result<Profile, String> {
+    pub fn to_core_profile(&self) -> Result<Profile, String> {
         let mut profile = Profile::default();
         profile.transport = match self.transport.as_str() {
             "http3" => TransportPolicy::Http3,
@@ -176,7 +176,7 @@ impl StartConfigPayload {
         Ok(profile)
     }
 
-    fn to_smart_dns_config(&self) -> Result<smart_dns::SmartDnsConfig, String> {
+    pub fn to_smart_dns_config(&self) -> Result<smart_dns::SmartDnsConfig, String> {
         smart_dns::SmartDnsConfig::build_extended(
             &self.dns_mode,
             &self.dns_preset,
