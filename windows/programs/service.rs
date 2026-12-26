@@ -84,7 +84,11 @@ mod service {
     fn run(stop: CancellationToken) -> Result<(), String> {
         let dir = setup::data_dir()?;
         kr4v3r::log::init(dir.join("service.log"));
-        std::panic::set_hook(Box::new(|info| log!("Внутренняя ошибка: {info}")));
+        // Полуживая служба хуже упавшей: упавшую Windows перезапустит и вернёт VPN.
+        std::panic::set_hook(Box::new(|info| {
+            log!("Внутренняя ошибка: {info}");
+            std::process::abort();
+        }));
         log!("Служба KR4V3R {} запущена", env!("CARGO_PKG_VERSION"));
         let runtime = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
