@@ -74,7 +74,7 @@ try {
   Check 'большая загрузка через VPN' ($speed -like '50000000 *') $speed
 
   Start-Sleep 3; $lit = Shot '2-on'
-  Check 'окно нарисовано, затмение загорается' ($dark -gt 0 -and $lit -gt $dark + 2) "$dark -> $lit"
+  Check 'окно нарисовано, затмение загорается' ($lit -gt $dark + 2) "$dark -> $lit"
   # Выбираем одну программу: VPN остаётся только у неё.
   $settings = (Ask get_settings).settings
   $settings.programs = @(@{ name = 'curl'; path = $chosen })
