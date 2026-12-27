@@ -32,13 +32,13 @@
   h1 { font-size:22px; font-weight:700; margin-bottom:4px }
   .lead { color:var(--muted); max-width:60ch; margin-bottom:22px }
 
-  /* Центр кольца на картинке — 51.5% и 50.5%, его и ставим в центр окна */
+  /* Центр кольца на картинке — 49.64% и 48.94%, его и ставим в центр окна */
   #home { --size:min(48vh,560px); padding:0; overflow:hidden }
-  #power { position:absolute; left:50%; top:50%; width:var(--size); height:var(--size); transform:translate(-51.5%,-50.5%) }
+  #power { position:absolute; left:50%; top:50%; width:var(--size); height:var(--size); transform:translate(-49.64%,-48.94%) }
   .under { position:absolute; left:24px; right:24px; top:calc(50% + var(--size)/2); display:flex; flex-direction:column; align-items:center }
   #power img { width:100%; height:100%; display:block; filter:grayscale(.85) brightness(.42); transition:filter .7s; -webkit-user-drag:none }
   #power:hover img { filter:grayscale(.4) brightness(.65) }
-  #power svg { position:absolute; left:51.5%; top:50.5%; width:17%; height:17%; transform:translate(-50%,-50%); stroke-width:2; color:#d9d9de }
+  #power svg { position:absolute; left:49.64%; top:49.54%; width:17%; height:17%; transform:translate(-50%,-50%); stroke-width:2; color:#d9d9de }
   #power:focus-visible { outline:none } #power:focus-visible svg { color:var(--red) }
   body[data-state=busy] #power img { filter:brightness(.85); animation:breathe 1.8s ease-in-out infinite }
   body[data-state=on] #power img { filter:none } body[data-state=on] #power svg { color:#fff }
