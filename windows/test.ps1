@@ -8,6 +8,19 @@ $script:failed = @()
 
 function Ask($what) { (& $svc ask $what) | ConvertFrom-Json }
 function Send($object) { ($object | ConvertTo-Json -Depth 6 -Compress) | & $svc ask - | ConvertFrom-Json }
+# Большой файл должен прийти целиком. Сайт замера скорости иногда отказывает общим
+# адресам WARP; только при явном отказе (4xx, 5xx) берём другой файл, обрыв не прощается.
+function Check-Download($name, $exe) {
+  $out = '%{http_code} %{size_download} %{speed_download}'
+  $got = & $exe -4 -s -m 60 -o NUL -w $out 'https://speed.cloudflare.com/__down?bytes=50000000'
+  $ok = $got -like '200 50000000 *'
+  if ($got -match '^[45]\d\d ') {
+    Write-Host "      сайт замера отказал: $got"
+    $got = & $exe -4 -s -L -m 60 -o NUL -w $out 'https://github.com/RazerDisa/KR4V3R-TG-Proxy2/releases/download/v1.1.2/KR4V3R-1.1.2%2B4-arm64.apk'
+    $ok = $got -like '200 31226101 *'
+  }
+  Check $name $ok $got
+}
 function Trace($exe, $family = '-4') {
   $text = & $exe $family -s -m 15 https://www.cloudflare.com/cdn-cgi/trace
   $t = @{}; foreach ($line in $text) { $k, $v = $line -split '=', 2; $t[$k] = $v }
@@ -70,8 +83,7 @@ try {
   Check 'IPv6 через WARP' ($v6 -match 'warp=on')
   $dns = Resolve-DnsName example.com -Type A -DnsOnly -ErrorAction SilentlyContinue
   Check 'имена сайтов находятся' ([bool]$dns)
-  $speed = & $curl -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
-  Check 'большая загрузка через VPN' ($speed -like '50000000 *') $speed
+  Check-Download 'большая загрузка через VPN' $curl
 
   Start-Sleep 3; $lit = Shot '2-on'
   Check 'окно нарисовано, затмение загорается' ($lit -gt $dark + 2) "$dark -> $lit"
@@ -83,10 +95,8 @@ try {
   Check 'выбранная программа идёт через VPN' ($t.warp -eq 'on') "warp=$($t.warp)"
   $t = Trace $curl
   Check 'остальные идут напрямую' ($t.warp -eq 'off' -and $t.ip -eq $before.ip) "warp=$($t.warp)"
-  $speed = & $chosen -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
-  Check 'большая загрузка выбранной программы' ($speed -like '50000000 *') $speed
-  $speed = & $curl -4 -s -m 60 -o NUL -w '%{size_download} %{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000'
-  Check 'большая загрузка напрямую' ($speed -like '50000000 *') $speed
+  Check-Download 'большая загрузка выбранной программы' $chosen
+  Check-Download 'большая загрузка напрямую' $curl
   # Сервер Google отвечает адресом, с которого пришёл запрос UDP.
   $lookup = "$env:RUNNER_TEMP\nslookup-vpn.exe"
   Copy-Item "$env:SystemRoot\System32\nslookup.exe" $lookup -Force
