@@ -78,7 +78,10 @@ class VpnHealthPolicy {
     companion object {
         const val FAILURES_TO_BREAK = 3
 
-        fun backoffMs(failedReconnects: Int): Long =
-            (20_000L shl failedReconnects.coerceIn(0, 3)).coerceAtMost(120_000L)
+        /** Пока не испробованы все пути к серверу, ждать незачем; дальше паузы растут. */
+        fun backoffMs(failedReconnects: Int): Long {
+            val afterCycle = failedReconnects - (MasquePreferences.ROUTE_COUNT - 1)
+            return if (afterCycle < 0) 5_000L else (20_000L shl afterCycle.coerceAtMost(3)).coerceAtMost(120_000L)
+        }
     }
 }

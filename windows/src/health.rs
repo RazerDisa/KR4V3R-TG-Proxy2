@@ -66,8 +66,12 @@ impl HealthPolicy {
     }
 }
 
+/// Пока не испробованы все пути к серверу, ждать незачем; дальше паузы растут.
 pub fn backoff_ms(failed: u32) -> u64 {
-    (20_000u64 << failed.min(3)).min(120_000)
+    match failed.checked_sub(masquevpn::ROUTES.len() as u32 - 1) {
+        None => 5_000,
+        Some(after) => (20_000u64 << after.min(3)).min(120_000),
+    }
 }
 
 #[cfg(test)]
@@ -88,13 +92,13 @@ mod tests {
     fn reconnects_back_off_until_the_link_returns() {
         let mut p = HealthPolicy::default();
         p.on_reconnect(0);
-        assert_eq!(p.evaluate(true, 0, 3, true, 19_999), (Phase::Broken, false));
-        assert_eq!(p.evaluate(true, 0, 3, true, 20_000), (Phase::Broken, true));
-        p.on_reconnect(20_000);
-        assert_eq!(p.evaluate(true, 0, 3, true, 59_999), (Phase::Broken, false));
+        assert_eq!(p.evaluate(true, 0, 3, true, 4_999), (Phase::Broken, false));
+        assert_eq!(p.evaluate(true, 0, 3, true, 5_000), (Phase::Broken, true));
+        p.on_reconnect(5_000);
+        assert_eq!(p.evaluate(true, 0, 3, true, 9_999), (Phase::Broken, false));
         assert_eq!(p.evaluate(true, 1, 0, true, 60_000).0, Phase::On);
         assert_eq!(p.failed_reconnects, 0);
-        assert_eq!(backoff_ms(99), 120_000);
+        assert_eq!([5, 6, 7, 99].map(backoff_ms), [5_000, 20_000, 40_000, 120_000]);
     }
 
     #[test]

@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class VpnHealthPolicyTest {
 
@@ -40,12 +41,12 @@ class VpnHealthPolicyTest {
         assertEquals(VpnHealthPolicy.Decision(VpnHealth.BROKEN, true), check(ok = 5, fails = 3, now = 1_000))
         policy.onReconnect(1_000)
         assertEquals(VpnHealth.CHECKING, check(now = 1_500).health)
-        assertFalse(check(fails = 3, now = 20_999).reconnect)
-        assertTrue(check(fails = 3, now = 21_000).reconnect)
-        policy.onReconnect(21_000)
-        assertFalse(check(fails = 3, now = 60_999).reconnect)
-        assertTrue(check(fails = 3, now = 61_000).reconnect)
-        assertEquals(listOf(20_000L, 40_000L, 80_000L, 120_000L, 120_000L), (0..4).map(VpnHealthPolicy::backoffMs))
+        assertFalse(check(fails = 3, now = 5_999).reconnect)
+        assertTrue(check(fails = 3, now = 6_000).reconnect)
+        // Сначала быстро пробуются все пути к серверу, потом паузы растут
+        val pauses = (0..10).map(VpnHealthPolicy::backoffMs)
+        assertEquals(List(MasquePreferences.ROUTE_COUNT - 1) { 5_000L }, pauses.take(6))
+        assertEquals(listOf(20_000L, 40_000L, 80_000L, 120_000L, 120_000L), pauses.drop(6))
     }
 
     @Test
@@ -67,5 +68,12 @@ class VpnHealthPolicyTest {
     @Test
     fun engineWithoutProbeKeepsOldBehaviour() {
         assertEquals(VpnHealth.OK, check(supported = false).health)
+    }
+
+    @Test
+    fun routeCountMatchesTheEngine() {
+        val engine = listOf("../masquevpn/src/lib.rs", "masquevpn/src/lib.rs").map(::File).first { it.exists() }.readText()
+        val count = Regex("""pub const ROUTES: \[.*; (\d+)]""").find(engine)!!.groupValues[1].toInt()
+        assertEquals(count, MasquePreferences.ROUTE_COUNT)
     }
 }

@@ -102,9 +102,14 @@ class MasquePreferences private constructor(context: Context) {
             TRANSPORT_HTTP3, TRANSPORT_HTTP2 -> policy
             else -> TRANSPORT_AUTO
         }
-        prefs.edit().putString(KEY_TRANSPORT_POLICY, normalized).apply()
+        prefs.edit().putString(KEY_TRANSPORT_POLICY, normalized).remove(KEY_ROUTE).apply()
         _transportPolicyFlow.value = normalized
     }
+
+    /** Путь к серверу (имя и порт), который сработал в прошлый раз. Список путей хранит движок. */
+    fun getRoute(): Int = prefs.getInt(KEY_ROUTE, 0).coerceIn(0, ROUTE_COUNT - 1)
+
+    fun setRoute(route: Int) = prefs.edit().putInt(KEY_ROUTE, route % ROUTE_COUNT).apply()
 
     fun isChromeFingerprintEnabled(): Boolean =
         prefs.getBoolean(KEY_CHROME_FINGERPRINT, true)
@@ -313,7 +318,7 @@ class MasquePreferences private constructor(context: Context) {
         _appDnsRulesFlow.value = sanitized
     }
 
-    fun buildEngineConfigJson(transportOverride: String? = null): String {
+    fun buildEngineConfigJson(route: Int = getRoute()): String {
         val categoriesArray = JSONArray().apply {
             getEnabledDnsCategories().forEach { put(it) }
         }
@@ -335,7 +340,8 @@ class MasquePreferences private constructor(context: Context) {
             }
         }
         return JSONObject().apply {
-            put("transport", transportOverride ?: getTransportPolicy())
+            put("transport", getTransportPolicy())
+            put("route", route)
             put("tlsFingerprint", if (isChromeFingerprintEnabled()) "chrome155" else "native")
             put("congestionControl", getCongestionControl())
             put("ipPolicy", getIpPolicy())
@@ -354,6 +360,10 @@ class MasquePreferences private constructor(context: Context) {
 
     companion object {
         private const val PREFS_NAME = "mirrly_masque_prefs"
+
+        /** Сколько путей в списке ROUTES движка (masquevpn/src/lib.rs). */
+        const val ROUTE_COUNT = 7
+        private const val KEY_ROUTE = "masque_route"
 
         private const val KEY_TRANSPORT_POLICY = "masque_transport_policy"
         private const val KEY_CHROME_FINGERPRINT = "masque_chrome_fingerprint"

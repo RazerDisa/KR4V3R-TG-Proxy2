@@ -34,6 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -59,6 +60,9 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
 
     @Volatile
     private var sessionStartElapsedMs: Long = 0L
+
+    @Volatile
+    private var activeRoute: Int = 0
 
     @Volatile
     private var activeEntitlement: String = "free"
@@ -241,15 +245,30 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
             android.util.Log.i(TAG, "TUN interface established successfully: fd=${established.fd}")
 
             // 3. Start native pure-L3 MASQUE runtime (H3 QUIC with H2 fallback)
-            val configJson = prefs.buildEngineConfigJson()
-            android.util.Log.i(TAG, "Starting native session with config: $configJson")
-            val startCode = MasqueNativeEngine.nativeStartSession(
-                identityJson = identityJson,
-                configJson = configJson,
-                tunFd = established.fd,
-                serviceCallback = this@MasqueVpnService
-            )
-            android.util.Log.i(TAG, "nativeStartSession returned startCode=$startCode")
+            val firstRoute = prefs.getRoute()
+            var startCode = MasqueNativeEngine.START_OK
+            for (step in 0 until MasquePreferences.ROUTE_COUNT) {
+                activeRoute = (firstRoute + step) % MasquePreferences.ROUTE_COUNT
+                startCode = MasqueNativeEngine.nativeStartSession(
+                    identityJson = identityJson,
+                    configJson = prefs.buildEngineConfigJson(activeRoute),
+                    tunFd = established.fd,
+                    serviceCallback = this@MasqueVpnService
+                )
+                if (!currentCoroutineContext().isActive) {
+                    // VPN выключили, пока шло подключение
+                    if (startCode == MasqueNativeEngine.START_OK && !isRunning) MasqueNativeEngine.nativeStopSession()
+                    return
+                }
+                // Другой путь помогает, только если не ответил сервер
+                if (startCode != MasqueNativeEngine.START_TRANSPORT_FAILURE) break
+                AppLogger.w(TAG, "Путь $activeRoute к WARP не сработал: ${MasqueNativeEngine.getStatus().errorMessage}")
+                if (monitor?.currentUnderlyingNetwork() == null) break
+            }
+            if (startCode == MasqueNativeEngine.START_TRANSPORT_FAILURE && monitor?.currentUnderlyingNetwork() != null) {
+                failAndStop("WARP_UNREACHABLE", "Cloudflare WARP не отвечает ни по одному из ${MasquePreferences.ROUTE_COUNT} путей. Возможно, его блокирует сеть")
+                return
+            }
             if (startCode != MasqueNativeEngine.START_OK) {
                 val engineStatus = MasqueNativeEngine.getStatus()
                 val errMsg = engineStatus.errorMessage ?: "MASQUE start failed (code=$startCode)"
@@ -396,15 +415,13 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
 
     /**
      * Новая сессия движка поверх того же TUN: приложения не выпадают мимо VPN на время переподключения.
-     * В авторежиме попытки чередуют HTTP/2 и автовыбор: часть сетей пропускает подключение
-     * по HTTP/3, но режет сами данные.
+     * Каждая попытка идёт другим путём (имя, порт, протокол): часть сетей пропускает
+     * подключение, но режет сами данные.
      */
     private fun reconnectEngine(identityJson: String, attempt: Int): Boolean {
         val prefs = MasquePreferences.getInstance(this)
-        val override = MasquePreferences.TRANSPORT_HTTP2.takeIf {
-            prefs.getTransportPolicy() == MasquePreferences.TRANSPORT_AUTO && attempt % 2 == 1
-        }
-        AppLogger.w(TAG, "No data through MASQUE tunnel; reconnect #$attempt (transport=${override ?: prefs.getTransportPolicy()})")
+        activeRoute = (activeRoute + 1) % MasquePreferences.ROUTE_COUNT
+        AppLogger.w(TAG, "No data through MASQUE tunnel; reconnect #$attempt (route=$activeRoute, transport=${prefs.getTransportPolicy()})")
         MasqueNativeEngine.nativeStopSession()
         val fd = try {
             tunInterface?.fd
@@ -413,7 +430,7 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
         } ?: return false
         val code = MasqueNativeEngine.nativeStartSession(
             identityJson = identityJson,
-            configJson = prefs.buildEngineConfigJson(override),
+            configJson = prefs.buildEngineConfigJson(activeRoute),
             tunFd = fd,
             serviceCallback = this
         )
@@ -469,6 +486,10 @@ class MasqueVpnService : VpnService(), MasqueServiceCallback {
                     )
                 )
                 val health = decision.health
+                if (health == VpnHealth.OK && lastHealth != VpnHealth.OK && engine.probeSupported) {
+                    MasquePreferences.getInstance(this@MasqueVpnService).setRoute(activeRoute)
+                    AppLogger.i(TAG, "VPN работает, путь $activeRoute (${engine.transport})")
+                }
                 if (decision.reconnect) {
                     publishUnverified(health, healthPolicy.failedReconnects)
                     var reconnected = false
