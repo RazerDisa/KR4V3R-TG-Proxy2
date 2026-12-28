@@ -1,0 +1,15 @@
+name: Probe WARP
+on:
+  push:
+    branches: [probe-warp]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: cd windows && cargo test --locked --test warp -- --ignored --nocapture
