@@ -123,7 +123,14 @@ mod tests {
                     };
                     assert_eq!(s.clone().sanitized(), s);
                     let config = s.engine_config();
-                    config.to_core_profile().unwrap();
+                    // Выбранный вручную протокол не меняется ни на одном пути к серверу.
+                    let picked = config.to_core_profile().unwrap().transport;
+                    for route in 0..masquevpn::ROUTES.len() as u32 {
+                        let mut config = s.engine_config();
+                        config.route = route;
+                        let profile = config.to_core_profile().unwrap();
+                        assert!(transport == "auto" || profile.transport == picked);
+                    }
                     config.to_smart_dns_config().unwrap();
                 }
             }

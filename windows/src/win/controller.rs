@@ -2,6 +2,7 @@
 
 use std::net::IpAddr;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -36,6 +37,8 @@ pub struct Controller {
     wanted: watch::Sender<bool>,
     /// Растёт, когда надо подключиться заново с новыми настройками.
     restart: watch::Sender<u64>,
+    /// Каким путём (имя, порт) идти к серверу. Сработавший запоминается на диске.
+    route: AtomicU32,
     owner: Arc<Owner>,
     bypass: Mutex<Option<Arc<Bypass>>>,
 }
@@ -68,6 +71,9 @@ impl Controller {
             status: Mutex::new(Status { version: env!("CARGO_PKG_VERSION").into(), ..Default::default() }),
             settings: Mutex::new(settings),
             bypass: Mutex::new(None),
+            route: AtomicU32::new(
+                std::fs::read_to_string(dir.join("route")).ok().and_then(|r| r.trim().parse().ok()).unwrap_or(0),
+            ),
             owner,
             dir,
         })
@@ -119,6 +125,12 @@ impl Controller {
             }
         }
         Response::Ok
+    }
+
+    fn next_route(&self) {
+        let next = (self.route.load(Ordering::Relaxed) + 1) % masquevpn::ROUTES.len() as u32;
+        self.route.store(next, Ordering::Relaxed);
+        log!("Пробую другой путь к серверу: {next}");
     }
 
     fn set_status(&self, change: impl FnOnce(&mut Status)) {
@@ -221,8 +233,7 @@ impl Controller {
         }
         let identity = self.identity(cancel).await?;
         let settings = self.settings.lock().unwrap().clone();
-        let config = settings.engine_config();
-        let profile = config.to_core_profile()?;
+        let mut config = settings.engine_config();
         let dns = config.to_smart_dns_config()?;
 
         let (tun, mut from_tun) = tokio::task::spawn_blocking(Tun::open).await.map_err(|e| e.to_string())??;
@@ -267,7 +278,10 @@ impl Controller {
             let session = Session {
                 tls,
                 assigned_ipv4,
-                profile: profile.clone(),
+                profile: {
+                    config.route = self.route.load(Ordering::Relaxed);
+                    config.to_core_profile()?
+                },
                 dns: dns.clone(),
                 protector: Arc::clone(&protector) as _,
                 refresher: Arc::clone(&refresher) as _,
@@ -324,11 +338,16 @@ impl Controller {
                 if next != phase {
                     log!("Состояние: {next:?}{}", engine.transport.as_deref().map(|t| format!(", {t}")).unwrap_or_default());
                     phase = next;
+                    if next == Phase::On {
+                        let route = self.route.load(Ordering::Relaxed).to_string();
+                        let _ = save(&self.dir.join("route"), route.as_bytes());
+                    }
                 }
                 self.publish(&engine, next);
                 if reconnect {
                     log!("Данные через VPN не идут, переподключаюсь");
                     policy.on_reconnect(now);
+                    self.next_route();
                     scope.cancel();
                 }
             };
@@ -337,6 +356,7 @@ impl Controller {
                 // Адаптер уже принимает трафик: разбирать его нельзя, иначе данные пойдут мимо VPN.
                 Err(e) if guard.is_some() => {
                     log!("Сеанс прерван: {e}");
+                    self.next_route();
                     self.set_status(|s| {
                         s.phase = Phase::Connecting;
                         s.error = Some(e);
@@ -346,7 +366,10 @@ impl Controller {
                         _ = tokio::time::sleep(Duration::from_secs(2)) => {}
                     }
                 }
-                Err(e) => return Err(e),
+                Err(e) => {
+                    self.next_route();
+                    return Err(e);
+                }
             }
         } }
         .await;

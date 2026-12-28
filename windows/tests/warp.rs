@@ -1,4 +1,4 @@
-//! Какие имена (SNI) и порты принимает настоящий Cloudflare WARP. Нужна сеть: `-- --ignored`.
+//! Каждый путь к Cloudflare WARP (имя и порт) должен пропускать данные. Нужна сеть: `-- --ignored`.
 
 use std::io;
 use std::sync::{Arc, Mutex};
@@ -48,7 +48,7 @@ impl EndpointPinRefresher for Nothing {
 
 #[tokio::test(flavor = "multi_thread")]
 #[ignore]
-async fn which_names_and_ports_work() {
+async fn every_route_passes_data() {
     let options = RegistrationOptions {
         terms_accepted: true,
         model: "PC".into(),
@@ -56,28 +56,13 @@ async fn which_names_and_ports_work() {
         locale: "en_US".into(),
     };
     let identity = ConsumerRegistrationClient::new().unwrap().register(&options).await.unwrap();
-    let names = [
-        "speed.cloudflare.com", "www.cloudflare.com", "consumer-masque.cloudflareclient.com",
-        "example.com", "www.microsoft.com", "www.google.com", "ozon.ru",
-    ];
-    let mut cases = Vec::new();
-    for name in names {
-        for transport in ["http3", "http2"] {
-            cases.push((transport, name, 443));
-        }
-    }
-    for port in [500, 1701, 4500, 4443, 8443, 8095] {
-        cases.push(("http3", names[0], port));
-    }
-    for port in [4443, 8443] {
-        cases.push(("http2", names[0], port));
-    }
-    for (transport, name, port) in cases {
-        let config = Settings { transport: transport.into(), ..Default::default() }.engine_config();
-        let mut profile = config.to_core_profile().unwrap();
-        profile.endpoint.sni = name.into();
-        profile.endpoint.port = port;
-        profile.ip_policy = usque_core::IpPolicy::Ipv4Only;
+    let mut dead = Vec::new();
+    for route in 0..masquevpn::ROUTES.len() as u32 {
+        let mut config = Settings::default().engine_config();
+        config.route = route;
+        let profile = config.to_core_profile().unwrap();
+        let (transport, name, port) = masquevpn::ROUTES[route as usize];
+        assert_eq!((profile.endpoint.sni.as_str(), profile.endpoint.port), (name, port));
         let tun = Arc::new(Nothing);
         let status = Arc::new(Mutex::new(EngineStatusSnapshot::preparing()));
         let cancel = CancellationToken::new();
@@ -116,6 +101,10 @@ async fn which_names_and_ports_work() {
             Ok(Ok(Err(e))) => e,
             _ => String::new(),
         };
-        println!("CASE {transport} {name}:{port} connected={connected:?} data={data:?} {error}");
+        println!("{route}: {transport:?} {name}:{port} connected={connected:?} data={data:?} {error}");
+        if data.is_none() {
+            dead.push(route);
+        }
     }
+    assert!(dead.is_empty(), "routes without data: {dead:?}");
 }

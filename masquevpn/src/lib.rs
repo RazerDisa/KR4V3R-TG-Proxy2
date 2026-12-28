@@ -55,6 +55,9 @@ pub fn android_log(level: i32, tag: &str, msg: &str) {
 #[derive(Debug, Clone, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct StartConfigPayload {
+    /// Which entry of `ROUTES` to use; callers just count up on failure.
+    #[serde(default)]
+    pub route: u32,
     #[serde(default = "default_transport")]
     transport: String,
     #[serde(default = "default_fingerprint")]
@@ -89,6 +92,38 @@ pub struct StartConfigPayload {
     custom_smart_domains: Vec<String>,
     #[serde(default)]
     domain_rules: Vec<smart_dns::DomainRuleInput>,
+}
+
+/// Ways to reach the WARP edge. Some networks cut it by server name or port,
+/// so each entry changes both. All of them are checked against the real edge
+/// by `windows/tests/warp.rs`.
+pub const ROUTES: [(TransportPolicy, &str, u16); 7] = [
+    (TransportPolicy::Auto, usque_core::config::DEFAULT_SNI, 443),
+    (TransportPolicy::Http2, "ozon.ru", 443),
+    (TransportPolicy::Http3, "ozon.ru", 4500),
+    (TransportPolicy::Http2, "www.google.com", 8443),
+    (TransportPolicy::Http3, "www.microsoft.com", 500),
+    (TransportPolicy::Http2, "www.microsoft.com", 4443),
+    (TransportPolicy::Http3, "www.google.com", 8443),
+];
+
+/// Applies route `index`, wrapping around. A transport the user picked by hand is kept.
+fn apply_route(profile: &mut Profile, index: u32) {
+    let chosen = profile.transport;
+    let fitting: Vec<_> = ROUTES
+        .iter()
+        .filter(|(transport, ..)| {
+            chosen == TransportPolicy::Auto
+                || *transport == TransportPolicy::Auto
+                || *transport == chosen
+        })
+        .collect();
+    let (transport, sni, port) = *fitting[index as usize % fitting.len()];
+    if chosen == TransportPolicy::Auto {
+        profile.transport = transport;
+    }
+    profile.endpoint.sni = sni.to_owned();
+    profile.endpoint.port = port;
 }
 
 fn default_transport() -> String {
@@ -147,6 +182,7 @@ impl StartConfigPayload {
         };
         profile.mtu = self.mtu.clamp(1280, 9000);
         profile.allow_lan = self.allow_lan;
+        apply_route(&mut profile, self.route);
         if let Some(sni) = self.sni.as_ref().map(|s| s.trim()).filter(|s| !s.is_empty()) {
             profile.endpoint.sni = sni.to_owned();
         }
