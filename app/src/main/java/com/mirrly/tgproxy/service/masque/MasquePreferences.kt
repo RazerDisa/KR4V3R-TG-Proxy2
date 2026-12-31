@@ -409,6 +409,7 @@ class MasquePreferences private constructor(context: Context) {
         const val DNS_PRESET_DNS_AI = "dns_ai"
         const val DNS_PRESET_MAGICDNS = "magicdns"
         const val DNS_PRESET_ASTRACAT = "astracat"
+        const val DNS_PRESET_GEOHIDE = "geohide"
         const val DNS_PRESET_NULLSPROXY = "nullsproxy"
         const val DNS_PRESET_GAME_AUTO = "game_auto"
         const val DNS_PRESET_CUSTOM = "custom"
@@ -423,6 +424,7 @@ class MasquePreferences private constructor(context: Context) {
             DNS_PRESET_DNS_AI,
             DNS_PRESET_MAGICDNS,
             DNS_PRESET_ASTRACAT,
+            DNS_PRESET_GEOHIDE,
             DNS_PRESET_CUSTOM -> raw.trim().lowercase()
             else -> DNS_PRESET_AUTO
         }

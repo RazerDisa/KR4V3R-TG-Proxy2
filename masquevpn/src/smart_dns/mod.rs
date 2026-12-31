@@ -103,6 +103,7 @@ pub enum SmartDnsPreset {
     MagicDns,
     AstraCat,
     NullsProxy,
+    GeoHide,
     Custom,
 }
 
@@ -115,6 +116,7 @@ impl SmartDnsPreset {
             "magicdns" | "magic" | "magicdns.ru" => Self::MagicDns,
             "astracat" | "dns.astracat.ru" => Self::AstraCat,
             "nullsproxy" | "nulls" | "dns.nullsproxy.com" => Self::NullsProxy,
+            "geohide" | "dns.geohide.ru" => Self::GeoHide,
             "custom" => Self::Custom,
             _ => Self::Auto,
         }
@@ -129,6 +131,7 @@ impl SmartDnsPreset {
             Self::MagicDns => "magicdns",
             Self::AstraCat => "astracat",
             Self::NullsProxy => "nullsproxy",
+            Self::GeoHide => "geohide",
             Self::Custom => "custom",
         }
     }
@@ -189,6 +192,8 @@ impl SmartDnsUpstreamSpec {
 
 pub fn builtin_presets() -> Vec<SmartDnsUpstreamSpec> {
     vec![
+        SmartDnsUpstreamSpec::preset("geohide", "dns.geohide.ru", "dns.geohide.ru")
+            .with_capabilities(true, false, false),
         SmartDnsUpstreamSpec::preset("webshift", "d.webshiftvpn.ru", "d.webshiftvpn.ru")
             .with_capabilities(true, true, true),
         SmartDnsUpstreamSpec::preset("malw", "dns.malw.link", "dns.malw.link")
@@ -532,6 +537,7 @@ impl SmartDnsConfig {
             SmartDnsPreset::MagicDns => reorder_primary("magicdns", all),
             SmartDnsPreset::AstraCat => reorder_primary("astracat", all),
             SmartDnsPreset::NullsProxy => reorder_primary("nullsproxy", all),
+            SmartDnsPreset::GeoHide => reorder_primary("geohide", all),
             SmartDnsPreset::Custom => {
                 let raw = custom_endpoint.unwrap_or("").trim();
                 if raw.is_empty() {
@@ -717,7 +723,7 @@ impl SmartDnsConfig {
             RuleTarget::Preset(preset) => {
                 let contour = match preset {
                     SmartDnsPreset::NullsProxy => ProbeContour::Supercell,
-                    SmartDnsPreset::DnsAi | SmartDnsPreset::Malw | SmartDnsPreset::AstraCat | SmartDnsPreset::MagicDns => ProbeContour::General,
+                    SmartDnsPreset::DnsAi | SmartDnsPreset::Malw | SmartDnsPreset::AstraCat | SmartDnsPreset::MagicDns | SmartDnsPreset::GeoHide => ProbeContour::General,
                     _ => game_contour_if_game(host).unwrap_or(ProbeContour::General),
                 };
                 DnsRouteDecision::SmartPool {
@@ -990,7 +996,7 @@ mod tests {
     #[test]
     fn default_mode_is_full_custom_and_comss_is_absent() {
         let presets = builtin_presets();
-        assert_eq!(presets.len(), 6);
+        assert_eq!(presets.len(), 7);
         assert!(presets.iter().all(|p| !p.host.contains("comss")));
 
         let default_cfg = SmartDnsConfig::default();
@@ -1060,7 +1066,7 @@ mod tests {
         assert!(webshift.supports_contour(ProbeContour::OtherGames));
 
         // Main-only presets stay active for General/AI/Web but are excluded from game contours
-        for main_only in ["astracat", "malw", "magicdns", "dns_ai"] {
+        for main_only in ["geohide", "astracat", "malw", "magicdns", "dns_ai"] {
             let p = by_id(main_only);
             assert!(p.supports_contour(ProbeContour::General), "{main_only} must support General");
             assert!(!p.supports_contour(ProbeContour::Supercell), "{main_only} must not be in Supercell");

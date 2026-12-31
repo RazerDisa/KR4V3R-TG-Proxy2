@@ -174,9 +174,10 @@ fun MasqueSettingsSection(
         MasquePreferences.DNS_PRESET_MALW -> "dns.malw.link"
         MasquePreferences.DNS_PRESET_DNS_AI -> "dns.dns-ai.ru"
         MasquePreferences.DNS_PRESET_MAGICDNS -> "magicdns.ru"
+        MasquePreferences.DNS_PRESET_GEOHIDE -> "dns.geohide.ru"
         MasquePreferences.DNS_PRESET_ASTRACAT -> "dns.astracat.ru"
         MasquePreferences.DNS_PRESET_CUSTOM -> customDnsEndpoint.ifBlank { "d.webshiftvpn.ru" }
-        else -> "d.webshiftvpn.ru · malw"
+        else -> "dns.geohide.ru · dns-ai"
     }
     val liveDnsLine = when {
         dnsMode == MasquePreferences.DNS_MODE_STANDARD -> "1.1.1.1"
@@ -285,13 +286,14 @@ fun MasqueSettingsSection(
                     maxLines = 1
                 )
 
-                // Row 1 of Smart DNS server presets (3 balanced chips)
+                // Row 1 of Smart DNS server presets (4 compact chips)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     listOf(
                         MasquePreferences.DNS_PRESET_AUTO to stringResource(R.string.masque_dns_preset_auto),
+                        MasquePreferences.DNS_PRESET_GEOHIDE to stringResource(R.string.masque_dns_preset_geohide),
                         MasquePreferences.DNS_PRESET_WEBSHIFT to stringResource(R.string.masque_dns_preset_webshift),
                         MasquePreferences.DNS_PRESET_MALW to stringResource(R.string.masque_dns_preset_malw)
                     ).forEach { (presetId, label) ->
@@ -300,7 +302,7 @@ fun MasqueSettingsSection(
                             isSelected = dnsPreset == presetId,
                             accentColor = accentColor,
                             modifier = Modifier.weight(1f),
-                            fontSizeSp = 11f,
+                            fontSizeSp = 10.5f,
                             onClick = {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 masquePrefs.setDnsPreset(presetId)

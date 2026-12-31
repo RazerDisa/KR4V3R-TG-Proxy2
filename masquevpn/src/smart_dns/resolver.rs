@@ -36,6 +36,11 @@ const MAX_CACHE_ENTRIES: usize = 1024;
 const UPSTREAM_HOST_TTL: Duration = Duration::from_secs(600);
 const PER_ATTEMPT_TIMEOUT: Duration = Duration::from_secs(4);
 const COOLDOWN_BASE: Duration = Duration::from_secs(15);
+/// Answers of a resolver that does not unblock are kept briefly, so that a
+/// working one takes over soon.
+const UNVERIFIED_TTL: Duration = Duration::from_secs(20);
+/// Countries ChatGPT refuses to serve.
+const BLOCKED_COUNTRIES: [&str; 9] = ["RU", "BY", "CN", "HK", "IR", "KP", "SY", "CU", "VE"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum EgressRoute {
@@ -83,6 +88,17 @@ impl UpstreamRuntime {
             warm_h2: tokio::sync::Mutex::new(None),
         }
     }
+
+    fn verified(&self, contour: ProbeContour) -> Option<bool> {
+        self.contours[contour as usize].lock().ok().and_then(|h| h.proxy_verified)
+    }
+
+    /// Returns whether the verdict changed.
+    fn set_verified(&self, contour: ProbeContour, verified: bool) -> bool {
+        self.contours[contour as usize]
+            .lock()
+            .is_ok_and(|mut h| h.proxy_verified.replace(verified) != Some(verified))
+    }
 }
 
 pub struct SmartDnsEngine {
@@ -97,6 +113,7 @@ pub struct SmartDnsEngine {
     upstreams: Vec<Arc<UpstreamRuntime>>,
     custom_runtimes: Mutex<HashMap<String, Arc<UpstreamRuntime>>>,
     tls_h2_http1: Arc<ClientConfig>,
+    tls_http1: Arc<ClientConfig>,
     tls_dot: Arc<ClientConfig>,
 }
 
@@ -154,6 +171,7 @@ impl SmartDnsEngine {
             b"h2".to_vec(),
             b"http/1.1".to_vec(),
         ])?);
+        let tls_http1 = Arc::new(build_tls_config(vec![b"http/1.1".to_vec()])?);
         let tls_dot = Arc::new(build_tls_config(vec![b"dot".to_vec()])?);
 
         let upstreams = config
@@ -174,6 +192,7 @@ impl SmartDnsEngine {
             upstreams,
             custom_runtimes: Mutex::new(HashMap::new()),
             tls_h2_http1,
+            tls_http1,
             tls_dot,
         }))
     }
@@ -194,9 +213,52 @@ impl SmartDnsEngine {
             tokio::select! {
                 biased;
                 _ = cancel.cancelled() => {}
-                _ = engine.warmup_upstreams() => {}
+                _ = async {
+                    Arc::clone(&engine).warmup_upstreams().await;
+                    engine.keep_general_verified().await;
+                } => {}
             }
         });
+    }
+
+    /// These resolvers come and go, so the choice is checked again: rarely while
+    /// one of them works, more often while none does.
+    async fn keep_general_verified(self: Arc<Self>) {
+        let mut pause = 1;
+        loop {
+            let works = self.has_verified_general();
+            pause = if works { 20 } else { (pause * 2).min(20) };
+            tokio::time::sleep(Duration::from_secs(pause * 60)).await;
+            let targets = self.warmup_targets_for(ProbeContour::General);
+            Arc::clone(&self).probe_contour(ProbeContour::General, targets).await;
+        }
+    }
+
+    fn has_verified_general(&self) -> bool {
+        self.upstreams.iter().any(|u| u.verified(ProbeContour::General) == Some(true))
+    }
+
+    /// Opens ChatGPT at the address the resolver gave and reads the country it sees.
+    async fn chatgpt_opens_at(&self, ip: Ipv4Addr, label: &str) -> bool {
+        let host = ProbeContour::General.probe_domain();
+        let trace = async {
+            let stream = self.connect_transport_stream(ip, 443, EgressRoute::InTunnel).await.ok()?;
+            let name = ServerName::try_from(host).ok()?;
+            let connector = tokio_rustls::TlsConnector::from(Arc::clone(&self.tls_http1));
+            let mut tls = connector.connect(name, stream).await.ok()?;
+            let request = format!("GET /cdn-cgi/trace HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n");
+            tls.write_all(request.as_bytes()).await.ok()?;
+            tls.flush().await.ok()?;
+            let mut raw = Vec::new();
+            // Some servers close without a TLS goodbye; what has arrived is enough.
+            let _ = tls.take(4096).read_to_end(&mut raw).await;
+            Some(String::from_utf8_lossy(&raw).into_owned())
+        };
+        let trace = timeout(Duration::from_secs(8), trace).await.ok().flatten().unwrap_or_default();
+        let opens = trace_is_unblocked(&trace);
+        let country = trace_country(&trace).unwrap_or("-");
+        tracing::info!("{label}: ChatGPT at {ip}, country {country}, opens: {opens}");
+        opens
     }
 
     async fn warmup_upstreams(self: Arc<Self>) {
@@ -227,22 +289,19 @@ impl SmartDnsEngine {
     fn warmup_targets_for(&self, contour: ProbeContour) -> Vec<Arc<UpstreamRuntime>> {
         match contour {
             ProbeContour::General => match self.config.preset {
-                SmartDnsPreset::Auto => self
-                    .upstreams
-                    .iter()
-                    .filter(|u| u.spec.supports_contour(ProbeContour::General))
-                    .cloned()
-                    .collect(),
                 SmartDnsPreset::Custom => self
                     .config
                     .upstreams
                     .first()
                     .map(|spec| vec![self.runtime_for_custom(spec)])
                     .unwrap_or_default(),
-                _ => {
-                    let route = self.config.resolve_route(ProbeContour::General.probe_domain());
-                    self.ordered_candidates(&route).into_iter().take(2).collect()
-                }
+                // All of them, also with a chosen one: another takes over if it does not unblock.
+                _ => self
+                    .upstreams
+                    .iter()
+                    .filter(|u| u.spec.supports_contour(ProbeContour::General))
+                    .cloned()
+                    .collect(),
             },
             ProbeContour::Supercell | ProbeContour::OtherGames => {
                 if !self.config.has_any_games_routing() {
@@ -308,6 +367,19 @@ impl SmartDnsEngine {
                         )
                         .await;
                     let rtt = (started.elapsed().as_millis() as u64).max(1);
+                    if contour == ProbeContour::General {
+                        let ip = res.as_ref().ok().and_then(|r| extract_ipv4_answers(&r.wire).first().copied());
+                        let verified = match ip {
+                            Some(ip) => engine.chatgpt_opens_at(ip, &upstream.spec.label).await,
+                            None => false,
+                        };
+                        // Published at once: a dead resolver must not hold up a working one.
+                        if upstream.set_verified(contour, verified)
+                            && let Ok(mut cache) = engine.cache.lock()
+                        {
+                            *cache = DnsLruCache::default();
+                        }
+                    }
                     (upstream, rtt, res)
                 });
             }
@@ -333,10 +405,13 @@ impl SmartDnsEngine {
         let mut best: Option<(String, u64, bool)> = None;
         for (upstream, rtt_ms, outcome) in results.drain(..) {
             if let Ok(validated) = outcome {
-                let verified = evaluate_proxy_verification(&validated, baseline_ips.as_deref());
-                if let Ok(mut h) = upstream.contours[contour as usize].lock() {
-                    h.proxy_verified = Some(verified);
-                }
+                let verified = if contour == ProbeContour::General {
+                    upstream.verified(contour) == Some(true)
+                } else {
+                    let verified = evaluate_proxy_verification(&validated, baseline_ips.as_deref());
+                    upstream.set_verified(contour, verified);
+                    verified
+                };
                 let candidate = (upstream.spec.label.clone(), rtt_ms, verified);
                 let replaces = match &best {
                     None => true,
@@ -444,7 +519,12 @@ impl SmartDnsEngine {
                 .await
             {
                 if let Ok(mut cache) = self.cache.lock() {
-                    cache.insert(cache_key.clone(), validated.wire.clone(), validated.ttl);
+                    let ttl = if upstream.verified(contour) == Some(false) {
+                        validated.ttl.min(UNVERIFIED_TTL)
+                    } else {
+                        validated.ttl
+                    };
+                    cache.insert(cache_key.clone(), validated.wire.clone(), ttl);
                 }
                 return Some(validated.wire);
             }
@@ -963,6 +1043,14 @@ fn build_tls_config(alpn: Vec<Vec<u8>>) -> Result<ClientConfig, String> {
     Ok(cfg)
 }
 
+fn trace_country(trace: &str) -> Option<&str> {
+    trace.lines().find_map(|line| line.strip_prefix("loc=")).map(str::trim)
+}
+
+fn trace_is_unblocked(trace: &str) -> bool {
+    trace_country(trace).is_some_and(|country| !BLOCKED_COUNTRIES.contains(&country))
+}
+
 fn evaluate_proxy_verification(
     validated: &ValidatedDnsResponse,
     baseline_ips: Option<&[Ipv4Addr]>,
@@ -989,6 +1077,14 @@ fn select_ordered_candidates(
     allow_fallback_to_pool: bool,
     now: Instant,
 ) -> Vec<Arc<UpstreamRuntime>> {
+    // A chosen resolver that turned out not to unblock ChatGPT gives way to one that does.
+    let pinned_preset = pinned_preset.filter(|pinned| {
+        let useless = contour == ProbeContour::General
+            && allow_fallback_to_pool
+            && upstreams.iter().any(|u| u.spec.id == pinned.wire_id() && u.verified(contour) == Some(false))
+            && upstreams.iter().any(|u| u.verified(contour) == Some(true));
+        !useless
+    });
     if let Some(pinned) = pinned_preset {
         let pinned_id = pinned.wire_id();
         let mut pinned_active: Option<Arc<UpstreamRuntime>> = None;
@@ -1168,6 +1264,28 @@ mod tests {
         );
         let ids: Vec<&str> = ordered.iter().map(|u| u.spec.id.as_str()).collect();
         assert_eq!(ids, vec!["webshift", "nullsproxy"]);
+    }
+
+    #[test]
+    fn chosen_resolver_gives_way_only_to_one_that_opens_chatgpt() {
+        let pool = runtime_pool();
+        let first = || {
+            let pinned = Some(SmartDnsPreset::Malw);
+            select_ordered_candidates(&pool, ProbeContour::General, pinned, true, Instant::now())[0].spec.id.clone()
+        };
+        set_health(&pool, "malw", ProbeContour::General, 10, Some(false), None);
+        assert_eq!(first(), "malw");
+        set_health(&pool, "geohide", ProbeContour::General, 300, Some(true), None);
+        assert_eq!(first(), "geohide");
+        set_health(&pool, "malw", ProbeContour::General, 10, Some(true), None);
+        assert_eq!(first(), "malw");
+    }
+
+    #[test]
+    fn chatgpt_country_decides_whether_a_resolver_unblocks() {
+        assert!(trace_is_unblocked("HTTP/1.1 200 OK\r\n\r\nip=1.2.3.4\ncolo=FRA\nloc=DE\ntls=TLSv1.3\n"));
+        assert!(!trace_is_unblocked("colo=DME\nloc=RU\n"));
+        assert!(!trace_is_unblocked("HTTP/1.1 403 Forbidden\r\n\r\n"));
     }
 
     #[test]

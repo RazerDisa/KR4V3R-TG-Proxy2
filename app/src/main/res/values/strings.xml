@@ -3514,6 +3514,7 @@
     <string name="masque_dns_preset_dns_ai">DNS-AI</string>
     <string name="masque_dns_preset_magicdns">MagicDNS</string>
     <string name="masque_dns_preset_astracat">AstraCat</string>
+    <string name="masque_dns_preset_geohide">GeoHide</string>
     <string name="masque_dns_preset_custom">Свой</string>
     <string name="masque_dns_games_preset_label">DNS для игр</string>
     <string name="masque_dns_preset_game_auto">Авто</string>

@@ -350,6 +350,7 @@ object GameAppDnsCatalog {
         MasquePreferences.DNS_PRESET_AUTO,
         MasquePreferences.DNS_PRESET_NULLSPROXY,
         MasquePreferences.DNS_PRESET_WEBSHIFT,
+        MasquePreferences.DNS_PRESET_GEOHIDE,
         MasquePreferences.DNS_PRESET_ASTRACAT,
         MasquePreferences.DNS_PRESET_MALW,
         MasquePreferences.DNS_PRESET_DNS_AI,
@@ -371,6 +372,7 @@ object GameAppDnsCatalog {
     fun shortTargetDisplayName(target: String): String? = when (target.trim().lowercase()) {
         MasquePreferences.DNS_PRESET_NULLSPROXY -> "Null's Proxy"
         MasquePreferences.DNS_PRESET_WEBSHIFT -> "WebShift"
+        MasquePreferences.DNS_PRESET_GEOHIDE -> "GeoHide"
         MasquePreferences.DNS_PRESET_ASTRACAT -> "AstraCat"
         MasquePreferences.DNS_PRESET_MALW -> "Malw.link"
         MasquePreferences.DNS_PRESET_DNS_AI -> "DNS-AI"

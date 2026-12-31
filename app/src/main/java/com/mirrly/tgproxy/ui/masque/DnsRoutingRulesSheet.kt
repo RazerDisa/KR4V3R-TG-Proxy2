@@ -1089,6 +1089,7 @@ private fun DnsTargetChipGrid(
         add(MasquePreferences.DNS_PRESET_GAME_AUTO to stringResource(R.string.masque_dns_preset_game_auto))
         add(MasquePreferences.DNS_PRESET_NULLSPROXY to stringResource(R.string.masque_dns_preset_nullsproxy))
         add(MasquePreferences.DNS_PRESET_WEBSHIFT to stringResource(R.string.masque_dns_preset_webshift))
+        add(MasquePreferences.DNS_PRESET_GEOHIDE to stringResource(R.string.masque_dns_preset_geohide))
         add(MasquePreferences.DNS_PRESET_ASTRACAT to stringResource(R.string.masque_dns_preset_astracat))
         add(MasquePreferences.DNS_PRESET_MALW to stringResource(R.string.masque_dns_preset_malw))
         add(MasquePreferences.DNS_PRESET_DNS_AI to stringResource(R.string.masque_dns_preset_dns_ai))
