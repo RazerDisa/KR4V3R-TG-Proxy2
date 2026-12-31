@@ -1,9 +1,15 @@
-name: probe
-on: push
+name: Probe WARP
+on:
+  push:
+    branches: [probe-warp]
+permissions:
+  contents: read
 jobs:
-  dns:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 probe.py
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: cd windows && cargo test --locked --test warp -- --ignored --nocapture

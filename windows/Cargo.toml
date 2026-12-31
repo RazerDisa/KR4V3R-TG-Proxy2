@@ -1,6 +1,6 @@
 [package]
 name = "kr4v3r"
-version = "1.2.2"
+version = "1.2.3"
 edition = "2024"
 license = "GPL-3.0-or-later"
 description = "KR4V3R VPN for Windows"
@@ -29,6 +29,7 @@ usque-transport = { path = "../masquevpn/crates/usque-transport" }
 
 [dev-dependencies]
 tokio = { version = "1.47.1", features = ["test-util"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
 
 [target.'cfg(windows)'.dependencies]
 base64 = "0.22.1"

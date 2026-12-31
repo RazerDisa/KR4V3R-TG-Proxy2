@@ -55,7 +55,7 @@ impl Settings {
         pick(&mut self.dns_mode, &["full_custom", "smart_ai", "standard"]);
         pick(
             &mut self.dns_preset,
-            &["auto", "webshift", "malw", "dns_ai", "magicdns", "astracat", "nullsproxy"],
+            &["auto", "webshift", "malw", "dns_ai", "magicdns", "astracat", "nullsproxy", "geohide"],
         );
         let mut seen = std::collections::HashSet::new();
         self.programs.retain(|e| {
@@ -113,7 +113,7 @@ mod tests {
     #[test]
     fn every_offered_choice_is_accepted_by_the_engine() {
         for mode in ["full_custom", "smart_ai", "standard"] {
-            for preset in ["auto", "webshift", "malw", "dns_ai", "magicdns", "astracat", "nullsproxy"] {
+            for preset in ["auto", "webshift", "malw", "dns_ai", "magicdns", "astracat", "nullsproxy", "geohide"] {
                 for transport in ["auto", "http3", "http2"] {
                     let s = Settings {
                         transport: transport.into(),

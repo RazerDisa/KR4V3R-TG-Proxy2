@@ -1,6 +1,8 @@
-//! Каждый путь к Cloudflare WARP (имя и порт) должен пропускать данные. Нужна сеть: `-- --ignored`.
+//! Каждый путь к Cloudflare WARP (имя и порт) должен пропускать данные,
+//! а умный DNS — найти сервер, через который открывается ChatGPT. Нужна сеть: `-- --ignored`.
 
 use std::io;
+use std::net::IpAddr;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -11,6 +13,8 @@ use kr4v3r::engine::packet::Flow;
 use kr4v3r::engine::session::Session;
 use kr4v3r::settings::Settings;
 use masquevpn::android_runtime::EngineStatusSnapshot;
+use masquevpn::smart_dns::VIRTUAL_DNS_V4;
+use masquevpn::smart_dns::wire::{build_a_query, build_udp_ip_packet, extract_ipv4_answers};
 use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
 use usque_core::{ConsumerRegistrationClient, RegistrationOptions};
@@ -107,4 +111,57 @@ async fn every_route_passes_data() {
         }
     }
     assert!(dead.is_empty(), "routes without data: {dead:?}");
+}
+
+#[derive(Default)]
+struct Answers(Mutex<Vec<std::net::Ipv4Addr>>);
+impl TunWriter for Answers {
+    fn write(&self, packet: &[u8]) {
+        if packet.len() > 28 {
+            self.0.lock().unwrap().extend(extract_ipv4_answers(&packet[28..]));
+        }
+    }
+}
+
+/// Имя chatgpt.com, спрошенное внутри VPN, должно вести туда, где сайт открывается.
+#[tokio::test(flavor = "multi_thread")]
+#[ignore]
+async fn smart_dns_finds_a_way_to_chatgpt() {
+    tracing_subscriber::fmt().with_ansi(false).init();
+    let options = RegistrationOptions {
+        terms_accepted: true,
+        model: "PC".into(),
+        device_name: Some("test".into()),
+        locale: "en_US".into(),
+    };
+    let identity = ConsumerRegistrationClient::new().unwrap().register(&options).await.unwrap();
+    let config = Settings::default().engine_config();
+    let (tun, stub) = (Arc::new(Answers::default()), Arc::new(Nothing));
+    let status = Arc::new(Mutex::new(EngineStatusSnapshot::preparing()));
+    let cancel = CancellationToken::new();
+    let session = Session {
+        tls: MasqueTlsIdentity::from_warp_identity(&identity).unwrap(),
+        assigned_ipv4: identity.assigned_ipv4,
+        profile: config.to_core_profile().unwrap(),
+        dns: config.to_smart_dns_config().unwrap(),
+        protector: stub.clone(),
+        refresher: stub.clone(),
+        tun: tun.clone(),
+        bypass: Bypass::new(stub.clone(), stub.clone(), stub, 1280),
+        status: status.clone(),
+        cancel: cancel.clone(),
+    };
+    let (tx, mut rx) = mpsc::channel::<BytesMut>(8);
+    let task = tokio::spawn(async move { session.run(&mut rx).await });
+    // Самый медленный сервер успевает и ответить, и открыть сайт.
+    tokio::time::sleep(Duration::from_secs(25)).await;
+    let query = build_a_query("chatgpt.com", 7).unwrap();
+    let packet = build_udp_ip_packet(IpAddr::V4(identity.assigned_ipv4), 40_000, IpAddr::V4(VIRTUAL_DNS_V4), 53, &query);
+    tx.send(BytesMut::from(&packet[..])).await.unwrap();
+    tokio::time::sleep(Duration::from_secs(10)).await;
+    let provider = status.lock().unwrap().active_dns_provider.clone();
+    println!("chatgpt.com -> {:?} by {provider:?}", tun.0.lock().unwrap());
+    cancel.cancel();
+    let _ = tokio::time::timeout(Duration::from_secs(3), task).await;
+    assert!(!tun.0.lock().unwrap().is_empty());
 }
